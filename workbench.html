@@ -44,7 +44,7 @@
   tbody tr.row { cursor:pointer; } tbody tr.row:hover { background:#FBF9FF; } tbody tr.on { background:var(--tint) !important; }
   td.num { text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap; } td.id { min-width:220px; }
   .tag { display:inline-block; font-size:13px; line-height:1.5; padding:1px 8px; border-radius:6px; white-space:nowrap; background:var(--tint); color:var(--dark); }
-  .tag:empty { display:none; } td.id .tag { margin:0 6px 0 0; } .tag.ok { background:var(--okbg); color:var(--ok); } .tag.bad { background:var(--badbg); color:var(--bad); } .tag.warn { background:var(--warnbg); color:var(--warn); }
+  .tag:empty { display:none; } td.id .tag { margin:0 6px 0 0; } .tag.ok { background:var(--okbg); color:var(--ok); } .tag.bad { background:#C62828; color:#fff; font-weight:bold; padding:1px 12px; } .tag.warn { background:var(--warnbg); color:var(--warn); }
   #editor { position:fixed; inset:0 0 0 auto; width:min(620px,100%); background:#fff; border-left:1px solid var(--line); box-shadow:-6px 0 24px rgba(60,40,120,.14); display:flex; flex-direction:column; z-index:10; }
   #editor .top, #editor .foot { padding:12px 20px; display:flex; gap:10px; align-items:center; flex-wrap:wrap; border-bottom:1px solid var(--line); }
   #editor .foot { border:0; border-top:1px solid var(--line); } #editor .top h2 { flex:1; min-width:0; overflow-wrap:anywhere; font-size:18px; }
@@ -127,7 +127,7 @@ function toast(t) { $("toast").textContent = t; $("toast").hidden = false; clear
 function ask(title, body, buttons) {
   return new Promise(done => {
     const d = $("dlg"); let ans = null;
-    d.replaceChildren(h("h3", {}, title), ...(typeof body === "string" ? [h("p", {}, body)] : [body].flat()),
+    d.replaceChildren(h("h3", {}, title), ...(typeof body === "string" ? [h("p", {}, body)] : [body].flat(3).filter(Boolean)),
       h("div", { cls: "acts" }, buttons.map(b => btn(b[1], () => { ans = b[0]; d.close(); }, b[2]))));
     d.onclose = () => { d.className = ""; done(ans); };
     d.showModal(); d.scrollTop = 0;
@@ -296,8 +296,8 @@ function viewCases() {
   const n = [...S.cases.values()].filter(unpublished).length;
   $("view").replaceChildren(
     h("div", { cls: "bar" }, h("label", {}, "圖層", sel), h("label", {}, "搜尋", q), h("label", {}, "篩選", flt), h("span", { cls: "grow" }),
-      btn("重新讀取", e => refresh(e.currentTarget)), isAdmin() && btn("匯入 CSV", pickCsv), canEdit() && btn("新增案件", () => openNew(), "pri")),
-    n ? h("p", { cls: "msg warn", style: "margin:0 0 12px" }, n + " 筆修改已存進資料庫，還沒發布到民眾看的地圖。") : "",
+      btn("重新讀取", e => refresh(e.currentTarget)), isAdmin() && btn("匯入 CSV", pickCsv), canEdit() && btn("發布到地圖", e => publish(e.currentTarget)), canEdit() && btn("新增案件", () => openNew(), "pri")),
+    n ? h("p", { cls: "msg warn", style: "margin:0 0 12px" }, n + " 筆修改已存進資料庫，還沒發布到民眾看的地圖。確認沒問題後，按「發布到地圖」。") : "",
     h("div", { id: "listBox" }));
   list();
 }
@@ -544,6 +544,33 @@ async function setState(id, state) {
   try { mergeRows(await api("setState", { id, state, version: S.cases.get(id)["版本"] })); }
   catch (e) { if (e.code === "CONFLICT") mergeRows(e.data); throw e; }
   if (F) closeEditor(); toast(state === "回收桶" ? "已移到回收桶" : "已救回"); go(S.tab);
+}
+
+// ===== 發布到地圖：先看民眾的地圖會變什麼，確定才上傳 GitHub =====
+async function publish(b) {
+  if (!await leaveEditor()) return;
+  await run(b, "比對中…", async () => {
+    loadBoot(await api("boot")); const p = await api("publish", { mode: "preview" }), real = p.layers.filter(l => l.real), tidy = p.layers.filter(l => !l.real);
+    if (!p.layers.length) { viewCases(); return tell("不用發布", "民眾的地圖已經是最新的。"); }
+    const lack = id => { const c = S.cases.get(id), m = c ? missing(c) : []; return m.length ? h("span", { cls: "tag bad", style: "margin-left:8px" }, "缺" + m.join("、")) : ""; };
+    const rows = (t, a, f) => a.length ? h("li", {}, t + " " + a.length + " 個點位", h("ul", {}, a.slice(0, 40).map(x => h("li", {}, x.no || "（沒有編號）", f ? f(x) : "")), a.length > 40 ? h("li", {}, "…還有 " + (a.length - 40) + " 個") : "")) : "";
+    const cks = real.map(l => [h("input", { type: "checkbox", checked: true }), l]), tck = h("input", { type: "checkbox", checked: true });
+    const days = p.expires ? Math.ceil((new Date(p.expires) - Date.now()) / 864e5) : 999;
+    $("dlg").className = "big";
+    const a = await ask("發布到民眾的地圖", [h("p", { cls: "sub" }, "下面是民眾的地圖會有的變化。不想現在發布的圖層，請取消打勾。"),
+      days <= 30 ? h("p", { cls: "msg warn" }, "GitHub 鑰匙再 " + days + " 天到期（" + p.expires + "），請管理員提早更換。") : "",
+      cks.map(([i, l]) => h("div", { cls: "card", style: "margin:14px 0 0" }, h("label", { cls: "check", style: "padding:0" }, i, h("b", {}, l.label), l.isNew ? h("span", { cls: "tag warn" }, "新圖層") : ""),
+        h("div", { cls: "diff", style: "margin-top:6px" }, l.renamed ? h("p", { cls: "sub" }, "圖層改名，原本是「" + l.renamed + "」") : "", h("p", { cls: "sub" }, "地圖上 " + l.before + " 個點位 → 發布後 " + l.after + " 個"),
+          h("ul", {}, rows("新增", l.add, x => lack(x.id)), rows("修改", l.edit, x => [h("small", {}, "改了：" + x.fields.join("、")), lack(x.id)]), rows("從地圖移除", l.del))))),
+      tidy.length ? h("label", { cls: "check", style: "margin-top:10px" }, tck, "順便整理 " + tidy.length + " 個圖層的檔案格式（案件內容不變）") : ""],
+      [["no", "先不要"], ["yes", "確定發布", "pri"]]);
+    if (a !== "yes") return viewCases();
+    const go = cks.filter(x => x[0].checked).map(x => x[1]).concat(tck.checked ? tidy : []); if (!go.length) { viewCases(); return toast("沒有選擇圖層，地圖沒有變動"); }
+    toast("發布中，請不要關閉網頁…"); b.textContent = "發布中…";
+    try { const d = await api("publish", { mode: "go", head: p.head, layers: go.map(l => ({ code: l.code, stamp: l.stamp })) }); d.layers.forEach(x => { const l = S.layers.find(y => y.code === x.code); if (l) l.published = x.published; }); }
+    finally { viewCases(); }
+    await tell("已經發布", "已上傳 " + go.length + " 個圖層到 GitHub。\n\n地圖通常一兩分鐘會更新，最慢約十分鐘。請打開地圖，按 Ctrl + Shift + R 確認。");
+  });
 }
 
 // ===== 匯入 CSV（限管理員）：先比對、看過差異，確定才寫入 =====

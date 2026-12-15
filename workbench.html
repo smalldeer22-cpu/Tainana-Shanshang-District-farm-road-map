@@ -58,7 +58,8 @@
   #map { isolation:isolate; height:230px; border-radius:8px; margin-top:12px; background:#EEE9F7; }
   .photos { display:flex; flex-wrap:wrap; gap:10px; margin-bottom:8px; } .ph { width:112px; } .ph img { width:112px; height:84px; object-fit:cover; border-radius:8px; background:#EEE9F7; display:block; }
   .ph button { width:100%; min-height:32px; padding:2px; margin-top:4px; font-size:14px; } .add { display:flex; gap:8px; }
-  .log { list-style:none; margin:0; padding:0; } .log > li { border-top:1px solid var(--line); padding:10px 0; } .log > li:first-child { border:0; }
+  .ph.job img { opacity:.55; } .ph .note { font-size:13px; margin-top:4px; } .ph.fail { width:200px; } .ph.fail img { width:112px; } .drop { display:flex; flex-wrap:wrap; gap:8px 12px; align-items:center; } .block.over { border:2px dashed var(--main); background:var(--tint); } details summary { cursor:pointer; color:var(--sub); font-size:14px; padding:6px 0 0; }
+  .note.bad { color:var(--bad); } .log { list-style:none; margin:0; padding:0; } .log > li { border-top:1px solid var(--line); padding:10px 0; } .log > li:first-child { border:0; }
   .log .head { display:flex; gap:4px 10px; flex-wrap:wrap; align-items:center; } .log .ch { color:var(--sub); font-size:15px; overflow-wrap:anywhere; } .log b { color:var(--ink); }
   dialog { border:0; border-radius:14px; padding:24px; width:min(520px,92vw); color:var(--ink); } dialog::backdrop { background:rgba(40,25,80,.45); }
   dialog .acts { display:flex; gap:10px; justify-content:flex-end; flex-wrap:wrap; margin-top:20px; } dialog p { white-space:pre-line; overflow-wrap:anywhere; }
@@ -322,10 +323,10 @@ function list() {
 }
 
 // ===== 編輯案件 =====
-const isDirty = () => !!F && Object.keys(F.vals).some(k => F.vals[k] !== F.orig[k]);
+const isDirty = () => !!F && (F.up > 0 || Object.keys(F.vals).some(k => F.vals[k] !== F.orig[k]));
 async function leaveEditor() {
   if (!F) return true;
-  if (isDirty() && await ask("還沒儲存", "這個案件有修改還沒儲存，要放棄嗎？", [["no", "繼續編輯", "pri"], ["yes", "放棄修改", "del"]]) !== "yes") return false;
+  if (isDirty() && await ask("還沒儲存", F.up > 0 ? "還有照片正在上傳或沒有上傳成功，要放棄嗎？" : "這個案件有修改還沒儲存，要放棄嗎？", [["no", "繼續編輯", "pri"], ["yes", "放棄修改", "del"]]) !== "yes") return false;
   closeEditor(); return true;
 }
 function closeEditor() { F = null; if (map) { map.remove(); map = null; } $("editor").hidden = true; $("editor").replaceChildren(); document.body.classList.remove("editing"); list(); }
@@ -391,16 +392,70 @@ function pickList(input, known) {
   });
   return h("div", { cls: "pick" }, input, ul);
 }
+// ===== 照片：選好就自動上傳，連結自動填入 =====
+const toBase64 = blob => new Promise((ok, no) => { const r = new FileReader(); r.onload = () => ok(r.result.split(",")[1]); r.onerror = () => no(new Error("讀不到檔案")); r.readAsDataURL(blob); });
+// 另外做一張給地圖看的版本：長邊最多 2000 點，開地圖比較快，也不會帶出拍照的手機和位置資訊
+async function displayCopy(file) {
+  const img = await createImageBitmap(file), k = Math.min(1, 2000 / Math.max(img.width, img.height)), c = h("canvas", { width: Math.round(img.width * k), height: Math.round(img.height * k) }), g = c.getContext("2d");
+  g.fillStyle = "#fff"; g.fillRect(0, 0, c.width, c.height); g.drawImage(img, 0, 0, c.width, c.height); img.close();
+  return new Promise(ok => c.toBlob(ok, "image/jpeg", .86));
+}
+["dragover", "drop"].forEach(n => window.addEventListener(n, e => e.preventDefault())); // 拖歪了也不會讓瀏覽器跳去開照片
+// 由瀏覽器直接傳到 imgbb，拿回「直接連結」
+async function sendImgbb(key, name, blob) {
+  if (!key) throw new Error("還沒設定 imgbb 鑰匙，請聯絡管理員");
+  const body = new FormData(); body.append("image", blob, name + ".jpg"); body.append("name", name); let d;
+  try { d = await (await fetch("https://api.imgbb.com/1/upload?key=" + encodeURIComponent(key), { method: "POST", body, referrerPolicy: "no-referrer" })).json(); }
+  catch (e) { throw new Error("連不到 imgbb"); }
+  if (d && d.success && d.data && /^https:\/\/i\.ibb\.co\//.test(d.data.url)) return { url: d.data.url, del: d.data.delete_url || "" };
+  const why = d && d.error && d.error.message || "沒有說明原因"; throw new Error(/api.*key|key.*api/i.test(why) ? "imgbb 鑰匙不正確，請聯絡管理員" : "imgbb 回覆：" + why);
+}
+let photoQueue = Promise.resolve(); // 一張一張傳，避免塞車
 function photoBox(f) {
-  const box = h("div", { cls: "wide block" });
-  const draw = () => {
-    const urls = splitPhotos(F.vals[f.name]), set = a => { const s = a.join(","); F.vals[f.name] = s === splitPhotos(F.orig[f.name]).join(",") ? F.orig[f.name] : s; draw(); };
-    const inp = h("input", { "aria-label": f.name + "網址", placeholder: "貼上照片的直接連結網址" });
-    const add = () => { const a = splitPhotos(inp.value); if (!a.length) return; if (a.some(u => !/^https:\/\/\S+$/.test(u))) return tell("網址不對", "照片網址要以 https:// 開頭。"); if (a.some(u => /^https:\/\/ibb\.co\//.test(u))) return tell("這是檢視器連結", "imgbb 請改用「直接連結」，開頭是 https://i.ibb.co/。"); set(urls.concat(a)); };
-    box.replaceChildren(h("div", { cls: "lab" }, f.name + "（" + urls.length + " 張）", f.pub ? "" : h("span", { cls: "tag", style: "margin-left:6px" }, "內部")),
-      urls.length ? h("div", { cls: "photos" }, urls.map((u, i) => h("div", { cls: "ph" }, h("a", { href: safeUrl(u), target: "_blank", rel: "noopener" }, h("img", { src: safeUrl(u) && photoSrc(u), alt: f.name + "第 " + (i + 1) + " 張", loading: "lazy", referrerpolicy: "no-referrer" })), canEdit() && btn("移除", () => set(urls.filter((x, j) => j !== i)))))) : "",
-      canEdit() ? h("div", { cls: "add" }, inp, btn("加入", add)) : "");
+  const me = F, box = h("div", { cls: "wide block" }), jobs = [];
+  const put = a => { const s = a.join(","); me.vals[f.name] = s === splitPhotos(me.orig[f.name]).join(",") ? me.orig[f.name] : s; draw(); };
+  const finish = (job, url) => { jobs.splice(jobs.indexOf(job), 1); me.up--; URL.revokeObjectURL(job.src); if (url) put(splitPhotos(me.vals[f.name]).concat(url)); else draw(); };
+  const send = async (job, mode) => {
+    job.state = mode === "drive" ? "處理中…" : "上傳中…"; job.err = ""; draw();
+    try {
+      if (!job.display) { try { job.display = await displayCopy(job.file); } catch (e) { throw Object.assign(new Error("這個檔案打不開。iPhone 的 HEIC 照片請先轉成 JPG"), { code: "BAD" }); } }
+      if (mode === "new") { // 1. 原始檔存雲端硬碟
+        const a = await api("uploadPhoto", { mode, layer: me.layer, id: me.id, caseNo: me.vals["案件編號"], field: f.name, name: job.file.name, original: await toBase64(job.file) });
+        Object.assign(job, { photoId: a.photoId, key: a.key, name: a.name }); if (a.dup.length) job.dup = a.dup;
+      }
+      let d;
+      if (mode === "drive") d = await api("uploadPhoto", { mode, photoId: job.photoId });
+      else { // 2. 顯示用的傳 imgbb  3. 回報網址
+        if (!job.got) try { job.got = await sendImgbb(job.key, job.name, job.display); } catch (e) { job.state = ""; job.err = e.message + "。原始檔已存進雲端硬碟。"; return draw(); }
+        d = await api("uploadPhoto", { mode: "done", photoId: job.photoId, url: job.got.url, del: job.got.del });
+      }
+      finish(job, d.url); if (F === me) toast("照片已上傳，記得按「儲存」");
+      if (job.dup) { const x = job.dup[job.dup.length - 1]; tell("這張照片以前上傳過", "「" + job.file.name + "」和下面這張一模一樣：\n\n" + x.time + " " + who(x.by) + "\n" + layerName(x.layer) + "　" + (x.caseNo || "（沒有編號）") + "　" + x.field + "\n\n請確認沒有選錯照片。確定沒錯可以繼續。"); }
+    } catch (e) { if (!e.code) console.error(e); job.state = ""; job.err = e.code ? e.message : "上傳失敗"; job.login = e.code === "NEED_LOGIN" || e.code === "DENIED"; draw(); }
   };
+  const addFiles = list => {
+    if (!me.vals["案件編號"]) return tell("請先填案件編號", "照片會用案件編號來命名和留紀錄，請先填好案件編號再上傳。");
+    const bad = [];
+    [...list].forEach(file => {
+      if (file.type && !/^image\//.test(file.type)) return bad.push(file.name + "：不是照片"); if (file.size > 12 * 1024 * 1024) return bad.push(file.name + "：超過 12 MB");
+      const job = { file, src: URL.createObjectURL(file), state: "排隊中…", err: "" }; jobs.push(job); me.up = (me.up || 0) + 1; photoQueue = photoQueue.then(() => jobs.includes(job) && send(job, "new"));
+    });
+    draw(); if (bad.length) tell("有檔案不能上傳", bad.join("\n"));
+  };
+  const addUrl = inp => { const a = splitPhotos(inp.value); if (!a.length) return; if (a.some(u => !/^https:\/\/\S+$/.test(u))) return tell("網址不對", "照片網址要以 https:// 開頭。"); if (a.some(u => /^https:\/\/ibb\.co\//.test(u))) return tell("這是檢視器連結", "imgbb 請改用「直接連結」，開頭是 https://i.ibb.co/。"); put(splitPhotos(me.vals[f.name]).concat(a)); };
+  let pasteOpen = false;
+  function draw() {
+    const urls = splitPhotos(me.vals[f.name]), file = h("input", { type: "file", accept: "image/*", multiple: true, hidden: true, on: { change: e => addFiles(e.target.files) } }), inp = h("input", { "aria-label": f.name + "網址", placeholder: "貼上照片的直接連結網址" });
+    box.replaceChildren(h("div", { cls: "lab" }, f.name + "（" + urls.length + " 張）", f.pub ? "" : h("span", { cls: "tag", style: "margin-left:6px" }, "內部")),
+      urls.length || jobs.length ? h("div", { cls: "photos" }, urls.map((u, i) => h("div", { cls: "ph" }, h("a", { href: safeUrl(u), target: "_blank", rel: "noopener" }, h("img", { src: safeUrl(u) && photoSrc(u), alt: f.name + "第 " + (i + 1) + " 張", loading: "lazy", referrerpolicy: "no-referrer" })), canEdit() && btn("移除", () => put(urls.filter((x, j) => j !== i))))),
+        jobs.map(j => h("div", { cls: "ph job" + (j.err ? " fail" : "") }, h("img", { src: j.src, alt: j.file.name }), j.state ? h("p", { cls: "note", role: "status" }, j.state) : [h("p", { cls: "note bad" }, j.err), !j.login && btn("重試", () => send(j, j.photoId ? "retry" : "new")), j.photoId && btn("先用雲端硬碟", () => send(j, "drive")), btn("取消", () => finish(j))]))) : "",
+      canEdit() ? h("div", { cls: "drop" }, btn("選擇照片上傳", () => file.click(), "pri"), h("span", { cls: "sub" }, "可一次選多張，或把照片拖進來"), file) : "",
+      canEdit() ? h("details", { open: pasteOpen, on: { toggle: e => pasteOpen = e.target.open } }, h("summary", {}, "改用貼網址"), h("div", { cls: "add", style: "margin-top:8px" }, inp, btn("加入", () => addUrl(inp)))) : "");
+  }
+  if (canEdit()) {
+    box.addEventListener("dragover", e => { e.preventDefault(); box.classList.add("over"); }); box.addEventListener("dragleave", e => { if (!box.contains(e.relatedTarget)) box.classList.remove("over"); });
+    box.addEventListener("drop", e => { e.preventDefault(); box.classList.remove("over"); if (e.dataTransfer.files.length) addFiles(e.dataTransfer.files); });
+  }
   draw(); return box;
 }
 let map = null, mapLayer = null;
@@ -452,6 +507,7 @@ async function caseLog(id) {
 // 同一個案件有多個點位時，這些欄位通常要一起改
 const SHARED = ["案件編號", "完工日期", "派工時機", "案件狀態", "決標金額", "施工廠商", "監造廠商", "採購網址"];
 async function saveCase(b) {
+  if (F.up > 0) return tell("照片還沒傳完", "請等照片上傳完成再儲存。上傳失敗的照片請按「重試」或「取消」。");
   const f = F, values = {}; Object.keys(f.vals).forEach(k => { if (f.vals[k] !== f.orig[k]) values[k] = f.vals[k]; });
   if (!Object.keys(values).length) return toast("沒有修改，不用儲存");
   const err = [];

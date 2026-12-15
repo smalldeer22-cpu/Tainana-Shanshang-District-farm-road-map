@@ -4,153 +4,552 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex, nofollow">
-<title>山上道路工作面板</title>
+<title>道路工作面板</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
 <style>
-  :root { --main:#7B5FD6; --main-dark:#5B41B5; --soft:#F8F4FE; --line:#E2D8F2; --ink:#2E2545; --sub:#6A6080; --bad:#B3261E; }
-  * { box-sizing: border-box; }
-  body { margin:0; min-height:100vh; background:var(--soft); color:var(--ink); font:16px/1.6 "Microsoft JhengHei","PingFang TC",sans-serif; }
+  :root { --main:#7B5FD6; --dark:#5B41B5; --soft:#F8F4FE; --tint:#F1ECFB; --line:#E2D8F2; --ink:#2E2545; --sub:#665C7C; --bad:#B3261E; --badbg:#FDECEA; --ok:#1B6E3C; --okbg:#E6F4EA; --warn:#7A4B00; --warnbg:#FFF3D6; }
+  * { box-sizing:border-box; }
+  body { margin:0; min-height:100vh; background:var(--soft); color:var(--ink); font:16px/1.6 "Microsoft JhengHei","PingFang TC","Noto Sans TC",sans-serif; }
   [hidden] { display:none !important; }
+  h1 { font-size:24px; margin:0 0 6px; } h2 { font-size:20px; margin:0; } h3 { font-size:17px; margin:0 0 8px; }
+  p { margin:0; } .sub { color:var(--sub); font-size:15px; }
+  button, input, select, textarea { font:inherit; color:inherit; }
+  button { min-height:40px; padding:6px 16px; border:1px solid var(--main); border-radius:8px; background:#fff; color:var(--dark); cursor:pointer; white-space:nowrap; }
+  button:hover { background:var(--tint); }
+  button.pri { background:var(--main); color:#fff; } button.pri:hover { background:var(--dark); }
+  button.del { border-color:var(--bad); color:var(--bad); } button.del:hover { background:var(--badbg); }
+  button.link { border:0; padding:2px 4px; min-height:32px; text-decoration:underline; background:none; }
+  button:disabled { opacity:.55; cursor:progress; }
+  input, select, textarea { width:100%; min-height:40px; padding:6px 10px; border:1px solid #B9ACD6; border-radius:8px; background:#fff; }
+  input[type=checkbox] { width:20px; min-height:20px; height:20px; margin:0; flex:none; accent-color:var(--main); }
+  :is(button,input,select,textarea,a,tr):focus-visible { outline:3px solid #FFB400; outline-offset:1px; }
   .login { min-height:100vh; display:flex; align-items:center; justify-content:center; padding:20px; }
   .login-box { width:100%; max-width:420px; background:#fff; border:1px solid var(--line); border-radius:16px; padding:36px 28px; text-align:center; }
-  h1 { font-size:24px; margin:0 0 6px; }
-  .sub { color:var(--sub); margin:0 0 24px; }
-  #googleBtn { display:flex; justify-content:center; min-height:44px; }
-  .msg { margin:20px 0 0; padding:12px 14px; border-radius:10px; text-align:left; background:#F1ECFB; color:var(--main-dark); overflow-wrap:anywhere; }
-  .msg.bad { background:#FDECEA; color:var(--bad); }
-  header { background:var(--main); color:#fff; padding:12px 20px; display:flex; flex-wrap:wrap; gap:8px 16px; align-items:center; justify-content:space-between; }
-  header strong { font-size:18px; }
-  .who { display:flex; gap:12px; align-items:center; }
-  .who button { font:inherit; font-size:15px; min-height:40px; padding:4px 14px; border:1px solid #fff; border-radius:8px; background:transparent; color:#fff; cursor:pointer; }
-  .who button:hover { background:var(--main-dark); }
-  button:focus-visible { outline:3px solid #FFD24D; outline-offset:2px; }
-  main { max-width:900px; margin:0 auto; padding:24px 20px 48px; }
-  h2 { font-size:20px; margin:0 0 4px; }
-  ul { list-style:none; margin:16px 0 0; padding:0; background:#fff; border:1px solid var(--line); border-radius:12px; }
-  li { display:flex; justify-content:space-between; gap:16px; padding:12px 16px; border-top:1px solid var(--line); }
-  li:first-child { border-top:0; }
-  li span:last-child { white-space:nowrap; font-variant-numeric:tabular-nums; color:var(--sub); }
+  #googleBtn { display:flex; justify-content:center; min-height:44px; margin-top:24px; }
+  .msg { margin-top:16px; padding:10px 14px; border-radius:10px; text-align:left; background:var(--tint); color:var(--dark); overflow-wrap:anywhere; }
+  .msg.bad { background:var(--badbg); color:var(--bad); } .msg.ok { background:var(--okbg); color:var(--ok); } .msg.warn { background:var(--warnbg); color:var(--warn); }
+  header { background:var(--main); color:#fff; padding:10px 20px; display:flex; flex-wrap:wrap; gap:6px 16px; align-items:center; justify-content:space-between; }
+  header strong { font-size:18px; } header div { display:flex; gap:12px; align-items:center; }
+  header button { border-color:#fff; background:transparent; color:#fff; } header button:hover { background:var(--dark); }
+  nav { background:#fff; border-bottom:1px solid var(--line); padding:0 12px; display:flex; overflow-x:auto; }
+  nav button { border:0; border-bottom:3px solid transparent; border-radius:0; min-height:48px; background:none; color:var(--sub); }
+  nav button[aria-current=page] { border-color:var(--main); color:var(--dark); font-weight:bold; }
+  main { padding:20px; max-width:1500px; margin:0 auto; }
+  .bar { display:flex; flex-wrap:wrap; gap:10px; align-items:end; margin-bottom:12px; }
+  .bar label { font-size:14px; color:var(--sub); flex:1 1 180px; max-width:320px; } .bar .grow { flex:1; }
+  .card { background:#fff; border:1px solid var(--line); border-radius:12px; padding:16px; margin-bottom:16px; }
+  .tbl { background:#fff; border:1px solid var(--line); border-radius:12px; overflow-x:auto; }
+  table { width:100%; border-collapse:collapse; } th { text-align:left; font-size:14px; color:var(--sub); font-weight:normal; white-space:nowrap; }
+  th, td { padding:9px 12px; border-top:1px solid var(--line); vertical-align:middle; } thead th { border-top:0; background:#FBF9FF; }
+  tbody tr.row { cursor:pointer; } tbody tr.row:hover { background:#FBF9FF; } tbody tr.on { background:var(--tint) !important; }
+  td.num { text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap; } td.id { min-width:220px; }
+  .tag { display:inline-block; font-size:13px; line-height:1.5; padding:1px 8px; border-radius:6px; white-space:nowrap; background:var(--tint); color:var(--dark); }
+  .tag:empty { display:none; } td.id .tag { margin:0 6px 0 0; } .tag.ok { background:var(--okbg); color:var(--ok); } .tag.bad { background:var(--badbg); color:var(--bad); } .tag.warn { background:var(--warnbg); color:var(--warn); }
+  #editor { position:fixed; inset:0 0 0 auto; width:min(620px,100%); background:#fff; border-left:1px solid var(--line); box-shadow:-6px 0 24px rgba(60,40,120,.14); display:flex; flex-direction:column; z-index:10; }
+  #editor .top, #editor .foot { padding:12px 20px; display:flex; gap:10px; align-items:center; flex-wrap:wrap; border-bottom:1px solid var(--line); }
+  #editor .foot { border:0; border-top:1px solid var(--line); } #editor .top h2 { flex:1; min-width:0; overflow-wrap:anywhere; font-size:18px; }
+  #editor .body { flex:1; overflow-y:auto; padding:16px 20px 28px; }
+  .grid { display:grid; grid-template-columns:1fr 1fr; gap:14px; } .grid .wide { grid-column:1/-1; }
+  .f > label, .lab { display:block; font-size:14px; color:var(--sub); margin-bottom:3px; } .f.dirty input { border-color:var(--main); background:#FBF9FF; }
+  .f .note { font-size:14px; color:var(--sub); margin-top:3px; overflow-wrap:anywhere; } .f .note.bad { color:var(--bad); } .f .note.warn { color:var(--warn); }
+  .block { border:1px solid var(--line); border-radius:12px; padding:14px; } .two { display:grid; grid-template-columns:150px 1fr; gap:10px; } .half { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:10px; }
+  #map { height:230px; border-radius:8px; margin-top:12px; background:#EEE9F7; }
+  .photos { display:flex; flex-wrap:wrap; gap:10px; margin-bottom:8px; } .ph { width:112px; } .ph img { width:112px; height:84px; object-fit:cover; border-radius:8px; background:#EEE9F7; display:block; }
+  .ph button { width:100%; min-height:32px; padding:2px; margin-top:4px; font-size:14px; } .add { display:flex; gap:8px; }
+  .log { list-style:none; margin:0; padding:0; } .log > li { border-top:1px solid var(--line); padding:10px 0; } .log > li:first-child { border:0; }
+  .log .head { display:flex; gap:4px 10px; flex-wrap:wrap; align-items:center; } .log .ch { color:var(--sub); font-size:15px; overflow-wrap:anywhere; } .log b { color:var(--ink); }
+  dialog { border:0; border-radius:14px; padding:24px; width:min(520px,92vw); color:var(--ink); } dialog::backdrop { background:rgba(40,25,80,.45); }
+  dialog .acts { display:flex; gap:10px; justify-content:flex-end; flex-wrap:wrap; margin-top:20px; } dialog p { white-space:pre-line; overflow-wrap:anywhere; }
+  .check { display:flex; gap:10px; align-items:center; padding:8px 0; }
+  #toast { position:fixed; left:50%; bottom:24px; transform:translateX(-50%); background:#2E2545; color:#fff; padding:10px 20px; border-radius:10px; z-index:30; max-width:90vw; }
+  .empty { padding:36px 16px; text-align:center; color:var(--sub); }
+  @media (min-width:1200px) { body.editing main { margin-right:620px; } body.editing .opt { display:none; } }
+  @media (max-width:760px) { main { padding:14px; } .grid, .two { grid-template-columns:1fr; } .opt { display:none; } td.id { min-width:150px; } th, td { padding:8px; } }
 </style>
 </head>
 <body>
 
 <section class="login" id="loginView">
   <div class="login-box">
-    <h1>山上道路工作面板</h1>
+    <h1 id="loginTitle">道路工作面板</h1>
     <p class="sub">限白名單內的同仁使用</p>
+    <div id="officePick" hidden style="margin-top:20px;text-align:left"><label class="lab" for="officeSel">請選擇公所</label><select id="officeSel"></select></div>
     <div id="googleBtn"></div>
     <p class="msg" id="loginMsg" role="status" hidden></p>
   </div>
 </section>
 
-<section id="homeView" hidden>
-  <header>
-    <strong>山上道路工作面板</strong>
-    <div class="who"><span id="whoText"></span><button type="button" id="logoutBtn">登出</button></div>
-  </header>
-  <main>
-    <h2>目前的圖層</h2>
-    <p class="sub" id="totalText" style="margin:0"></p>
-    <ul id="layerList"></ul>
-  </main>
+<section id="appView" hidden>
+  <header><strong id="appTitle"></strong><div><span id="whoText"></span><button type="button" id="logoutBtn">登出</button></div></header>
+  <nav id="tabs" aria-label="功能"></nav>
+  <main id="view"></main>
+  <aside id="editor" aria-label="編輯案件" hidden></aside>
 </section>
 
+<dialog id="dlg"></dialog>
+<div id="toast" role="status" hidden></div>
+<div id="lists" hidden></div>
+
 <script>
-  // ▼▼▼ 只需要改這一行：把引號裡的中文換成您的部署網址 ▼▼▼
-  const WORKBENCH_API = "https://script.google.com/macros/s/AKfycbzaS7JWzQ4iAf0_BqkGoMTL4ZPPzZrs4LD7GIUOine_cZUvNCJFBx-iyYGKNgQqlTA7/exec";
-  // ▲▲▲ 只需要改這一行 ▲▲▲
+"use strict";
+// ===== 公所名冊：以後新公所加入，在這裡多加一行 =====
+const OFFICES = [
+  { code: "67000220", name: "山上區公所", api: "https://script.google.com/macros/s/AKfycbzaS7JWzQ4iAf0_BqkGoMTL4ZPPzZrs4LD7GIUOine_cZUvNCJFBx-iyYGKNgQqlTA7/exec" }
+];
+const CLIENT_ID = "888735904987-o4tjjhkbacctt8pagjmvg4kv50a2i6c5.apps.googleusercontent.com";
 
-  const CLIENT_ID = "888735904987-o4tjjhkbacctt8pagjmvg4kv50a2i6c5.apps.googleusercontent.com";
-  const KEY = "wb_session";
-  const $ = id => document.getElementById(id);
-
-  // 通行證只放在這個分頁，關掉分頁就消失
-  function getSession() { try { return sessionStorage.getItem(KEY); } catch (e) { return memory; } }
-  let memory = null;
-  function setSession(v) {
-    memory = v;
-    try { v ? sessionStorage.setItem(KEY, v) : sessionStorage.removeItem(KEY); } catch (e) {}
+// ===== 小工具 =====
+const $ = id => document.getElementById(id);
+function h(tag, props, ...kids) {
+  const el = document.createElement(tag);
+  for (const [k, v] of Object.entries(props || {})) {
+    if (v === undefined || v === null || v === false) continue;
+    if (k === "on") for (const [ev, fn] of Object.entries(v)) el.addEventListener(ev, fn);
+    else if (k === "cls") el.className = v;
+    else if (k === "value") el.value = v;
+    else if (k === "checked" || k === "disabled") el[k] = !!v;
+    else el.setAttribute(k, v === true ? "" : v);
   }
+  el.append(...kids.flat().filter(x => x !== null && x !== undefined && x !== false));
+  return el;
+}
+const btn = (text, fn, cls) => h("button", { type: "button", cls, on: { click: fn } }, text);
+const store = (() => { const m = {}; return {
+  get: k => { try { return sessionStorage.getItem(k) ?? m[k] ?? null; } catch (e) { return m[k] ?? null; } },
+  set: (k, v) => { m[k] = v; try { v === null ? sessionStorage.removeItem(k) : sessionStorage.setItem(k, v); } catch (e) {} } }; })();
+let toastTimer;
+function toast(t) { $("toast").textContent = t; $("toast").hidden = false; clearTimeout(toastTimer); toastTimer = setTimeout(() => $("toast").hidden = true, 4000); }
 
-  function say(text, bad) {
-    $("loginMsg").hidden = !text;
-    $("loginMsg").textContent = text || "";
-    $("loginMsg").className = "msg" + (bad ? " bad" : "");
-  }
+// 詢問視窗：回傳按下的按鈕代號，按 Esc 等於取消（null）
+function ask(title, body, buttons) {
+  return new Promise(done => {
+    const d = $("dlg"); let ans = null;
+    d.replaceChildren(h("h3", {}, title), ...(typeof body === "string" ? [h("p", {}, body)] : [body].flat()),
+      h("div", { cls: "acts" }, buttons.map(b => btn(b[1], () => { ans = b[0]; d.close(); }, b[2]))));
+    d.onclose = () => done(ans);
+    d.showModal();
+  });
+}
+const tell = (title, body) => ask(title, body, [["ok", "知道了", "pri"]]);
 
-  async function api(action, data) {
-    let res;
-    try {
-      const r = await fetch(WORKBENCH_API, { method: "POST", body: JSON.stringify({ action, session: getSession(), ...data }) });
-      res = await r.json();
-    } catch (e) {
-      throw Object.assign(new Error("連不到後端。請檢查網路，並確認部署時「誰可以存取」選的是「所有人」"), { code: "NETWORK" });
+// ===== 狀態 =====
+const S = { office: null, user: null, info: null, layers: [], fields: [], cases: new Map(), people: {}, locked: [], tab: "cases", layer: "", q: "", filter: "" };
+let F = null; // 正在編輯的案件
+const isAdmin = () => S.user.role === "管理員";
+const canEdit = () => S.user.role !== "檢視者";
+const who = mail => S.people[String(mail).toLowerCase()] || mail;
+const layerName = code => (S.layers.find(l => l.code === code) || {}).label || code;
+const splitPhotos = s => String(s || "").split(/[;,\n\r]+/).map(u => u.trim()).filter(Boolean);
+const safeUrl = u => /^https?:\/\//i.test(u) ? u : null;
+function photoSrc(u) { // 雲端硬碟的分享網址要換成圖片網址，和地圖的做法相同
+  const m = /(drive|docs)\.google\.com/.test(u) && (u.match(/\/d\/([\w-]+)/) || u.match(/[?&]id=([\w-]+)/));
+  return m ? "https://lh3.googleusercontent.com/d/" + m[1] : u;
+}
+
+// ===== 和後端溝通 =====
+async function api(action, data) {
+  let res;
+  try {
+    const r = await fetch(S.office.api, { method: "POST", body: JSON.stringify({ action, session: store.get("wb_session"), ...data }) });
+    res = await r.json();
+  } catch (e) { throw Object.assign(new Error("連不到後端，請檢查網路後再試一次"), { code: "NETWORK" }); }
+  if (!res.ok) throw Object.assign(new Error(res.msg), { code: res.code, data: res.data });
+  return res;
+}
+// 執行一個動作：按鈕先變灰避免連按，失敗就跳說明
+async function run(button, label, fn) {
+  const old = button && button.textContent;
+  if (button) { if (button.disabled) return; button.disabled = true; button.textContent = label; }
+  try { return await fn(); }
+  catch (e) {
+    if (e.code === "NEED_LOGIN" || e.code === "DENIED") {
+      if (F && isDirty()) return await tell("需要重新登入", e.message + "\n\n您改的內容還沒儲存。請先把重要內容複製起來，再按右上角「登出」重新登入。");
+      return showLogin(e.message, true);
     }
-    if (!res.ok) throw Object.assign(new Error(res.msg), { code: res.code });
-    return res;
-  }
+    if (!e.code) console.error(e);
+    await tell("沒有完成", e.code ? e.message : "畫面發生問題，請重新整理後再試");
+  } finally { if (button) { button.disabled = false; button.textContent = old; } }
+}
+function toCase(cols, r) { const o = {}; cols.forEach((c, i) => o[c] = r[i]); return o; }
+function mergeRows(d) { d.rows.forEach(r => { const o = toCase(d.cols, r); S.cases.set(o["系統ID"], o); }); }
+function loadBoot(d) {
+  Object.assign(S, { user: d.user, info: d.office, layers: d.layers, fields: d.fields, people: d.people, locked: d.lockedPublic });
+  S.cases = new Map(); mergeRows(d);
+  if (S.layer !== "*" && !S.layers.some(l => l.code === S.layer)) { const has = new Set(live().map(c => String(c["圖層"]))); S.layer = (S.layers.filter(l => has.has(l.code)).pop() || { code: "*" }).code; }
+}
 
-  function showLogin(text, bad) {
-    $("homeView").hidden = true;
-    $("loginView").hidden = false;
-    $("layerList").replaceChildren();
-    say(text, bad);
+// ===== 座標換算（TWD97 ↔ WGS84）=====
+const G = (() => { const a = 6378137, f = 1 / 298.257223563, e2 = f * (2 - f), e4 = e2 * e2, e6 = e4 * e2;
+  return { a, e2, e4, e6, ep2: e2 / (1 - e2), k0: .9999, dx: 250000, lon0: 121 * Math.PI / 180 }; })();
+function toTwd97(lat, lng) {
+  const l = lat * Math.PI / 180, p = lng * Math.PI / 180 - G.lon0, nu = G.a / Math.sqrt(1 - G.e2 * Math.sin(l) ** 2);
+  const T = Math.tan(l) ** 2, C = G.ep2 * Math.cos(l) ** 2, A = Math.cos(l) * p;
+  const M = G.a * ((1 - G.e2 / 4 - 3 * G.e4 / 64 - 5 * G.e6 / 256) * l - (3 * G.e2 / 8 + 3 * G.e4 / 32 + 45 * G.e6 / 1024) * Math.sin(2 * l) + (15 * G.e4 / 256 + 45 * G.e6 / 1024) * Math.sin(4 * l) - (35 * G.e6 / 3072) * Math.sin(6 * l));
+  return { x: G.k0 * nu * (A + (1 - T + C) * A ** 3 / 6 + (5 - 18 * T + T * T + 72 * C - 58 * G.ep2) * A ** 5 / 120) + G.dx,
+    y: G.k0 * (M + nu * Math.tan(l) * (A * A / 2 + (5 - T + 9 * C + 4 * C * C) * A ** 4 / 24 + (61 - 58 * T + T * T + 600 * C - 330 * G.ep2) * A ** 6 / 720)) };
+}
+function toWgs84(x, y) {
+  const mu = y / G.k0 / (G.a * (1 - G.e2 / 4 - 3 * G.e4 / 64 - 5 * G.e6 / 256)), e1 = (1 - Math.sqrt(1 - G.e2)) / (1 + Math.sqrt(1 - G.e2));
+  const fp = mu + (3 * e1 / 2 - 27 * e1 ** 3 / 32) * Math.sin(2 * mu) + (21 * e1 * e1 / 16 - 55 * e1 ** 4 / 32) * Math.sin(4 * mu) + 151 * e1 ** 3 / 96 * Math.sin(6 * mu) + 1097 * e1 ** 4 / 512 * Math.sin(8 * mu);
+  const C = G.ep2 * Math.cos(fp) ** 2, T = Math.tan(fp) ** 2, s = 1 - G.e2 * Math.sin(fp) ** 2, R = G.a * (1 - G.e2) / s ** 1.5, N = G.a / Math.sqrt(s), D = (x - G.dx) / (N * G.k0);
+  return { lat: (fp - N * Math.tan(fp) / R * (D * D / 2 - (5 + 3 * T + 10 * C - 4 * C * C - 9 * G.ep2) * D ** 4 / 24 + (61 + 90 * T + 298 * C + 45 * T * T - 252 * G.ep2 - 3 * C * C) * D ** 6 / 720)) * 180 / Math.PI,
+    lng: (G.lon0 + (D - (1 + 2 * T + C) * D ** 3 / 6 + (5 - 2 * C + 28 * T - 3 * C * C + 8 * G.ep2 + 24 * T * T) * D ** 5 / 120) / Math.cos(fp)) * 180 / Math.PI };
+}
+// 看懂使用者貼上的座標，一律換成 TWD97
+function readCoord(text, fmt) {
+  const raw = text.trim();
+  if (!raw) return null;
+  if (/https?:|goo\.gl|www\./i.test(raw)) return { err: "請不要貼網址。在 Google 地圖對準位置按右鍵，點最上面那串數字複製" };
+  let n;
+  const dms = [...raw.matchAll(/(\d{1,3})\s*[°度]\s*(\d{1,2})\s*['′’分]\s*(\d+(?:\.\d+)?)/g)];
+  if (dms.length === 2) n = dms.map(m => +m[1] + m[2] / 60 + m[3] / 3600);
+  else {
+    const g = raw.match(/^\D*(\d{3},\d{3}(?:\.\d+)?)[,，\s]+\D*(\d,\d{3},\d{3}(?:\.\d+)?)\D*$/);
+    n = (g ? [g[1], g[2]].map(s => s.replace(/,/g, "")) : raw.replace(/[xy]\s*1(?!\d)/gi, " ").match(/\d+(?:\.\d+)?/g) || []).map(Number);
   }
-
-  async function showHome() {
-    const d = await api("home");
-    $("whoText").textContent = d.user.name + "（" + d.user.role + "）";
-    $("totalText").textContent = "共 " + d.layers.reduce((s, x) => s + x.count, 0) + " 個點位";
-    $("layerList").replaceChildren(...d.layers.map(x => {
-      const li = document.createElement("li"), a = document.createElement("span"), b = document.createElement("span");
-      a.textContent = x.label;
-      b.textContent = x.count + " 個點位";
-      li.append(a, b);
-      return li;
-    }));
-    $("loginView").hidden = true;
-    $("homeView").hidden = false;
+  if (n.length < 2) return { err: "還少一個數字，需要兩個數字，例如 23.104850, 120.340808" };
+  if (n.length > 2) return { err: "數字太多了，一次只能貼一個點位的兩個數字" };
+  const [lo, hi] = [...n].sort((a, b) => a - b);
+  if (lo >= 20 && lo <= 27 && hi >= 117 && hi <= 124) {
+    const t = toTwd97(lo, hi), name = fmt === "Google 地圖" ? "Google 地圖" : "WGS84";
+    return { x: Math.round(t.x), y: Math.round(t.y), note: name + "：" + raw, msg: (fmt === "TWD97" ? "這是經緯度，不是 TWD97，已自動換算。" : "已從 " + name + " 換算成 TWD97。") };
   }
+  if (lo >= 140000 && lo <= 360000 && hi >= 2400000 && hi <= 2830000)
+    return { x: lo, y: hi, note: "TWD97：" + raw, msg: (fmt === "WGS84" || fmt === "Google 地圖") ? "這已經是 TWD97，不用換算。" : "TWD97 座標，直接使用。" };
+  return { err: "這組數字不像臺灣的座標，請檢查有沒有漏打" };
+}
 
-  async function onGoogleLogin(resp) {
-    say("正在核對身分，請稍候…");
-    try {
-      const d = await api("login", { credential: resp.credential });
-      setSession(d.session);
-      await showHome();
-    } catch (e) {
-      setSession(null);
-      showLogin(e.message, true);
-    }
-  }
+// ===== 行政區界線：檢查點位有沒有在轄區內 =====
+let district = null;
+fetch("tainan_districts.geojson").then(r => r.json()).then(d => { district = d; if (F) drawMap(); }).catch(() => {});
+function townShape() { return district && S.info && district.features.find(f => String(f.properties.TOWN_ID || f.properties.TOWNCODE) === S.info.code); }
+function inTown(lat, lng) { // 回傳 null=無法判斷、0=在界內、其他=離邊界約幾公尺
+  const f = townShape(); if (!f) return null;
+  const polys = f.geometry.type === "Polygon" ? [f.geometry.coordinates] : f.geometry.coordinates;
+  const kx = 111320 * Math.cos(lat * Math.PI / 180), ky = 110574; let inside = false, best = Infinity;
+  polys.forEach(p => { let hit = false;
+    p.forEach(ring => { for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+      const [x1, y1] = ring[i], [x2, y2] = ring[j];
+      if ((y1 > lat) !== (y2 > lat) && lng < (x2 - x1) * (lat - y1) / (y2 - y1) + x1) hit = !hit;
+      const ax = (x1 - lng) * kx, ay = (y1 - lat) * ky, dx = (x2 - x1) * kx, dy = (y2 - y1) * ky, L = dx * dx + dy * dy;
+      const t = L ? Math.max(0, Math.min(1, -(ax * dx + ay * dy) / L)) : 0; best = Math.min(best, Math.hypot(ax + t * dx, ay + t * dy));
+    } }); if (hit) inside = true; });
+  return inside || best <= 30 ? 0 : Math.round(best); // 界線圖本身有誤差，30 公尺內不警告
+}
 
-  $("logoutBtn").onclick = () => {
-    api("logout").catch(() => {});
-    setSession(null);
-    if (window.google) google.accounts.id.disableAutoSelect();
-    showLogin("已登出");
+// ===== 登入 =====
+function say(text, bad) { const m = $("loginMsg"); m.hidden = !text; m.textContent = text || ""; m.className = "msg" + (bad ? " bad" : ""); }
+function showLogin(text, bad) {
+  store.set("wb_session", null); F = null; S.cases = new Map();
+  $("editor").hidden = true; document.body.classList.remove("editing"); $("view").replaceChildren();
+  $("appView").hidden = true; $("loginView").hidden = false; say(text, bad);
+}
+async function enter() {
+  const d = await api("boot"); loadBoot(d);
+  $("appTitle").textContent = d.office.name + " 道路工作面板"; $("whoText").textContent = d.user.name + "（" + d.user.role + "）";
+  $("loginView").hidden = true; $("appView").hidden = false; say(""); go("cases");
+}
+function setupGoogle() {
+  if (!window.google || !S.office) return;
+  google.accounts.id.initialize({ client_id: CLIENT_ID, nonce: "office:" + S.office.code + ":" + Math.random().toString(36).slice(2),
+    callback: async resp => {
+      say("正在核對身分並讀取案件，請稍候…");
+      try { const d = await api("login", { credential: resp.credential }); store.set("wb_session", d.session); await enter(); }
+      catch (e) { showLogin(e.message, true); }
+    } });
+  $("googleBtn").replaceChildren();
+  google.accounts.id.renderButton($("googleBtn"), { theme: "outline", size: "large", text: "signin_with", locale: "zh_TW", width: 280 });
+}
+function pickOffice(code) { S.office = OFFICES.find(o => o.code === code) || OFFICES[0]; store.set("wb_office", S.office.code); $("loginTitle").textContent = S.office.name + " 道路工作面板"; setupGoogle(); }
+window.onGoogleLibraryLoad = setupGoogle;
+$("logoutBtn").onclick = async () => {
+  if (!await leaveEditor()) return;
+  api("logout").catch(() => {}); if (window.google) google.accounts.id.disableAutoSelect(); showLogin("已登出");
+};
+
+// ===== 分頁 =====
+const TABS = [["cases", "案件"], ["log", "修改紀錄"], ["bin", "回收桶"], ["layers", "圖層", 1], ["fields", "欄位", 1], ["backups", "備份", 1]];
+async function go(tab) {
+  if (tab !== "cases" && !await leaveEditor()) return;
+  S.tab = tab;
+  $("tabs").replaceChildren(...TABS.filter(t => !t[2] || isAdmin()).map(t => h("button", { type: "button", "aria-current": t[0] === tab ? "page" : null, on: { click: () => go(t[0]) } }, t[1])));
+  ({ cases: viewCases, log: viewLog, bin: viewBin, layers: viewLayers, fields: viewFields, backups: viewBackups })[tab]();
+}
+async function refresh(b) { await run(b, "讀取中…", async () => { loadBoot(await api("boot")); go(S.tab); toast("已更新成最新資料"); }); }
+
+// ===== 案件清單 =====
+const live = () => [...S.cases.values()].filter(c => c["資料狀態"] === "使用中");
+const done = c => /完工|結案/.test(c["案件狀態"]);
+const missing = c => { const m = []; if (done(c) && !c["完工日期"]) m.push("完工日期"); if (!c["採購網址"]) m.push("採購網址"); if (!splitPhotos(c["施工前照片"]).length) m.push("施工前照片"); if (done(c) && !splitPhotos(c["施工後照片"]).length) m.push("施工後照片"); return m; };
+const unpublished = c => { const l = S.layers.find(x => x.code === String(c["圖層"])); return !l || !l.published || c["最後修改時間"] > l.published; };
+const siblings = c => live().filter(o => o["圖層"] === c["圖層"] && o["案件編號"] === c["案件編號"]).sort((a, b) => a["順序"] - b["順序"]);
+const money = v => typeof v === "number" ? v.toLocaleString() : String(v);
+function viewCases() {
+  const sel = h("select", { on: { change: e => { S.layer = e.target.value; list(); } } }, [...S.layers].reverse().map(l => h("option", { value: l.code }, l.label)), h("option", { value: "*" }, "全部圖層"));
+  sel.value = S.layer;
+  const flt = h("select", { on: { change: e => { S.filter = e.target.value; list(); } } }, [["", "全部案件"], ["miss", "資料有缺"], ["unpub", "還沒發布到地圖"]].map(o => h("option", { value: o[0] }, o[1])));
+  flt.value = S.filter;
+  const q = h("input", { type: "search", placeholder: "編號、廠商、搶修類型", value: S.q, on: { input: e => { S.q = e.target.value; list(); } } });
+  const n = [...S.cases.values()].filter(unpublished).length;
+  $("view").replaceChildren(
+    h("div", { cls: "bar" }, h("label", {}, "圖層", sel), h("label", {}, "搜尋", q), h("label", {}, "篩選", flt), h("span", { cls: "grow" }),
+      btn("重新讀取", e => refresh(e.currentTarget)), canEdit() && btn("新增案件", () => openNew(), "pri")),
+    n ? h("p", { cls: "msg warn", style: "margin:0 0 12px" }, n + " 筆修改已存進資料庫，還沒發布到民眾看的地圖。") : "",
+    h("div", { id: "listBox" }));
+  list();
+}
+function list() {
+  const box = $("listBox"); if (!box) return;
+  const q = S.q.trim().toLowerCase(), all = live().filter(c => S.layer === "*" || String(c["圖層"]) === S.layer), groups = new Map();
+  all.forEach(c => { const k = c["圖層"] + "|" + c["案件編號"]; (groups.get(k) || groups.set(k, []).get(k)).push(c); });
+  const li = Object.fromEntries(S.layers.map((l, i) => [l.code, i]));
+  const rows = [...groups.values()].map(g => ({ g: g.sort((a, b) => a["順序"] - b["順序"]), top: Math.max(...g.map(c => c["順序"])), li: li[g[0]["圖層"]] }))
+    .sort((a, b) => b.li - a.li || b.top - a.top).flatMap(x => x.g.map((c, i) => ({ c, i: i + 1, n: x.g.length })))
+    .filter(({ c }) => (!q || ["案件編號", "施工廠商", "搶修類型", "派工時機"].some(k => String(c[k]).toLowerCase().includes(q))) && (S.filter !== "miss" || missing(c).length) && (S.filter !== "unpub" || unpublished(c)));
+  const tag = (ok, yes, no, opt) => h("span", { cls: "tag " + (ok ? "ok" : opt ? "" : "bad") }, ok ? yes : no);
+  const tr = ({ c, i, n }) => {
+    const a = splitPhotos(c["施工前照片"]).length, b = splitPhotos(c["施工後照片"]).length, open = () => openCase(c["系統ID"]);
+    return h("tr", { cls: "row" + (F && F.id === c["系統ID"] ? " on" : ""), tabindex: 0, on: { click: open, keydown: e => { if (e.key === "Enter") open(); } } },
+      h("td", { cls: "id" }, h("span", { style: "margin-right:8px" }, c["案件編號"]), n > 1 ? h("span", { cls: "tag" }, "點位 " + i + "/" + n) : "", unpublished(c) ? h("span", { cls: "tag warn" }, "未發布") : ""),
+      h("td", {}, c["完工日期"] || (done(c) ? h("span", { cls: "tag bad" }, "缺") : h("span", { cls: "tag" }, "未完工"))),
+      h("td", { cls: "opt" }, c["搶修類型"]), h("td", { cls: "opt" }, c["施工廠商"]), h("td", { cls: "num opt" }, money(c["決標金額"])),
+      h("td", { cls: "opt" }, tag(c["採購網址"], "已填", "缺")), h("td", {}, tag(a, a + " 張", "缺")), h("td", {}, tag(b, b + " 張", done(c) ? "缺" : "未完工", !done(c))));
   };
+  box.replaceChildren(h("p", { cls: "sub", style: "margin-bottom:8px" }, "共 " + groups.size + " 件、" + all.length + " 個點位" + (rows.length !== all.length ? "，符合條件 " + rows.length + " 個" : "")),
+    h("div", { cls: "tbl" }, rows.length ? h("table", {}, h("thead", {}, h("tr", {}, ["案件編號", "完工日期", ["搶修類型", 1], ["施工廠商", 1], ["決標金額", 1], ["採購網址", 1], "施工前", "施工後"].map(t => Array.isArray(t) ? h("th", { cls: "opt" }, t[0]) : h("th", {}, t)))), h("tbody", {}, rows.map(tr)))
+      : h("p", { cls: "empty" }, all.length ? "沒有符合條件的案件" : "這個圖層還沒有案件，按「新增案件」開始輸入")));
+}
 
-  // Google 登入元件載入完成後會呼叫這裡
-  window.onGoogleLibraryLoad = () => {
-    google.accounts.id.initialize({ client_id: CLIENT_ID, callback: onGoogleLogin });
-    google.accounts.id.renderButton($("googleBtn"), { theme: "outline", size: "large", text: "signin_with", locale: "zh_TW", width: 280 });
+// ===== 編輯案件 =====
+const isDirty = () => !!F && Object.keys(F.vals).some(k => F.vals[k] !== F.orig[k]);
+async function leaveEditor() {
+  if (!F) return true;
+  if (isDirty() && await ask("還沒儲存", "這個案件有修改還沒儲存，要放棄嗎？", [["no", "繼續編輯", "pri"], ["yes", "放棄修改", "del"]]) !== "yes") return false;
+  closeEditor(); return true;
+}
+function closeEditor() { F = null; if (map) { map.remove(); map = null; } $("editor").hidden = true; $("editor").replaceChildren(); document.body.classList.remove("editing"); list(); }
+window.addEventListener("beforeunload", e => { if (isDirty()) e.preventDefault(); });
+function strVals(c) { const o = {}; S.fields.forEach(f => o[f.name] = c && c[f.name] !== undefined ? String(c[f.name]) : ""); return o; }
+async function openCase(id) {
+  if (F && F.id === id) return; if (!await leaveEditor()) return;
+  const c = S.cases.get(id); F = { id, layer: String(c["圖層"]), version: c["版本"], orig: strVals(c), vals: strVals(c), note: "" }; drawEditor();
+}
+async function openNew(from) {
+  if (!await leaveEditor()) return;
+  if (!from && S.layer === "*") return tell("請先選圖層", "請在左上角選擇這個案件要放進哪一個圖層，再按「新增案件」。");
+  const orig = strVals(null), vals = from ? strVals(from) : strVals(null);
+  if (from) { vals.x1 = vals.y1 = ""; vals["施工前照片"] = vals["施工後照片"] = ""; }
+  F = { id: null, layer: from ? String(from["圖層"]) : S.layer, version: 0, orig, vals, note: "", point: !!from }; drawEditor();
+}
+function suggestions(name) {
+  const s = new Map(); live().forEach(c => { const v = String(c[name] ?? "").trim(); if (v) s.set(v, (s.get(v) || 0) + 1); });
+  return [...s].sort((a, b) => b[1] - a[1]).slice(0, 200).map(x => x[0]);
+}
+function tidyDate(v) { // 115/6/22、2026-06-22 都整理成 1150622
+  const m = v.trim().match(/^(\d{2,4})[\/.\-年](\d{1,2})[\/.\-月](\d{1,2})日?$/); if (!m) return v.trim();
+  const y = +m[1] > 1911 ? +m[1] - 1911 : +m[1]; return y + m[2].padStart(2, "0") + m[3].padStart(2, "0");
+}
+function badDate(v) { const m = v.match(/^(\d{2,3})(\d{2})(\d{2})$/); if (!m) return true; const d = new Date(+m[1] + 1911, m[2] - 1, +m[3]); return d.getMonth() !== m[2] - 1 || d.getDate() !== +m[3]; }
+function fieldBox(f) {
+  const id = "f_" + S.fields.indexOf(f), ro = !canEdit(), note = h("p", { cls: "note" });
+  const input = h("input", { id, value: F.vals[f.name], disabled: ro, autocomplete: "off", inputmode: f.type === "數字" || f.type === "日期" ? "numeric" : null, placeholder: f.type === "日期" ? "民國年月日，例如 1150622" : f.type === "網址" ? "貼上 https:// 開頭的網址" : null });
+  const known = f.type === "下拉" || ["派工時機", "搶修類型"].includes(f.name) ? suggestions(f.name) : null;
+  if (known) { const l = h("datalist", { id: id + "_l" }, known.map(v => h("option", { value: v }))); $("lists").append(l); input.setAttribute("list", id + "_l"); }
+  const box = h("div", { cls: "f" + (f.type === "網址" || f.name === "案件編號" ? " wide" : "") }, h("label", { for: id }, f.name, f.pub ? "" : h("span", { cls: "tag", style: "margin-left:6px" }, "內部")), input, note);
+  const check = () => {
+    const v = F.vals[f.name]; let t = "", c = "";
+    if (f.type === "日期" && v && badDate(v)) { t = "日期不對，要像 1150622"; c = "bad"; }
+    else if (f.type === "數字" && v) { const n = Number(v.replace(/,/g, "")); if (isNaN(n)) { t = "不是數字，地圖統計時會當成 0"; c = "warn"; } else if (n >= 1000) t = n.toLocaleString(); }
+    else if (f.type === "網址" && v) { if (safeUrl(v)) { note.className = "note"; note.replaceChildren(h("a", { href: v, target: "_blank", rel: "noopener" }, "打開這個網址")); box.classList.toggle("dirty", v !== F.orig[f.name]); return; } t = "網址要以 http 開頭"; c = "bad"; }
+    else if (f.type === "下拉" && v && !known.includes(v)) { t = "名單裡沒有「" + v + "」，請確認不是打錯字"; c = "warn"; }
+    note.textContent = t; note.className = "note " + c; box.classList.toggle("dirty", v !== F.orig[f.name]);
   };
-
-  async function start() {
-    if (!/^https:\/\/script\.google\.com\/.+\/exec$/.test(WORKBENCH_API)) {
-      $("googleBtn").hidden = true;
-      return say("還沒設定好部署網址。請用記事本打開 workbench.html，把「請貼上部署網址」換成結尾是 /exec 的網址", true);
-    }
-    if (!getSession()) return;
-    say("正在讀取資料…");
-    try { await showHome(); }
-    catch (e) {
-      if (e.code !== "NETWORK" && e.code !== "SERVER") setSession(null);
-      showLogin(e.message, true);
-    }
+  input.addEventListener("input", () => { F.vals[f.name] = input.value.trim(); check(); });
+  input.addEventListener("change", () => { if (f.type === "日期") { input.value = F.vals[f.name] = tidyDate(input.value); check(); } if (f.name === "案件編號") $("pointTag").replaceChildren(pointText()); });
+  check(); return box;
+}
+function photoBox(f) {
+  const box = h("div", { cls: "wide block" });
+  const draw = () => {
+    const urls = splitPhotos(F.vals[f.name]), set = a => { const s = a.join(","); F.vals[f.name] = s === splitPhotos(F.orig[f.name]).join(",") ? F.orig[f.name] : s; draw(); };
+    const inp = h("input", { "aria-label": f.name + "網址", placeholder: "貼上照片的直接連結網址" });
+    const add = () => { const a = splitPhotos(inp.value); if (!a.length) return; if (a.some(u => !/^https:\/\/\S+$/.test(u))) return tell("網址不對", "照片網址要以 https:// 開頭。"); if (a.some(u => /^https:\/\/ibb\.co\//.test(u))) return tell("這是檢視器連結", "imgbb 請改用「直接連結」，開頭是 https://i.ibb.co/。"); set(urls.concat(a)); };
+    box.replaceChildren(h("div", { cls: "lab" }, f.name + "（" + urls.length + " 張）", f.pub ? "" : h("span", { cls: "tag", style: "margin-left:6px" }, "內部")),
+      urls.length ? h("div", { cls: "photos" }, urls.map((u, i) => h("div", { cls: "ph" }, h("a", { href: safeUrl(u), target: "_blank", rel: "noopener" }, h("img", { src: safeUrl(u) && photoSrc(u), alt: f.name + "第 " + (i + 1) + " 張", loading: "lazy", referrerpolicy: "no-referrer" })), canEdit() && btn("移除", () => set(urls.filter((x, j) => j !== i)))))) : "",
+      canEdit() ? h("div", { cls: "add" }, inp, btn("加入", add)) : "");
+  };
+  draw(); return box;
+}
+let map = null, mapLayer = null;
+function drawMap() {
+  const el = $("map"); if (!el || !window.L) return;
+  if (!map) {
+    map = L.map(el, { scrollWheelZoom: false, zoomAnimation: false, fadeAnimation: false, markerZoomAnimation: false }).setView([S.info.lat, S.info.lng], S.info.zoom - 1);
+    L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19, attribution: "© OpenStreetMap" }).addTo(map);
+    mapLayer = L.layerGroup().addTo(map);
   }
-  start();
+  mapLayer.clearLayers();
+  const t = townShape(); if (t) L.geoJSON(t, { interactive: false, style: { color: "#7B5FD6", weight: 4, fillOpacity: 0 } }).addTo(mapLayer);
+  live().filter(c => String(c["圖層"]) === F.layer && c["案件編號"] === F.vals["案件編號"] && c["系統ID"] !== F.id).forEach(c => { const p = toWgs84(+c.x1, +c.y1); L.circleMarker([p.lat, p.lng], { radius: 6, color: "#665C7C", fillOpacity: .5 }).bindTooltip("同案件的其他點位").addTo(mapLayer); });
+  const x = +F.vals.x1, y = +F.vals.y1, m = $("coordMsg"); if (!(x >= 140000 && x <= 360000 && y >= 2400000 && y <= 2830000)) { m.hidden = true; return; }
+  const p = toWgs84(x, y), d = inTown(p.lat, p.lng); L.circleMarker([p.lat, p.lng], { radius: 9, color: "#fff", weight: 2, fillColor: "#D32F2F", fillOpacity: 1 }).addTo(mapLayer); map.setView([p.lat, p.lng], d ? 13 : 16, { animate: false });
+  m.hidden = d === null; m.className = "msg " + (d ? "warn" : "ok");
+  m.textContent = d ? "這個點在" + S.info.town + "界外約 " + (d >= 1000 ? (d / 1000).toFixed(1) + " 公里" : d + " 公尺") + "，請確認座標。確定沒錯還是可以儲存。" : "這個點在" + S.info.town + "內。";
+}
+function coordBox() {
+  const ro = !canEdit(), fmt = h("select", { id: "cfmt", disabled: ro }, ["自動判斷", "TWD97", "WGS84", "Google 地圖"].map(v => h("option", {}, v)));
+  const txt = h("input", { id: "ctxt", placeholder: "例如 23.104850, 120.340808", autocomplete: "off" }), out = h("p", { cls: "note" });
+  const x = h("input", { id: "cx", inputmode: "decimal", value: F.vals.x1, disabled: ro }), y = h("input", { id: "cy", inputmode: "decimal", value: F.vals.y1, disabled: ro });
+  const conv = () => { const r = readCoord(txt.value, fmt.value); out.className = "note" + (r && r.err ? " bad" : ""); if (!r) { out.textContent = ""; return; } if (r.err) { out.textContent = r.err; return; }
+    x.value = F.vals.x1 = String(r.x); y.value = F.vals.y1 = String(r.y); F.note = r.note; out.textContent = r.msg + " x1 = " + r.x + "，y1 = " + r.y; drawMap(); };
+  txt.addEventListener("input", conv); fmt.addEventListener("change", conv);
+  const hand = () => { F.vals.x1 = x.value.trim(); F.vals.y1 = y.value.trim(); F.note = ""; drawMap(); }; x.addEventListener("input", hand); y.addEventListener("input", hand);
+  return h("div", { cls: "wide block" }, h("h3", {}, "座標"), ro ? "" : h("div", { cls: "two f" }, h("div", {}, h("label", { cls: "lab", for: "cfmt" }, "手邊座標的格式"), fmt), h("div", {}, h("label", { cls: "lab", for: "ctxt" }, "貼上座標"), txt), h("div", { style: "grid-column:1/-1" }, out)),
+    h("div", { cls: "half" }, h("div", {}, h("label", { cls: "lab", for: "cx" }, "x1（TWD97）"), x), h("div", {}, h("label", { cls: "lab", for: "cy" }, "y1（TWD97）"), y)), h("p", { cls: "msg", id: "coordMsg", hidden: true }), h("div", { id: "map" }));
+}
+function pointText() {
+  const s = live().filter(c => String(c["圖層"]) === F.layer && F.vals["案件編號"] && c["案件編號"] === F.vals["案件編號"]).sort((a, b) => a["順序"] - b["順序"]); const i = s.findIndex(c => c["系統ID"] === F.id);
+  return F.id ? (s.length > 1 && i >= 0 ? "點位 " + (i + 1) + "/" + s.length : "") : s.length ? "會成為第 " + (s.length + 1) + " 個點位" : "";
+}
+function drawEditor() {
+  if (map) { map.remove(); map = null; } $("lists").replaceChildren();
+  const ed = $("editor"), c = F.id && S.cases.get(F.id), save = btn("儲存", e => saveCase(e.currentTarget), "pri");
+  ed.replaceChildren(
+    h("div", { cls: "top" }, h("h2", {}, F.id ? c["案件編號"] : F.point ? "新增點位" : "新增案件"), h("span", { cls: "tag", id: "pointTag" }, pointText()), btn("關閉", leaveEditor)),
+    h("div", { cls: "body" }, h("p", { cls: "sub", style: "margin-bottom:12px" }, "圖層：" + layerName(F.layer) + (c ? "　最後修改：" + c["最後修改時間"] + " " + who(c["最後修改人"]) : "")),
+      h("div", { cls: "grid" }, S.fields.filter(f => f.type !== "座標").flatMap(f => { const b = f.type === "照片" ? photoBox(f) : fieldBox(f); return f.name === "完工日期" ? [coordBox(), b] : [b]; })),
+      F.id ? h("div", { cls: "block", style: "margin-top:16px" }, h("h3", {}, "這個點位的修改歷史"), h("div", { id: "caseLog" }, h("p", { cls: "sub" }, "讀取中…"))) : ""),
+    canEdit() ? h("div", { cls: "foot" }, save, F.id ? btn("再加一個點位", () => openNew(S.cases.get(F.id))) : "", h("span", { style: "flex:1" }), F.id ? btn("移到回收桶", e => toBin(e.currentTarget), "del") : "") : "");
+  ed.hidden = false; document.body.classList.add("editing"); list(); drawMap(); if (F.id) caseLog(F.id);
+}
+async function caseLog(id) {
+  try { const d = await api("history", { id }); if (F && F.id === id && $("caseLog")) $("caseLog").replaceChildren(logList(d, true)); }
+  catch (e) { if ($("caseLog")) $("caseLog").textContent = "歷史讀取失敗：" + e.message; }
+}
+// 同一個案件有多個點位時，這些欄位通常要一起改
+const SHARED = ["案件編號", "完工日期", "派工時機", "案件狀態", "決標金額", "施工廠商", "監造廠商", "採購網址"];
+async function saveCase(b) {
+  const f = F, values = {}; Object.keys(f.vals).forEach(k => { if (f.vals[k] !== f.orig[k]) values[k] = f.vals[k]; });
+  if (!Object.keys(values).length) return toast("沒有修改，不用儲存");
+  const err = [];
+  if (!f.vals["案件編號"]) err.push("請填寫案件編號"); if (!f.vals.x1 || !f.vals.y1) err.push("請填寫座標");
+  S.fields.forEach(x => { const v = f.vals[x.name]; if (values[x.name] === undefined || !v) return; if (x.type === "日期" && badDate(v)) err.push("「" + x.name + "」要像 1150622"); if (x.type === "網址" && !safeUrl(v)) err.push("「" + x.name + "」要以 http 開頭"); });
+  if (err.length) return tell("還不能儲存", err.join("\n"));
+  const same = live().filter(c => String(c["圖層"]) === f.layer && c["案件編號"] === (f.id ? f.orig["案件編號"] : f.vals["案件編號"]) && c["系統ID"] !== f.id);
+  if (!f.id && !f.point && same.length && await ask("編號重複", "這個圖層已經有「" + f.vals["案件編號"] + "」。\n這是同一個案件的另一個點位嗎？", [["no", "不是，回去改編號"], ["yes", "是，繼續儲存", "pri"]]) !== "yes") return;
+  const items = [{ id: f.id, version: f.version, values, coordNote: (values.x1 !== undefined || values.y1 !== undefined) ? f.note : "" }];
+  const shared = Object.keys(values).filter(k => SHARED.includes(k));
+  if (f.id && same.length && shared.length) {
+    const a = await ask("同案件還有 " + same.length + " 個點位", "您改了：" + shared.join("、") + "。\n其他點位也要一起改嗎？", [["one", "只改這個點位"], ["all", "全部一起改", "pri"]]);
+    if (!a) return; if (a === "all") same.forEach(c => items.push({ id: c["系統ID"], version: c["版本"], values: Object.fromEntries(shared.map(k => [k, f.vals[k]])) }));
+  }
+  await run(b, "備份並儲存中…", async () => {
+    try {
+      const d = await api("save", { layer: f.layer, items }); mergeRows(d);
+      const id = f.id || d.rows[0][d.cols.indexOf("系統ID")]; toast(d.nochange ? "內容沒有變動" : "已儲存 " + d.rows.length + " 筆");
+      if (F === f) { F = null; S.tab === "cases" && viewCases(); openCase(id); }
+    } catch (e) {
+      if (e.code !== "CONFLICT") throw e;
+      mergeRows(e.data); const n = toCase(e.data.cols, e.data.rows[0]);
+      if (n["系統ID"] === f.id) { const now = strVals(n); Object.keys(now).forEach(k => { if (values[k] === undefined) f.vals[k] = now[k]; f.orig[k] = now[k]; }); f.version = n["版本"]; drawEditor(); }
+      await tell("別人剛改過", who(n["最後修改人"]) + " 在 " + n["最後修改時間"] + " 改過「" + n["案件編號"] + "」。\n\n已載入對方的新內容，您改的欄位還保留著。請看過一次，再按「儲存」。");
+    }
+  });
+}
+async function toBin(b) {
+  const id = F.id, c = S.cases.get(id); if (await ask("移到回收桶", "「" + c["案件編號"] + "」這個點位會從清單消失，之後可以到「回收桶」救回。" + (isDirty() ? "\n\n注意：還沒儲存的修改會放棄。" : ""), [["no", "取消"], ["yes", "移到回收桶", "del"]]) !== "yes") return;
+  await run(b, "處理中…", () => setState(id, "回收桶"));
+}
+async function setState(id, state) {
+  try { mergeRows(await api("setState", { id, state, version: S.cases.get(id)["版本"] })); }
+  catch (e) { if (e.code === "CONFLICT") mergeRows(e.data); throw e; }
+  if (F) closeEditor(); toast(state === "回收桶" ? "已移到回收桶" : "已救回"); go(S.tab);
+}
+
+// ===== 修改歷史 =====
+function logList(d, inCase) {
+  const g = []; d.rows.forEach(r => { const o = toCase(d.cols, r), k = [o["批次"], o["時間"], o["修改人"], o["動作"], o["系統ID"]].join("|"); if (g.length && g[g.length - 1].k === k) g[g.length - 1].ch.unshift(o); else g.push({ k, o, ch: [o] }); });
+  if (!g.length) return h("p", { cls: "sub" }, "還沒有修改紀錄");
+  const val = v => v === "" ? "（空白）" : v.length > 60 ? v.slice(0, 60) + "…" : v;
+  return h("ul", { cls: "log" }, g.map(({ o, ch }) => h("li", {}, h("div", { cls: "head" }, h("span", {}, o["時間"]), h("b", {}, who(o["修改人"])), h("span", { cls: "tag" }, o["動作"]),
+    inCase ? "" : h("span", {}, [o["圖層"] && o["圖層"] !== "全部" ? layerName(o["圖層"]) : "", o["案件編號"]].filter(Boolean).join("　")),
+    inCase && canEdit() && o["批次"] && ["修改", "還原"].includes(o["動作"]) ? btn("還原這次修改", e => undo(e.currentTarget, o, ch), "link") : ""),
+    ch.filter(x => x["欄位"] || x["修改後"]).map(x => h("div", { cls: "ch" }, x["欄位"] ? x["欄位"] + "：" : "", x["欄位"] === "座標來源" || x["動作"] === "新增" || !x["欄位"] ? val(x["修改後"]) : [val(x["修改前"]), " → ", h("b", {}, val(x["修改後"]))])))));
+}
+async function undo(b, o, ch) {
+  if (isDirty()) return tell("請先處理目前的修改", "這個案件有修改還沒儲存，請先儲存或關閉，再來還原。");
+  const list = ch.filter(x => x["欄位"] !== "座標來源").map(x => x["欄位"] + "：改回「" + (x["修改前"] || "空白") + "」").join("\n");
+  if (await ask("還原這次修改", list + "\n\n還原也會留下紀錄。", [["no", "取消"], ["yes", "還原", "pri"]]) !== "yes") return;
+  await run(b, "還原中…", async () => { const id = o["系統ID"], d = await api("restoreChange", { id, batch: o["批次"], version: S.cases.get(id)["版本"] }); mergeRows(d); toast(d.nochange ? "內容已經和當時一樣，沒有變動" : "已還原"); F = null; openCase(id); });
+}
+async function loadInto(title, fn) { const tab = S.tab, box = h("div", {}, h("p", { cls: "sub" }, "讀取中…")); $("view").replaceChildren(h("h2", { style: "margin-bottom:12px" }, title), box); await run(null, "", async () => { const el = await fn(); if (S.tab === tab) box.replaceChildren(...[el].flat()); }); }
+function viewLog() { loadInto("最近的修改紀錄", async () => h("div", { cls: "card" }, logList(await api("history", {})))); }
+function viewBin() {
+  const rows = [...S.cases.values()].filter(c => c["資料狀態"] === "回收桶").sort((a, b) => a["最後修改時間"] < b["最後修改時間"] ? 1 : -1);
+  $("view").replaceChildren(h("h2", { style: "margin-bottom:12px" }, "回收桶"), h("div", { cls: "tbl" }, rows.length ? h("table", {}, h("thead", {}, h("tr", {}, ["案件編號", "圖層", "誰移過來的", ""].map(t => h("th", {}, t)))), h("tbody", {}, rows.map(c => h("tr", {}, h("td", {}, c["案件編號"]), h("td", {}, layerName(String(c["圖層"]))), h("td", {}, c["最後修改時間"] + " " + who(c["最後修改人"])), h("td", {}, canEdit() && btn("救回", e => run(e.currentTarget, "處理中…", () => setState(c["系統ID"], "使用中")))))))) : h("p", { cls: "empty" }, "回收桶是空的")));
+}
+
+// ===== 管理員：圖層 =====
+const KINDS = ["一般工程", "搶險搶修", "道路及公共設施養護維修"];
+const years = () => S.layers.map(l => +(l.label.match(/^(\d{3})年/) || [0, 0])[1]);
+function viewLayers() {
+  const n = c => [...S.cases.values()].filter(x => String(x["圖層"]) === c);
+  $("view").replaceChildren(h("div", { cls: "bar" }, h("h2", {}, "圖層"), h("span", { cls: "grow" }), btn("新增單一圖層", addOne), btn("建立新年度", addYear, "pri")), h("div", { cls: "tbl" }, h("table", {}, h("thead", {}, h("tr", {}, ["圖層名稱", "點位", "地圖上", ""].map(t => h("th", {}, t)))), h("tbody", {}, [...S.layers].reverse().map(l => { const a = n(l.code), u = a.filter(unpublished).length;
+    return h("tr", {}, h("td", {}, l.label), h("td", {}, String(a.filter(c => c["資料狀態"] === "使用中").length)), h("td", {}, !l.published ? h("span", { cls: "tag warn" }, "尚未發布") : u ? h("span", { cls: "tag warn" }, u + " 筆未發布") : h("span", { cls: "tag ok" }, "已發布")), h("td", {}, btn("改名", () => rename(l)), !l.published && !a.length ? btn("刪除", e => run(e.currentTarget, "處理中…", async () => { loadBoot(await api("deleteLayer", { code: l.code })); toast("已刪除"); viewLayers(); }), "del") : "")); })))));
+}
+async function sendLayers(labels) { await run(null, "", async () => { toast("建立中…"); loadBoot(await api("addLayers", { labels })); S.layer = S.layers[S.layers.length - 1].code; toast("已建立 " + labels.length + " 個圖層"); viewLayers(); }); }
+async function addYear() {
+  const last = Math.max(...years(), 0), y = h("input", { inputmode: "numeric", value: last + 1 }), box = h("div", { style: "margin-top:12px" }); let cks = [];
+  const draw = () => { const v = y.value.trim(), ok = /^\d{3}$/.test(v); cks = []; box.replaceChildren(...(ok ? S.layers.filter(l => l.label.startsWith(last + "年")).map(l => { const t = v + l.label.slice(3), has = S.layers.some(z => z.label === t), c = h("input", { type: "checkbox", checked: !has, disabled: has }); cks.push([c, t]); return h("label", { cls: "check" }, c, t + (has ? "（已經有了）" : "")); }) : [h("p", { cls: "sub" }, "請輸入三位數的民國年")])); };
+  y.addEventListener("input", draw); draw();
+  if (await ask("建立新年度", [h("label", { cls: "lab" }, "民國年度", y), h("p", { cls: "sub", style: "margin-top:12px" }, "照 " + last + " 年的圖層建立，請勾選需要的："), box], [["no", "取消"], ["yes", "建立", "pri"]]) !== "yes") return;
+  const labels = cks.filter(c => c[0].checked && !c[0].disabled).map(c => c[1]); if (!labels.length) return toast("沒有勾選圖層"); sendLayers(labels);
+}
+function layerForm(label) {
+  const m = (label || "").match(/^(\d{3})年(道路及公共設施養護維修|搶險搶修|一般工程)(.*)$/) || [0, Math.max(...years(), 115), KINDS[0], ""];
+  const y = h("input", { inputmode: "numeric", value: m[1] }), k = h("select", {}, KINDS.map(x => h("option", {}, x))), s = h("input", { value: m[3], placeholder: "可不填，例如 C工區" }), p = h("p", { cls: "msg" }); k.value = m[2];
+  const get = () => y.value.trim() + "年" + k.value + s.value.trim(), draw = () => p.textContent = "圖層名稱：" + get(); [y, k, s].forEach(e => e.addEventListener("input", draw)); draw();
+  return { get, body: [h("label", { cls: "lab" }, "民國年度", y), h("label", { cls: "lab" }, "類別", k), h("label", { cls: "lab" }, "補充文字", s), p] };
+}
+async function addOne() { const f = layerForm(); if (await ask("新增單一圖層", f.body, [["no", "取消"], ["yes", "建立", "pri"]]) === "yes") sendLayers([f.get()]); }
+async function rename(l) { const f = layerForm(l.label); if (await ask("圖層改名", f.body, [["no", "取消"], ["yes", "改名", "pri"]]) !== "yes") return; await run(null, "", async () => { loadBoot(await api("renameLayer", { code: l.code, label: f.get() })); toast("已改名"); viewLayers(); }); }
+
+// ===== 管理員：欄位 =====
+function viewFields() {
+  $("view").replaceChildren(h("div", { cls: "bar" }, h("h2", {}, "欄位"), h("span", { cls: "grow" }), btn("新增欄位", addField, "pri")), h("p", { cls: "sub", style: "margin-bottom:12px" }, "「公開」會跟著發布到地圖檔案，任何人都看得到。「內部」只有登入面板的人看得到。"),
+    h("div", { cls: "tbl" }, h("table", {}, h("thead", {}, h("tr", {}, ["欄位名稱", "輸入方式", "公開或內部", ""].map(t => h("th", {}, t)))), h("tbody", {}, S.fields.map((f, i) => h("tr", {}, h("td", {}, f.name), h("td", {}, f.type), h("td", {}, h("span", { cls: "tag " + (f.pub ? "ok" : "") }, f.pub ? "公開" : "內部")), h("td", {}, S.locked.includes(f.name) ? h("span", { cls: "sub" }, "地圖必用") : btn(f.pub ? "改成內部" : "改成公開", e => flip(e.currentTarget, f)), i >= 13 && ![...S.cases.values()].some(c => c[f.name] !== "") ? btn("刪除", e => run(e.currentTarget, "處理中…", async () => { loadBoot(await api("deleteField", { name: f.name })); toast("已刪除"); viewFields(); }), "del") : "")))))));
+}
+async function flip(b, f) {
+  if (!f.pub && await ask("改成公開", "「" + f.name + "」公開後，下次發布時任何人都能看到所有案件的這個欄位。\n請確認裡面沒有個資或內部資訊。", [["no", "取消"], ["yes", "改成公開", "pri"]]) !== "yes") return;
+  await run(b, "處理中…", async () => { loadBoot(await api("setField", { name: f.name, pub: !f.pub })); toast("已改成" + (f.pub ? "內部" : "公開")); viewFields(); });
+}
+async function addField() {
+  const n = h("input", { placeholder: "例如 工區主任" }), t = h("select", {}, ["文字", "數字", "日期", "下拉", "網址"].map(x => h("option", {}, x)));
+  if (await ask("新增欄位", [h("label", { cls: "lab" }, "欄位名稱", n), h("label", { cls: "lab" }, "輸入方式", t), h("p", { cls: "sub" }, "新欄位預設為「內部」，不會出現在民眾的地圖。")], [["no", "取消"], ["yes", "新增", "pri"]]) !== "yes") return;
+  await run(null, "", async () => { loadBoot(await api("addField", { name: n.value.trim(), type: t.value })); toast("已新增欄位"); viewFields(); });
+}
+
+// ===== 管理員：備份 =====
+function viewBackups() {
+  const code = S.layer === "*" ? S.layers[S.layers.length - 1].code : S.layer, sel = h("select", { on: { change: e => { S.layer = e.target.value; viewBackups(); } } }, [...S.layers].reverse().map(l => h("option", { value: l.code }, l.label))); sel.value = code;
+  loadInto("備份", async () => { const d = await api("backups", { layer: code }), rows = d.rows.map(r => toCase(d.cols, r));
+    return [h("p", { cls: "sub", style: "margin-bottom:12px" }, "每次儲存前，系統都會自動備份整個圖層。"), h("div", { cls: "bar" }, h("label", {}, "圖層", sel)), h("div", { cls: "tbl" }, rows.length ? h("table", {}, h("thead", {}, h("tr", {}, ["備份時間", "當時誰在改", "原因", "筆數", ""].map(t => h("th", {}, t)))), h("tbody", {}, rows.map(b => h("tr", {}, h("td", {}, b["時間"]), h("td", {}, who(b["修改人"])), h("td", {}, b["原因"]), h("td", {}, String(b["筆數"])), h("td", {}, btn("還原到這時候", e => restoreAll(e.currentTarget, b, code))))))) : h("p", { cls: "empty" }, "這個圖層還沒有備份，第一次修改後就會出現"))]; });
+}
+async function restoreAll(b, o, code) {
+  if (await ask("整個圖層還原", "「" + layerName(code) + "」會回到 " + o["時間"] + " 的樣子，之後的修改都會取消。\n\n之後才新增的案件會移到回收桶，不會消失。還原前也會再備份一次，所以可以反悔。", [["no", "取消"], ["yes", "確定還原", "del"]]) !== "yes") return;
+  await run(b, "還原中…", async () => { const d = await api("restoreBackup", { fileId: o["檔案ID"] }); loadBoot(d); toast("已還原，共變動 " + d.changed + " 筆"); viewBackups(); });
+}
+
+// ===== 啟動 =====
+(async () => {
+  if (OFFICES.length > 1) { $("officePick").hidden = false; $("officeSel").append(...OFFICES.map(o => h("option", { value: o.code }, o.name))); $("officeSel").onchange = e => pickOffice(e.target.value); }
+  pickOffice(store.get("wb_office")); $("officeSel").value = S.office.code;
+  if (!store.get("wb_session")) return;
+  say("正在讀取資料…");
+  try { await enter(); } catch (e) { if (e.code === "NETWORK" || e.code === "SERVER") say(e.message, true); else showLogin(e.message, true); }
+})();
 </script>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="" onload="if (F) drawMap()"></script>
 <script src="https://accounts.google.com/gsi/client" async onerror="say('Google 登入元件載入失敗，請檢查網路後重新整理', true)"></script>
 </body>
 </html>

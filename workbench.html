@@ -64,6 +64,9 @@
   dialog { border:0; border-radius:14px; padding:24px; width:min(520px,92vw); color:var(--ink); } dialog::backdrop { background:rgba(40,25,80,.45); }
   dialog .acts { display:flex; gap:10px; justify-content:flex-end; flex-wrap:wrap; margin-top:20px; } dialog p { white-space:pre-line; overflow-wrap:anywhere; }
   dialog { max-height:88vh; overflow-y:auto; } dialog.big { width:min(820px,94vw); } .diff { margin-top:14px; } .diff summary { font-size:16px; color:var(--ink); } .diff ul { margin:4px 0 0; padding-left:20px; } .diff li { margin:6px 0; overflow-wrap:anywhere; } .diff small { display:block; font-size:14px; color:var(--sub); }
+  .clamp { display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; } .full { white-space:pre-line; overflow-wrap:anywhere; } .full.big { font-size:17px; margin-bottom:12px; } .read { background:#FBF9FF; margin-bottom:16px; }
+  .pairs { display:grid; grid-template-columns:72px 1fr; gap:6px 12px; margin:0; } .pairs dt { color:var(--sub); font-size:15px; } .pairs dd { margin:0; overflow-wrap:anywhere; }
+  .f { position:relative; } .quick { position:absolute; right:0; top:-4px; border:0; background:none; min-height:26px; padding:0 4px; text-decoration:underline; font-size:14px; } .card.item { margin:10px 0 0; padding:10px 14px; } .card.item .check { padding:0; flex-wrap:wrap; } [hidden] { display:none !important; }
   .check { display:flex; gap:10px; align-items:center; padding:8px 0; }
   #toast { position:fixed; left:50%; bottom:24px; transform:translateX(-50%); background:#2E2545; color:#fff; padding:10px 20px; border-radius:10px; z-index:30; max-width:90vw; }
   .empty { padding:36px 16px; text-align:center; color:var(--sub); }
@@ -136,7 +139,7 @@ function ask(title, body, buttons) {
 const tell = (title, body) => ask(title, body, [["ok", "知道了", "pri"]]);
 
 // ===== 狀態 =====
-const S = { office: null, user: null, info: null, layers: [], fields: [], cases: new Map(), people: {}, locked: [], tab: "cases", layer: "", q: "", filter: "" };
+const S = { reports: null, rq: "", rf: "", bk: "", office: null, user: null, info: null, layers: [], fields: [], cases: new Map(), people: {}, locked: [], tab: "cases", layer: "", q: "", filter: "" };
 let F = null; // 正在編輯的案件
 const isAdmin = () => S.user.role === "管理員";
 const canEdit = () => S.user.role !== "檢視者";
@@ -243,14 +246,14 @@ function inTown(lat, lng) { // 回傳 null=無法判斷、0=在界內、其他=�
 // ===== 登入 =====
 function say(text, bad) { const m = $("loginMsg"); m.hidden = !text; m.textContent = text || ""; m.className = "msg" + (bad ? " bad" : ""); }
 function showLogin(text, bad) {
-  store.set("wb_session", null); F = null; S.cases = new Map();
-  $("editor").hidden = true; document.body.classList.remove("editing"); $("view").replaceChildren();
+  store.set("wb_session", null); F = null; S.cases = new Map(); S.reports = null; if (map) { map.remove(); map = null; }
+  $("editor").replaceChildren(); $("editor").hidden = true; document.body.classList.remove("editing"); $("view").replaceChildren();
   $("appView").hidden = true; $("loginView").hidden = false; say(text, bad);
 }
 async function enter() {
   const d = await api("boot"); loadBoot(d);
   $("appTitle").textContent = d.office.name + " 道路工作面板"; $("whoText").textContent = d.user.name + "（" + d.user.role + "）";
-  $("loginView").hidden = true; $("appView").hidden = false; say(""); go("cases");
+  $("loginView").hidden = true; $("appView").hidden = false; say(""); go("cases"); loadReports().catch(() => {}); // 先在背景讀取，分頁上才看得到待處理件數
 }
 function setupGoogle() {
   if (!window.google || !S.office) return;
@@ -271,14 +274,17 @@ $("logoutBtn").onclick = async () => {
 };
 
 // ===== 分頁 =====
-const TABS = [["cases", "案件"], ["log", "修改紀錄"], ["bin", "回收桶"], ["layers", "圖層", 1], ["fields", "欄位", 1], ["backups", "備份", 1]];
+const TABS = [["cases", "案件"], ["reports", "即時通報"], ["log", "修改紀錄"], ["bin", "回收桶"], ["layers", "圖層", 1], ["fields", "欄位", 1], ["backups", "備份", 1]];
 async function go(tab) {
-  if (tab !== "cases" && !await leaveEditor()) return;
-  S.tab = tab;
-  $("tabs").replaceChildren(...TABS.filter(t => !t[2] || isAdmin()).map(t => h("button", { type: "button", "aria-current": t[0] === tab ? "page" : null, on: { click: () => go(t[0]) } }, t[1])));
-  ({ cases: viewCases, log: viewLog, bin: viewBin, layers: viewLayers, fields: viewFields, backups: viewBackups })[tab]();
+  if ((tab !== "cases" || F && F.kind) && !await leaveEditor()) return;
+  S.tab = tab; drawTabs();
+  ({ cases: viewCases, reports: viewReports, log: viewLog, bin: viewBin, layers: viewLayers, fields: viewFields, backups: viewBackups })[tab]();
 }
-async function refresh(b) { await run(b, "讀取中…", async () => { loadBoot(await api("boot")); go(S.tab); toast("已更新成最新資料"); }); }
+function drawTabs() {
+  const tab = S.tab, n = waiting();
+  $("tabs").replaceChildren(...TABS.filter(t => !t[2] || isAdmin()).map(t => h("button", { type: "button", "aria-current": t[0] === tab ? "page" : null, on: { click: () => go(t[0]) } }, t[1], t[0] === "reports" && n ? h("span", { cls: "tag bad", style: "margin-left:6px", title: "待處理 " + n + " 件" }, String(n)) : "")));
+}
+async function refresh(b) { if (S.tab === "reports" && !await leaveEditor()) return; await run(b, "讀取中…", async () => { if (S.tab === "reports") { await loadReports(); viewReports(); } else { loadBoot(await api("boot")); go(S.tab); } toast("已更新成最新資料"); }); }
 
 // ===== 案件清單 =====
 const live = () => [...S.cases.values()].filter(c => c["資料狀態"] === "使用中");
@@ -330,7 +336,7 @@ async function leaveEditor() {
   if (isDirty() && await ask("還沒儲存", F.up > 0 ? "還有照片正在上傳或沒有上傳成功，要放棄嗎？" : "這個案件有修改還沒儲存，要放棄嗎？", [["no", "繼續編輯", "pri"], ["yes", "放棄修改", "del"]]) !== "yes") return false;
   closeEditor(); return true;
 }
-function closeEditor() { F = null; if (map) { map.remove(); map = null; } $("editor").hidden = true; $("editor").replaceChildren(); document.body.classList.remove("editing"); list(); }
+function closeEditor() { F = null; if (map) { map.remove(); map = null; } $("editor").hidden = true; $("editor").replaceChildren(); document.body.classList.remove("editing"); list(); repList(); }
 window.addEventListener("beforeunload", e => { if (isDirty()) e.preventDefault(); });
 function strVals(c) { const o = {}; S.fields.forEach(f => o[f.name] = c && c[f.name] !== undefined ? String(c[f.name]) : ""); return o; }
 async function openCase(id) {
@@ -346,6 +352,7 @@ async function openNew(from) {
 }
 function suggestions(name) {
   const s = new Map(); live().forEach(c => { const v = String(c[name] ?? "").trim(); if (v) s.set(v, (s.get(v) || 0) + 1); });
+  if (S.reports) S.reports.items.forEach(x => { const v = x.values[name]; if (v) s.set(v, (s.get(v) || 0) + 1); });
   return [...s].sort((a, b) => b[1] - a[1]).slice(0, 200).map(x => x[0]);
 }
 function tidyDate(v) { // 115/6/22、2026-06-22 都整理成 1150622
@@ -353,16 +360,18 @@ function tidyDate(v) { // 115/6/22、2026-06-22 都整理成 1150622
   const y = +m[1] > 1911 ? +m[1] - 1911 : +m[1]; return y + m[2].padStart(2, "0") + m[3].padStart(2, "0");
 }
 function badDate(v) { const m = v.match(/^(\d{2,3})(\d{2})(\d{2})$/); if (!m) return true; const d = new Date(+m[1] + 1911, m[2] - 1, +m[3]); return d.getMonth() !== m[2] - 1 || d.getDate() !== +m[3]; }
+let fieldNo = 0;
 function fieldBox(f) {
-  const id = "f_" + S.fields.indexOf(f), ro = !canEdit(), note = h("p", { cls: "note" });
+  const id = "f_" + (++fieldNo), ro = !canEdit(), note = h("p", { cls: "note" });
   const input = h("input", { id, value: F.vals[f.name], disabled: ro, autocomplete: "off", inputmode: f.type === "數字" || f.type === "日期" ? "numeric" : null, placeholder: f.type === "日期" ? "民國年月日，例如 1150622" : f.type === "網址" ? "貼上 https:// 開頭的網址" : null });
-  const known = f.type === "下拉" || ["派工時機", "搶修類型"].includes(f.name) ? suggestions(f.name) : null;
-  const box = h("div", { cls: "f" + (f.type === "網址" || f.name === "案件編號" ? " wide" : "") }, h("label", { for: id }, f.name, f.pub ? "" : h("span", { cls: "tag", style: "margin-left:6px" }, "內部")), known && !ro ? pickList(input, known) : input, note);
+  const known = f.list ? [...new Set(f.list.concat(f.strict ? [] : suggestions(f.name)))] : f.type === "下拉" || ["派工時機", "搶修類型"].includes(f.name) ? suggestions(f.name) : null;
+  const box = h("div", { cls: "f" + (f.type === "網址" || f.name === "案件編號" ? " wide" : "") }, h("label", { for: id }, f.name, f.pub ? "" : h("span", { cls: "tag", style: "margin-left:6px" }, "內部")), known && !ro ? pickList(input, known, f.strict) : input, note);
   const check = () => {
     const v = F.vals[f.name]; let t = "", c = "";
     if (f.type === "日期" && v && badDate(v)) { t = "日期不對，要像 1150622"; c = "bad"; }
     else if (f.type === "數字" && v) { const n = Number(v.replace(/,/g, "")); if (isNaN(n)) { t = "不是數字，地圖統計時會當成 0"; c = "warn"; } else if (n >= 1000) t = n.toLocaleString(); }
     else if (f.type === "網址" && v) { if (safeUrl(v)) { note.className = "note"; note.replaceChildren(h("a", { href: v, target: "_blank", rel: "noopener" }, "打開這個網址")); box.classList.toggle("dirty", v !== F.orig[f.name]); return; } t = "網址要以 http 開頭"; c = "bad"; }
+    else if (f.strict) { if (v && !known.includes(v) && !v.split(/\s*[,，]\s*/).every(x => known.includes(x))) { t = "原本的試算表只能選名單裡的項目"; c = "bad"; } }
     else if (f.type === "下拉" && v && !known.includes(v)) t = "第一次使用，儲存後下次會列在選單裡";
     note.textContent = t; note.className = "note " + c; box.classList.toggle("dirty", v !== F.orig[f.name]);
   };
@@ -371,7 +380,7 @@ function fieldBox(f) {
   check(); return box;
 }
 // 可以自由輸入，點進去會列出以前用過的內容（常用的在上面），點一下就填入
-function pickList(input, known) {
+function pickList(input, known, strict) {
   const ul = h("ul", { id: input.id + "_l", role: "listbox", hidden: true }), same = s => s.replace(/台/g, "臺").replace(/\s/g, "").toLowerCase(); let at = -1, items = [];
   const close = () => { ul.hidden = true; at = -1; input.setAttribute("aria-expanded", "false"); input.removeAttribute("aria-activedescendant"); };
   const choose = v => { input.value = v; input.dispatchEvent(new Event("input")); input.dispatchEvent(new Event("change")); close(); };
@@ -379,7 +388,7 @@ function pickList(input, known) {
     const q = all ? "" : same(input.value), hit = known.filter(v => same(v).includes(q)); at = -1;
     if (!hit.length) return close();
     items = hit.map((v, i) => h("li", { role: "option", id: ul.id + i, on: { mousedown: e => e.preventDefault(), click: () => choose(v) } }, v));
-    ul.replaceChildren(h("li", { cls: "cap", role: "presentation", on: { mousedown: e => e.preventDefault() } }, "以前用過的，點一下填入；也可以直接打字"), ...items); ul.hidden = false; ul.scrollTop = 0; input.setAttribute("aria-expanded", "true");
+    ul.replaceChildren(h("li", { cls: "cap", role: "presentation", on: { mousedown: e => e.preventDefault() } }, strict ? "點一下填入" : "以前用過的，點一下填入；也可以直接打字"), ...items); ul.hidden = false; ul.scrollTop = 0; input.setAttribute("aria-expanded", "true");
   };
   const move = d => { if (ul.hidden) return open(true); if (items[at]) items[at].removeAttribute("aria-selected"); at = (at + d + items.length) % items.length; items[at].setAttribute("aria-selected", "true"); items[at].scrollIntoView({ block: "nearest" }); input.setAttribute("aria-activedescendant", items[at].id); };
   Object.entries({ role: "combobox", "aria-controls": ul.id, "aria-expanded": "false", "aria-autocomplete": "list" }).forEach(a => input.setAttribute(...a));
@@ -573,6 +582,152 @@ async function publish(b) {
   });
 }
 
+// ===== 即時通報：資料在原本的通報試算表，這裡看到和改到的是同一份 =====
+const REP = "即時通報", rep = (mode, data) => api("reports", { mode, ...data });
+const waiting = () => S.reports ? S.reports.items.filter(x => x.values["案件狀態"] === "待處理").length : 0;
+const repTag = s => h("span", { cls: "tag " + (s === "待處理" ? "bad" : /派工|施工/.test(s) ? "warn" : /完工|結案/.test(s) ? "ok" : "") }, s);
+let repLoading = null;
+function loadReports() { return repLoading = repLoading || rep("list").then(d => { S.reports = d; drawTabs(); }).finally(() => repLoading = null); }
+async function viewReports() {
+  if (!S.reports) {
+    $("view").replaceChildren(h("p", { cls: "sub" }, "讀取中…"));
+    await run(null, "", loadReports);
+    if (S.tab !== "reports" || $("appView").hidden) return;
+    if (!S.reports) return $("view").replaceChildren(btn("重新讀取", () => viewReports()));
+  }
+  drawTabs();
+  const kinds = [...new Set(S.reports.items.map(x => x.values["案件狀態"]))], n = S.reports.items.filter(x => x.unpublished).length;
+  const flt = h("select", { on: { change: e => { S.rf = e.target.value; repList(); } } }, h("option", { value: "" }, "全部通報"), kinds.map(k => h("option", { value: k }, k + "（" + S.reports.items.filter(x => x.values["案件狀態"] === k).length + "）")), h("option", { value: "*new" }, "還沒發布"));
+  flt.value = S.rf; if (flt.selectedIndex < 0) { S.rf = ""; flt.value = ""; }
+  const q = h("input", { type: "search", placeholder: "編號、案情、廠商", value: S.rq, on: { input: e => { S.rq = e.target.value; repList(); } } });
+  $("view").replaceChildren(h("div", { cls: "bar" }, h("label", {}, "狀態", flt), h("label", {}, "搜尋", q), h("span", { cls: "grow" }), btn("重新讀取", e => refresh(e.currentTarget)), canEdit() && btn("發布並通知", e => publishReports(e.currentTarget), "pri")),
+    n ? h("p", { cls: "msg warn", style: "margin:0 0 12px" }, n + " 件通報有修改，民眾看到的地圖還是舊的。確認沒問題後，按「發布並通知」。") : "", h("div", { id: "repBox" }));
+  repList();
+}
+function repList() {
+  const box = $("repBox"); if (!box || !S.reports) return;
+  const q = S.rq.trim().toLowerCase(), v = (x, k) => x.values[k];
+  const rows = S.reports.items.filter(x => (!S.rf || (S.rf === "*new" ? x.unpublished : v(x, "案件狀態") === S.rf)) && (!q || [x.id, x.desc, v(x, "施工廠商"), v(x, "搶修類型"), v(x, "案件類型")].some(t => String(t).toLowerCase().includes(q))))
+    .map((x, i) => ({ x, i })).sort((a, b) => (v(b.x, "案件狀態") === "待處理") - (v(a.x, "案件狀態") === "待處理") || b.i - a.i).map(o => o.x);
+  const tr = x => {
+    const open = () => openReport(x.id), n = splitPhotos(v(x, "施工後照片")).length, fin = /完工|結案/.test(v(x, "案件狀態"));
+    return h("tr", { cls: "row" + (F && F.kind === REP && F.id === x.id ? " on" : ""), tabindex: 0, on: { click: open, keydown: e => { if (e.key === "Enter") open(); } } },
+      h("td", {}, h("div", {}, x.id), h("div", { cls: "sub", style: "font-size:14px" }, x.time)),
+      h("td", {}, repTag(v(x, "案件狀態")), x.unpublished ? h("div", { style: "margin-top:4px" }, h("span", { cls: "tag warn" }, "未發布")) : ""),
+      h("td", {}, h("div", { cls: "clamp" }, x.desc || "（沒有填寫）")), h("td", { cls: "opt" }, v(x, "搶修類型")), h("td", { cls: "opt" }, v(x, "施工廠商")),
+      h("td", { cls: "opt" }, n ? h("span", { cls: "tag ok" }, n + " 張") : fin ? h("span", { cls: "tag bad" }, "缺") : ""));
+  };
+  box.replaceChildren(h("p", { cls: "sub", style: "margin-bottom:8px" }, "共 " + S.reports.items.length + " 件" + (rows.length !== S.reports.items.length ? "，符合條件 " + rows.length + " 件" : "")),
+    h("div", { cls: "tbl" }, rows.length ? h("table", {}, h("thead", {}, h("tr", {}, h("th", {}, "案件編號"), h("th", {}, "狀態"), h("th", {}, "案情"), h("th", { cls: "opt" }, "搶修類型"), h("th", { cls: "opt" }, "施工廠商"), h("th", { cls: "opt" }, "完工照片"))), h("tbody", {}, rows.map(tr)))
+      : h("p", { cls: "empty" }, S.reports.items.length ? "沒有符合條件的通報" : "目前沒有通報案件")));
+}
+function setReport(x) { const i = S.reports.items.findIndex(y => y.id === x.id); if (i < 0) return; if (x.unpublished === undefined) x.unpublished = S.reports.items[i].unpublished; S.reports.items[i] = x; }
+async function openReport(id) {
+  if (F && F.kind === REP && F.id === id) return; if (!await leaveEditor()) return;
+  const turn = S.turn = {}; toast("讀取中…");
+  await run(null, "", async () => {
+    let d; try { d = await rep("open", { id }); } finally { $("toast").hidden = true; }
+    if (S.turn !== turn || S.tab !== "reports" || !S.reports || F) return; // 等待時又點了別件或換了分頁
+    setReport(d.item); startReport(d.item, d.contact);
+  });
+}
+function startReport(item, contact) { const vals = { ...item.values, "案件編號": item.id }; F = { kind: REP, id: item.id, layer: REP, stamp: item.stamp, item, contact, orig: { ...vals }, vals, note: "" }; drawReport(); }
+const gallery = (urls, name, cap) => h("div", { cls: "photos" }, urls.map((u, i) => h("div", { cls: "ph" }, h("a", { href: safeUrl(u), target: "_blank", rel: "noopener" }, h("img", { src: safeUrl(u) && photoSrc(u), alt: name + "第 " + (i + 1) + " 張", loading: "lazy", referrerpolicy: "no-referrer" })), cap && cap(i) ? h("p", { cls: "note" }, cap(i)) : "")));
+function drawReport() {
+  if (map) { map.remove(); map = null; }
+  const ed = $("editor"), x = F.item, c = F.contact, o = S.reports.options, ro = !canEdit(), pair = (k, v) => v ? [h("dt", {}, k), h("dd", {}, v)] : [];
+  const today = () => { const d = new Date(Date.now() + 288e5); return String(d.getUTCFullYear() - 1911) + String(d.getUTCMonth() + 1).padStart(2, "0") + String(d.getUTCDate()).padStart(2, "0"); }; // 臺灣時間
+  const fld = (name, type, more) => { const b = fieldBox({ name, type, pub: true, ...more }); if (type === "日期" && !ro) b.querySelector("label").after(btn("填今天", () => { const i = b.querySelector("input"); i.value = today(); i.dispatchEvent(new Event("input")); }, "quick")); return b; };
+  // 狀態和不受理說明
+  const list = [...new Set([...o["案件狀態"].list, F.vals["案件狀態"]])].filter(Boolean), st = h("select", { id: "repSt", disabled: ro }, list.map(v => h("option", { value: v }, v))); st.value = F.vals["案件狀態"];
+  const stNote = h("p", { cls: "note" }), no = h("textarea", { id: "repNo", rows: 2, disabled: ro, value: F.vals["不受理說明"], on: { input: e => F.vals["不受理說明"] = e.target.value.trim() } }), noBox = h("div", { cls: "f wide" }, h("label", { for: "repNo" }, "不受理補充說明（選填，會寫在給民眾的通知裡）"), no);
+  const stDraw = () => { const v = F.vals["案件狀態"] = st.value; noBox.hidden = v !== "不受理"; stNote.textContent = v !== F.orig["案件狀態"] && v !== "待處理" ? "儲存後還不會通知民眾，要按「發布並通知」才會寄出" : ""; }; st.addEventListener("change", stDraw);
+  // 契約餘額
+  const bud = h("p", { cls: "msg wide", hidden: true }), budDraw = () => {
+    const b = S.reports.budgets.find(y => y.name === F.vals["案件類型"]); bud.hidden = !b; if (!b) return; const low = b.remain / b.total <= b.alert;
+    bud.className = "msg wide" + (b.remain < 0 ? " bad" : low ? " warn" : ""); bud.textContent = "契約「" + b.name + "」目前剩 " + b.remain.toLocaleString() + " 元（約 " + Math.round(b.remain / b.total * 100) + "%）" + (low ? "，已低於警戒水位" : ""); };
+  const kind = fld("案件類型", "下拉", { list: [...new Set([...o["案件類型"].list, ...(o["案件類型"].strict ? [] : S.reports.budgets.map(b => b.name))])], strict: o["案件類型"].strict }); kind.querySelector("input").addEventListener("input", budDraw);
+  const cap = cat => { const d = x.vendor.details.filter(y => y && y.category === cat); return i => d[i] ? [d[i].date, d[i].desc !== cat && d[i].desc, d[i].note].filter(Boolean).join("　") : ""; };
+  const acc = safeUrl(S.reports.acceptance), tel = String(c.phone).replace(/[^\d+#]/g, "");
+  ed.replaceChildren(h("div", { cls: "top" }, h("h2", {}, "通報 " + F.id), repTag(F.orig["案件狀態"]), btn("關閉", leaveEditor)),
+    h("div", { cls: "body" },
+      h("div", { cls: "block read" }, h("h3", {}, "民眾通報的內容"), h("p", { cls: "full big" }, x.desc || "（沒有填寫案情）"),
+        h("dl", { cls: "pairs" }, pair("通報時間", x.time), c.hidden ? pair("聯絡資料", "您的權限看不到通報人的姓名和電話") : [...pair("姓名", c.name), ...pair("電話", c.phone && h("a", { href: "tel:" + tel }, c.phone)), ...pair("Email", c.email)], pair("通知方式", [x.hasEmail && "Email", x.hasLine && "LINE"].filter(Boolean).join("、") || "民眾沒有留下可以通知的方式")),
+        x.before.length ? h("div", { style: "margin-top:12px" }, h("div", { cls: "lab" }, "通報照片（" + x.before.length + " 張）"), gallery(x.before, "通報照片")) : "",
+        x.nearby ? h("p", { cls: "msg warn full" }, x.nearby.trim()) : "", h("p", { cls: "sub", style: "font-size:14px;margin-top:10px" }, "這一區是民眾原始通報，不能修改。姓名電話屬於個資，查閱會留下紀錄。")),
+      h("div", { cls: "grid" }, h("div", { cls: "f wide" }, h("label", { for: "repSt" }, "案件狀態"), st, stNote), noBox, fld("搶修類型", "文字", { list: o["搶修類型"].list, strict: o["搶修類型"].strict }), kind, bud,
+        fld("派工日期", "日期"), fld("完工日期", "日期"), fld("施工廠商", "下拉"), fld("監造廠商", "下拉"), fld("決標金額", "數字"), h("div"), fld("採購網址", "網址"), coordBox(), photoBox({ name: "施工後照片", type: "照片", pub: true })),
+      x.vendor.before.length + x.vendor.during.length + x.vendor.after.length ? h("div", { cls: "block read", style: "margin-top:16px" }, h("h3", {}, "廠商上傳的照片"), [["施工前", x.vendor.before], ["施工中", x.vendor.during], ["施工後", x.vendor.after]].map(([t, a]) => a.length ? h("div", { style: "margin-top:8px" }, h("div", { cls: "lab" }, t + "（" + a.length + " 張）"), gallery(a, "廠商" + t, cap(t))) : "")) : "",
+      acc ? h("p", { style: "margin-top:14px" }, h("a", { href: acc + "?action=batchAcceptance&ids=" + encodeURIComponent(F.id), target: "_blank", rel: "noopener" }, "打開驗收單")) : "",
+      h("div", { cls: "block", style: "margin-top:16px" }, h("h3", {}, "這件通報的修改歷史"), h("div", { id: "caseLog" }, h("p", { cls: "sub" }, "讀取中…")))),
+    ro ? "" : h("div", { cls: "foot" }, btn("儲存", e => saveReport(e.currentTarget), "pri"), h("span", { cls: "sub", style: "font-size:14px" }, "儲存不會通知民眾")));
+  ed.hidden = false; document.body.classList.add("editing"); stDraw(); budDraw(); repList(); drawMap(); caseLog(F.id);
+}
+async function saveReport(b, ok) {
+  const f = F; if (f.up > 0) return tell("照片還沒傳完", "請等照片上傳完成再儲存。上傳失敗的照片請按「重試」或「取消」。");
+  const values = {}, err = []; Object.keys(f.vals).forEach(k => { if (f.vals[k] !== f.orig[k]) values[k] = f.vals[k]; });
+  if (!Object.keys(values).length) return toast("沒有修改，不用儲存");
+  ["派工日期", "完工日期"].forEach(k => { if (values[k] && badDate(values[k])) err.push("「" + k + "」要像 1151215"); });
+  if (values["採購網址"] && !safeUrl(values["採購網址"])) err.push("「採購網址」要以 http 開頭");
+  if (values["決標金額"] && !/^[\d,]+(\.\d+)?$/.test(values["決標金額"])) err.push("「決標金額」要填數字");
+  if (err.length) return tell("還不能儲存", err.join("\n"));
+  let again = false;
+  await run(b, "備份並儲存中…", async () => {
+    try {
+      const d = await rep("save", { id: f.id, stamp: f.stamp, values, budgetOk: ok === true, coordNote: values.x1 !== undefined || values.y1 !== undefined ? f.note : "" });
+      toast(d.nochange ? "內容沒有變動" : "已儲存，還沒通知民眾"); savedReport(f, d);
+    } catch (e) {
+      if (e.code === "BUDGET") { again = await ask("經費快用完了", e.message + "\n\n仍要儲存嗎？系統會寄信通知內部同仁。", [["no", "回去修改"], ["yes", "仍要儲存", "pri"]]) === "yes"; return; }
+      if (e.code !== "CONFLICT") throw e;
+      const item = e.data.item, n = item.values; setReport(item); Object.keys(n).forEach(k => { if (values[k] === undefined) f.vals[k] = n[k]; f.orig[k] = n[k]; }); f.stamp = item.stamp; f.item = item; if (F === f) drawReport();
+      await tell("資料剛剛有變動", "可能是同事在試算表修改，或廠商剛上傳照片。\n\n已載入最新內容，您改的欄位還保留著。請看過一次，再按「儲存」。");
+    }
+  });
+  if (again && F === f) saveReport(b, true);
+}
+function savedReport(f, d) { // 儲存或還原成功後，清單和編輯區都換成最新內容
+  if (!S.reports) return; if (d.budgets) S.reports.budgets = d.budgets; setReport(d.item);
+  if (S.tab === "reports") viewReports(); if (F === f) startReport(d.item, f.contact);
+}
+async function undoReport(b, o, ch) {
+  const f = F; if (isDirty()) return tell("請先處理目前的修改", "這件通報有修改還沒儲存，請先儲存或關閉，再來還原。");
+  if (await ask("還原這次修改", ch.filter(x => x["欄位"] !== "座標來源").map(x => x["欄位"] + "：改回「" + (x["修改前"] || "空白") + "」").join("\n") + "\n\n還原也會留下紀錄，不會通知民眾。", [["no", "取消"], ["yes", "還原", "pri"]]) !== "yes") return;
+  await run(b, "還原中…", async () => { const d = await rep("undo", { id: f.id, batch: o["批次"], stamp: f.stamp, budgetOk: true }); toast(d.nochange ? "內容已經和當時一樣，沒有變動" : "已還原"); savedReport(f, d); });
+}
+async function publishReports(b) {
+  if (!await leaveEditor()) return;
+  await run(b, "比對中…", async () => {
+    const p = await rep("preview"), again = async () => { S.reports = null; if (S.tab === "reports") await viewReports(); };
+    if (!p.items.length) { await again(); return tell("不用發布", "民眾看到的地圖已經是最新的。"); }
+    const cks = p.items.map(x => [h("input", { type: "checkbox", checked: !x.gone }), x]), nt = h("input", { type: "checkbox", checked: true }), sum = h("p", { cls: "msg" });
+    const way = x => [x.email && "Email", x.line && p.line && "LINE"].filter(Boolean), on = () => cks.filter(c => c[0].checked).map(c => c[1]);
+    const draw = () => { const t = nt.checked ? on().filter(x => way(x).length) : []; sum.textContent = "會更新 " + on().length + " 件" + (t.length ? "，並通知其中 " + t.length + " 件的通報人。通知寄出後無法收回。" : "，不會通知任何人。"); sum.className = "msg" + (t.length ? " warn" : ""); };
+    cks.forEach(c => c[0].addEventListener("change", draw)); nt.addEventListener("change", draw); draw(); $("dlg").className = "big";
+    const card = ([i, x]) => h("div", { cls: "card item" }, h("label", { cls: "check" }, i, h("b", {}, x.id), x.gone ? h("span", { cls: "tag bad" }, "從地圖移除") : x.was !== x.status ? h("span", {}, x.was + " → ", repTag(x.status)) : ""), h("p", { cls: "sub" }, x.desc),
+      x.gone ? h("p", { cls: "sub" }, "試算表裡已經沒有這一件。如果是封存或作廢，請打勾；不確定就先不要打勾。") : x.was === x.status ? h("p", { cls: "sub" }, "改了：" + x.fields.join("、")) : "", way(x).length ? h("p", {}, "通知民眾：" + way(x).join("、")) : "");
+    const a = await ask("發布並通知", [h("p", { cls: "sub" }, "下面是還沒發布的通報。不想現在發布的，請取消打勾。"), cks.map(card), p.items.some(x => way(x).length) ? h("label", { cls: "check", style: "margin-top:10px" }, nt, "寄通知給民眾（取消打勾就只更新地圖）") : "", p.items.some(x => x.line) && !p.line ? h("p", { cls: "msg warn" }, "還沒設定 LINE 鑰匙，這次只會寄 Email。") : "", sum], [["no", "先不要"], ["yes", "確定發布", "pri"]]);
+    if (a !== "yes") return; if (!on().length) return toast("沒有選擇案件"); toast("發布中，請不要關閉網頁…");
+    const d = await rep("go", { notify: nt.checked, items: on().map(x => ({ id: x.id, stamp: x.stamp })) }); await again();
+    await tell("已經發布", "已更新 " + d.count + " 件到民眾看的地圖。\n寄出 Email " + d.result.email + " 封、LINE " + d.result.line + " 則。" + (d.result.fail.length ? "\n\n沒有寄成功：" + d.result.fail.join("、") + "。請改用電話聯絡。" : ""));
+  });
+}
+function viewRepBackups(sel) {
+  loadInto("備份", async () => { const d = await api("backups", { layer: REP }), rows = d.rows.map(r => toCase(d.cols, r));
+    return [h("p", { cls: "sub", style: "margin-bottom:12px" }, "每次儲存前和每天凌晨，都會備份全部通報。雲端硬碟的「每日備份」資料夾另外有整份試算表。"), h("div", { cls: "bar" }, h("label", {}, "圖層", sel)), h("div", { cls: "tbl" }, rows.length ? h("table", {}, h("thead", {}, h("tr", {}, ["備份時間", "當時誰在改", "原因", "件數", ""].map(t => h("th", {}, t)))), h("tbody", {}, rows.map(b => h("tr", {}, h("td", {}, b["時間"]), h("td", {}, who(b["修改人"])), h("td", {}, b["原因"]), h("td", {}, String(b["筆數"])), h("td", {}, btn("找回不見的案件", e => findLost(e.currentTarget, b))))))) : h("p", { cls: "empty" }, "還沒有備份"))]; });
+}
+async function findLost(b, o) {
+  await run(b, "比對中…", async () => {
+    const d = await rep("missing", { fileId: o["檔案ID"] }); if (!d.items.length) return tell("沒有不見", "這份備份裡的通報，現在試算表裡都還在。");
+    const cks = d.items.map(x => [h("input", { type: "checkbox" }), x]); $("dlg").className = "big";
+    if (await ask("備份裡有、現在沒有的 " + d.items.length + " 件", [h("p", { cls: "sub" }, "請勾選要放回試算表的案件。"), cks.map(([i, x]) => h("div", { cls: "card item" }, h("label", { cls: "check" }, i, h("b", {}, x.id), repTag(x.status || "待處理"), x.where ? h("span", { cls: "tag" }, "已移到「" + x.where + "」") : h("span", { cls: "tag bad" }, "找不到")), h("p", { cls: "sub" }, x.time + "　" + x.desc)))], [["no", "取消"], ["yes", "找回打勾的案件", "pri"]]) !== "yes") return;
+    const ids = cks.filter(c => c[0].checked).map(c => c[1].id); if (!ids.length) return toast("沒有勾選案件");
+    const r = await rep("recover", { fileId: o["檔案ID"], ids }); S.reports = null; toast("已找回 " + r.count + " 件"); viewBackups(); loadReports().catch(() => {});
+  });
+}
+// 面板看得到民眾個資，一小時沒有動作就自動登出（有修改還沒儲存時不登出）
+let lastMove = Date.now(); ["pointerdown", "keydown", "wheel"].forEach(n => window.addEventListener(n, () => lastMove = Date.now(), { passive: true, capture: true }));
+setInterval(() => { if (!$("appView").hidden && Date.now() - lastMove > 36e5 && !isDirty()) { api("logout").catch(() => {}); showLogin("太久沒有動作，為了保護民眾個資已自動登出"); } }, 60000);
+
 // ===== 匯入 CSV（限管理員）：先比對、看過差異，確定才寫入 =====
 function parseCsv(t) {
   const rows = []; let row = [], cell = "", q = false;
@@ -657,6 +812,7 @@ function logList(d, inCase) {
     ch.filter(x => x["欄位"] || x["修改後"]).map(x => h("div", { cls: "ch" }, x["欄位"] ? x["欄位"] + "：" : "", x["欄位"] === "座標來源" || x["動作"] === "新增" || !x["欄位"] ? val(x["修改後"]) : [val(x["修改前"]), " → ", h("b", {}, val(x["修改後"]))])))));
 }
 async function undo(b, o, ch) {
+  if (o["圖層"] === REP) return undoReport(b, o, ch);
   if (isDirty()) return tell("請先處理目前的修改", "這個案件有修改還沒儲存，請先儲存或關閉，再來還原。");
   const list = ch.filter(x => x["欄位"] !== "座標來源").map(x => x["欄位"] + "：改回「" + (x["修改前"] || "空白") + "」").join("\n");
   if (await ask("還原這次修改", list + "\n\n還原也會留下紀錄。", [["no", "取消"], ["yes", "還原", "pri"]]) !== "yes") return;
@@ -711,7 +867,8 @@ async function addField() {
 
 // ===== 管理員：備份 =====
 function viewBackups() {
-  const code = S.layer === "*" ? S.layers[S.layers.length - 1].code : S.layer, sel = h("select", { on: { change: e => { S.layer = e.target.value; viewBackups(); } } }, [...S.layers].reverse().map(l => h("option", { value: l.code }, l.label))); sel.value = code;
+  const code = S.layer === "*" ? S.layers[S.layers.length - 1].code : S.layer, sel = h("select", { on: { change: e => { S.bk = e.target.value === REP ? REP : ""; if (!S.bk) S.layer = e.target.value; viewBackups(); } } }, [...S.layers].reverse().map(l => h("option", { value: l.code }, l.label)), h("option", { value: REP }, REP)); sel.value = S.bk || code;
+  if (S.bk) return viewRepBackups(sel);
   loadInto("備份", async () => { const d = await api("backups", { layer: code }), rows = d.rows.map(r => toCase(d.cols, r));
     return [h("p", { cls: "sub", style: "margin-bottom:12px" }, "每次儲存前，系統都會自動備份整個圖層。"), h("div", { cls: "bar" }, h("label", {}, "圖層", sel)), h("div", { cls: "tbl" }, rows.length ? h("table", {}, h("thead", {}, h("tr", {}, ["備份時間", "當時誰在改", "原因", "筆數", ""].map(t => h("th", {}, t)))), h("tbody", {}, rows.map(b => h("tr", {}, h("td", {}, b["時間"]), h("td", {}, who(b["修改人"])), h("td", {}, b["原因"]), h("td", {}, String(b["筆數"])), h("td", {}, btn("還原到這時候", e => restoreAll(e.currentTarget, b, code))))))) : h("p", { cls: "empty" }, "這個圖層還沒有備份，第一次修改後就會出現"))]; });
 }

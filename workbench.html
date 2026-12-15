@@ -63,6 +63,7 @@
   .log .head { display:flex; gap:4px 10px; flex-wrap:wrap; align-items:center; } .log .ch { color:var(--sub); font-size:15px; overflow-wrap:anywhere; } .log b { color:var(--ink); }
   dialog { border:0; border-radius:14px; padding:24px; width:min(520px,92vw); color:var(--ink); } dialog::backdrop { background:rgba(40,25,80,.45); }
   dialog .acts { display:flex; gap:10px; justify-content:flex-end; flex-wrap:wrap; margin-top:20px; } dialog p { white-space:pre-line; overflow-wrap:anywhere; }
+  dialog { max-height:88vh; overflow-y:auto; } dialog.big { width:min(820px,94vw); } .diff { margin-top:14px; } .diff summary { font-size:16px; color:var(--ink); } .diff ul { margin:4px 0 0; padding-left:20px; } .diff li { margin:6px 0; overflow-wrap:anywhere; } .diff small { display:block; font-size:14px; color:var(--sub); }
   .check { display:flex; gap:10px; align-items:center; padding:8px 0; }
   #toast { position:fixed; left:50%; bottom:24px; transform:translateX(-50%); background:#2E2545; color:#fff; padding:10px 20px; border-radius:10px; z-index:30; max-width:90vw; }
   .empty { padding:36px 16px; text-align:center; color:var(--sub); }
@@ -128,8 +129,8 @@ function ask(title, body, buttons) {
     const d = $("dlg"); let ans = null;
     d.replaceChildren(h("h3", {}, title), ...(typeof body === "string" ? [h("p", {}, body)] : [body].flat()),
       h("div", { cls: "acts" }, buttons.map(b => btn(b[1], () => { ans = b[0]; d.close(); }, b[2]))));
-    d.onclose = () => done(ans);
-    d.showModal();
+    d.onclose = () => { d.className = ""; done(ans); };
+    d.showModal(); d.scrollTop = 0;
   });
 }
 const tell = (title, body) => ask(title, body, [["ok", "知道了", "pri"]]);
@@ -295,7 +296,7 @@ function viewCases() {
   const n = [...S.cases.values()].filter(unpublished).length;
   $("view").replaceChildren(
     h("div", { cls: "bar" }, h("label", {}, "圖層", sel), h("label", {}, "搜尋", q), h("label", {}, "篩選", flt), h("span", { cls: "grow" }),
-      btn("重新讀取", e => refresh(e.currentTarget)), canEdit() && btn("新增案件", () => openNew(), "pri")),
+      btn("重新讀取", e => refresh(e.currentTarget)), isAdmin() && btn("匯入 CSV", pickCsv), canEdit() && btn("新增案件", () => openNew(), "pri")),
     n ? h("p", { cls: "msg warn", style: "margin:0 0 12px" }, n + " 筆修改已存進資料庫，還沒發布到民眾看的地圖。") : "",
     h("div", { id: "listBox" }));
   list();
@@ -543,6 +544,79 @@ async function setState(id, state) {
   try { mergeRows(await api("setState", { id, state, version: S.cases.get(id)["版本"] })); }
   catch (e) { if (e.code === "CONFLICT") mergeRows(e.data); throw e; }
   if (F) closeEditor(); toast(state === "回收桶" ? "已移到回收桶" : "已救回"); go(S.tab);
+}
+
+// ===== 匯入 CSV（限管理員）：先比對、看過差異，確定才寫入 =====
+function parseCsv(t) {
+  const rows = []; let row = [], cell = "", q = false;
+  for (let i = 0; i < t.length; i++) { const c = t[i];
+    if (q) { if (c === '"') { if (t[i + 1] === '"') { cell += '"'; i++; } else q = false; } else cell += c; }
+    else if (c === '"') q = true; else if (c === ",") { row.push(cell); cell = ""; }
+    else if (c === "\n" || c === "\r") { if (c === "\r" && t[i + 1] === "\n") i++; row.push(cell); rows.push(row); row = []; cell = ""; } else cell += c; }
+  if (cell || row.length) { row.push(cell); rows.push(row); }
+  return rows.filter(x => x.some(v => v.trim()));
+}
+function pickCsv() {
+  if (S.layer === "*") return tell("請先選圖層", "請在左上角選擇要匯入哪一個圖層，再按「匯入 CSV」。");
+  const i = h("input", { type: "file", accept: ".csv,text/csv" }); i.addEventListener("change", () => i.files[0] && readCsv(i.files[0])); i.click();
+}
+async function readCsv(file) {
+  if (!await leaveEditor()) return;
+  await run(null, "", async () => {
+    if (!/\.csv$/i.test(file.name)) return tell("檔案格式不對", "請在 Excel 按「另存新檔」，檔案類型選 CSV，再匯入那個檔案。");
+    toast("比對中…"); loadBoot(await api("boot")); viewCases(); // 先抓最新資料再比
+    const buf = await file.arrayBuffer(); let text; try { text = new TextDecoder("utf-8", { fatal: true }).decode(buf); } catch (e) { text = new TextDecoder("big5").decode(buf); }
+    const d = compareCsv(parseCsv(text), S.layer); if (d.err.length) return tell("這個檔案還不能匯入", d.err.slice(0, 12).join("\n"));
+    showDiff(d, file.name);
+  });
+}
+const csvKey = s => String(s).replace(/\s/g, "");
+function compareCsv(rows, layer) {
+  const out = { err: [], add: [], edit: [], gone: [], same: 0, skip: [] }, head = (rows.shift() || []).map(x => x.trim()), types = Object.fromEntries(S.fields.map(f => [f.name, f.type]));
+  const lack = ["案件編號", "x1", "y1"].filter(k => !head.includes(k)); if (lack.length) { out.err.push("第一列找不到這些標題：" + lack.join("、")); return out; }
+  out.skip = head.filter(k => k && !types[k]); const list = [];
+  rows.forEach((r, n) => { const v = {}, at = "第 " + (n + 2) + " 列";
+    head.forEach((k, i) => { if (!types[k]) return; let x = (r[i] || "").trim(); if (types[k] === "日期") x = tidyDate(x); else if (types[k] === "數字" && /^[\d,.]+$/.test(x)) x = x.replace(/,/g, ""); else if (types[k] === "照片") x = splitPhotos(x).join(","); else x = x.replace(/\s*[\r\n]+\s*/g, " "); v[k] = x; });
+    v["案件編號"] = v["案件編號"].replace(/^(\d+-)\s+/, "$1");
+    if (!v["案件編號"]) out.err.push(at + "：沒有案件編號");
+    for (const k in v) { if (types[k] === "日期" && v[k] && badDate(v[k])) out.err.push(at + "：「" + k + "」不對：" + v[k]); if (types[k] === "網址" && v[k] && !safeUrl(v[k])) out.err.push(at + "：「" + k + "」要以 http 開頭"); if (types[k] === "照片" && splitPhotos(v[k]).some(u => !/^https:\/\/\S+$/.test(u))) out.err.push(at + "：「" + k + "」有不正確的網址"); }
+    const xs = v.x1.split(/[,，;]/).map(s => s.trim()), ys = v.y1.split(/[,，;]/).map(s => s.trim()); // 一格兩組座標就拆成兩個點位
+    if (xs.length !== ys.length || xs.some(x => !(+x >= 140000 && +x <= 360000)) || ys.some(y => !(+y >= 2400000 && +y <= 2830000))) return out.err.push(at + "：座標不是 TWD97：" + v.x1 + " / " + v.y1);
+    xs.forEach((x, i) => list.push({ ...v, x1: String(+x), y1: String(+ys[i]) }));
+  });
+  if (out.err.length) return out;
+  let left = live().filter(c => String(c["圖層"]) === layer).sort((a, b) => a["順序"] - b["順序"]); const pairs = new Map(), take = (v, test) => { if (pairs.has(v)) return; const c = left.find(test); if (c) { pairs.set(v, c); left = left.filter(x => x !== c); } };
+  const no = s => (csvKey(s).match(/^\d{6}(?=-)/) || [""])[0], sameNo = (v, c) => csvKey(c["案件編號"]) === csvKey(v["案件編號"]), sameXY = (v, c) => String(c.x1) === v.x1 && String(c.y1) === v.y1;
+  list.forEach(v => take(v, c => sameNo(v, c) && sameXY(v, c))); list.forEach(v => take(v, c => sameNo(v, c)));
+  list.forEach(v => take(v, c => no(v["案件編號"]) && no(v["案件編號"]) === no(c["案件編號"]))); // 號碼一樣、只是工程名稱改了
+  list.forEach(v => { const c = pairs.get(v); if (!c) return out.add.push(v);
+    const values = {}; Object.keys(v).forEach(k => { const now = types[k] === "照片" ? splitPhotos(c[k]).join(",") : String(c[k]); if (v[k] !== "" && v[k] !== now) values[k] = v[k]; });
+    Object.keys(values).length ? out.edit.push({ c, values }) : out.same++; });
+  out.gone = left; return out;
+}
+async function showDiff(d, name) {
+  if (!d.add.length && !d.edit.length && !d.gone.length) return tell("內容一樣", "這個檔案和面板上的「" + layerName(S.layer) + "」完全一樣，不用匯入。");
+  const val = (k, v) => v === "" ? "（空白）" : S.fields.find(f => f.name === k).type === "照片" ? splitPhotos(v).length + " 張照片" : v.length > 50 ? v.slice(0, 50) + "…" : v;
+  const part = (t, items) => items.length ? h("details", { cls: "diff", open: true }, h("summary", {}, t), h("ul", {}, items)) : "";
+  const cks = d.gone.map(c => { const i = h("input", { type: "checkbox" }); return [i, c, h("label", { cls: "check" }, i, c["案件編號"])]; });
+  $("dlg").className = "big";
+  const a = await ask("匯入前請先看過", [h("p", {}, "檔案：" + name + "\n圖層：" + layerName(S.layer)), d.same ? h("p", { cls: "sub" }, d.same + " 個點位內容相同，不會變動。") : "", d.skip.length ? h("p", { cls: "msg warn" }, "面板沒有這些欄位，不會匯入：" + d.skip.join("、")) : "",
+    part("新增 " + d.add.length + " 個點位", d.add.map(v => h("li", {}, v["案件編號"], h("small", {}, [v["案件狀態"], v["施工廠商"], v["決標金額"] && Number(v["決標金額"]).toLocaleString() + " 元"].filter(Boolean).join("，"))))),
+    part("修改 " + d.edit.length + " 個點位", d.edit.map(e => h("li", {}, e.c["案件編號"], Object.keys(e.values).map(k => h("small", {}, k + "：" + val(k, String(e.c[k])) + " → " + val(k, e.values[k])))))),
+    cks.length ? h("div", { cls: "diff" }, h("b", {}, "檔案裡沒有的 " + cks.length + " 個點位"), h("p", { cls: "sub" }, "確定已經刪除的請打勾，會移到回收桶；沒打勾就保留不動。"), cks.map(x => x[2])) : "",
+    h("p", { cls: "sub", style: "margin-top:12px" }, "檔案裡空白的格子，不會蓋掉面板上已有的內容。匯入前會自動備份。")], [["no", "取消"], ["yes", "確定匯入", "pri"]]);
+  if (a !== "yes") return;
+  const items = d.edit.map(e => ({ id: e.c["系統ID"], version: e.c["版本"], values: e.values })).concat(d.add.map(v => ({ id: null, values: v, coordNote: "CSV 匯入：" + name }))), bin = cks.filter(x => x[0].checked).map(x => x[1]);
+  if (!items.length && !bin.length) return toast("沒有要變動的內容");
+  toast("匯入中，請不要關閉網頁…");
+  await run(null, "", async () => {
+    try {
+      for (let i = 0; i < items.length; i += 100) mergeRows(await api("save", { layer: S.layer, items: items.slice(i, i + 100) }));
+      for (const c of bin) mergeRows(await api("setState", { id: c["系統ID"], state: "回收桶", version: c["版本"] }));
+    } catch (e) { if (e.code === "CONFLICT") throw Object.assign(new Error("匯入時剛好有人修改案件，請再匯入一次，已經完成的部分不會重複。"), { code: "CONFLICT" }); throw e; }
+    finally { if (S.tab === "cases") viewCases(); }
+    await tell("匯入完成", "新增 " + d.add.length + " 個點位、修改 " + d.edit.length + " 個、移到回收桶 " + bin.length + " 個。\n\n" + layerName(S.layer) + "現在有 " + live().filter(c => String(c["圖層"]) === S.layer).length + " 個點位。");
+  });
 }
 
 // ===== 修改歷史 =====

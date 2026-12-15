@@ -27,7 +27,7 @@
         "案件狀態": "已完工",
         "決標金額": 836000,
         "施工廠商": "裕軒土木包工業",
-        "監造廠商": "榮承發工程顧問有限公司",
+        "監造廠商": "榮承發工程顧問股份有限公司",
         "採購網址": "https://web.pcc.gov.tw/tps/atm/AtmAwardWithoutSso/QueryAtmAwardDetail?pkAtmMain=NzA3NDk4NTI=",
         "施工前照片": "https://i.ibb.co/8ygG9R8/11336-01.png",
         "施工後照片": "https://i.ibb.co/gMD4F9Q4/11336-02.jpg"
@@ -127,7 +127,7 @@
         "案件狀態": "已完工",
         "決標金額": 1600000,
         "施工廠商": "合建美營造有限公司",
-        "監造廠商": "榮承發工程顧問有限公司",
+        "監造廠商": "榮承發工程顧問股份有限公司",
         "採購網址": "https://web.pcc.gov.tw/tps/atm/AtmAwardWithoutSso/QueryAtmAwardDetail?pkAtmMain=NzA3MDU1MDQ=",
         "施工前照片": "https://i.ibb.co/6JytpKg3/11326-01.png",
         "施工後照片": "https://i.ibb.co/ZpM3xfpm/11326-02.png"
@@ -164,7 +164,7 @@
         "type": "Point",
         "coordinates": [
           120.35517370624521,
-          23.101622507647722
+          23.101622507647726
         ]
       },
       "properties": {
@@ -239,7 +239,7 @@
         "type": "Point",
         "coordinates": [
           120.36135997990462,
-          23.096003761814828
+          23.096003761814824
         ]
       },
       "properties": {
@@ -314,7 +314,7 @@
         "type": "Point",
         "coordinates": [
           120.37488545146167,
-          23.08840023606868
+          23.088400236068676
         ]
       },
       "properties": {
@@ -327,7 +327,7 @@
         "案件狀態": "已完工",
         "決標金額": 355000,
         "施工廠商": "湧鑫土木包工有限公司",
-        "監造廠商": "榮承發工程顧問有限公司",
+        "監造廠商": "榮承發工程顧問股份有限公司",
         "採購網址": "https://web.pcc.gov.tw/tps/atm/AtmAwardWithoutSso/QueryAtmAwardDetail?pkAtmMain=NzA1OTU5MzE=",
         "施工前照片": "https://i.ibb.co/bg8ymQPG/11321-01.jpg",
         "施工後照片": "https://i.ibb.co/zV88Xzst/11321-02.jpg"
@@ -389,7 +389,7 @@
         "type": "Point",
         "coordinates": [
           120.38903039523343,
-          23.098885558022598
+          23.098885558022594
         ]
       },
       "properties": {
@@ -439,7 +439,7 @@
         "type": "Point",
         "coordinates": [
           120.38504248708962,
-          23.09572754215684
+          23.095727542156844
         ]
       },
       "properties": {
@@ -477,7 +477,7 @@
         "案件狀態": "已完工",
         "決標金額": 948000,
         "施工廠商": "鑫旺土木包工業",
-        "監造廠商": "榮承發工程顧問有限公司",
+        "監造廠商": "榮承發工程顧問股份有限公司",
         "採購網址": "https://web.pcc.gov.tw/tps/atm/AtmAwardWithoutSso/QueryAtmAwardDetail?pkAtmMain=NzA1MjY3MDk=",
         "施工前照片": "https://i.ibb.co/0yD5rvLy/11313-01.png",
         "施工後照片": "https://i.ibb.co/pBQt2SJJ/11313-02.jpg"
@@ -489,7 +489,7 @@
         "type": "Point",
         "coordinates": [
           120.37895384492066,
-          23.088813619646615
+          23.08881361964661
         ]
       },
       "properties": {

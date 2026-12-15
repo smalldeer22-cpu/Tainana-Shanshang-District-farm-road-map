@@ -218,7 +218,7 @@
         ]
       },
       "properties": {
-        "案件編號": "115017-115年山上區公兒二公園景觀改善工程",
+        "案件編號": "115017-山上區公兒二公園景觀改善工程",
         "完工日期": 1150704,
         "x1": 184140,
         "y1": 2555461,
@@ -244,15 +244,15 @@
       },
       "properties": {
         "案件編號": "115018-丹娜絲颱風山上區明南段1003地號旁排水災後復建工程",
-        "完工日期": null,
+        "完工日期": 1150928,
         "x1": 182889,
         "y1": 2554373,
         "派工時機": "一般案件",
         "搶修類型": "排水溝牆身修復",
-        "案件狀態": "已派工/施工中",
+        "案件狀態": "已完工",
         "決標金額": 4520000,
         "施工廠商": "通友營造股份有限公司",
-        "監造廠商": null,
+        "監造廠商": "丞信工程顧問有限公司",
         "採購網址": "https://web.pcc.gov.tw/tps/atm/AtmAwardWithoutSso/QueryAtmAwardDetail?pkAtmMain=NzExODM3MzU=",
         "施工前照片": "https://i.ibb.co/C308cfRF/115018-01.jpg",
         "施工後照片": null
@@ -269,43 +269,18 @@
       },
       "properties": {
         "案件編號": "115022-牛稠埔段306-1地號道路下邊坡改善工程",
-        "完工日期": null,
+        "完工日期": 1151118,
         "x1": 187332,
         "y1": 2554536,
         "派工時機": "一般案件",
         "搶修類型": "擋土牆,紐澤西護欄",
-        "案件狀態": "已派工/施工中",
+        "案件狀態": "已完工",
         "決標金額": 920000,
         "施工廠商": " 裕軒土木包工業",
         "監造廠商": "鼎麒水土保持技師事務所",
         "採購網址": "https://web.pcc.gov.tw/tps/atm/AtmAwardWithoutSso/QueryAtmAwardDetail?pkAtmMain=NzExOTU5MDg=",
         "施工前照片": "https://i.ibb.co/JwDhsh05/105022-01.jpg",
-        "施工後照片": null
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          120.37848956049854,
-          23.08576859316433
-        ]
-      },
-      "properties": {
-        "案件編號": "115024-平陽里仙控麻農路擋土牆改善工程",
-        "完工日期": null,
-        "x1": 186327,
-        "y1": 2553916,
-        "派工時機": "一般案件",
-        "搶修類型": "擋土牆,混凝土路面,連續式護欄",
-        "案件狀態": "已派工/施工中",
-        "決標金額": 1300000,
-        "施工廠商": "尚林營造有限公司",
-        "監造廠商": "丞信工程顧問有限公司",
-        "採購網址": "https://web.pcc.gov.tw/tps/atm/AtmAwardWithoutSso/QueryAtmAwardDetail?pkAtmMain=NzEyMjA0ODY=",
-        "施工前照片": "https://i.ibb.co/5Xj7ZjyY/115024-01.jpg",
-        "施工後照片": null
+        "施工後照片": "https://i.ibb.co/Wv7Y245Y/115022-02.jpg"
       }
     },
     {
@@ -319,18 +294,18 @@
       },
       "properties": {
         "案件編號": "115025-明和里朝天宮廟旁社區道路改善工程",
-        "完工日期": null,
+        "完工日期": 1151118,
         "x1": 183335,
         "y1": 2556117,
         "派工時機": "一般案件",
         "搶修類型": "瀝青混凝土路面",
-        "案件狀態": "已派工/施工中",
+        "案件狀態": "已完工",
         "決標金額": 609000,
         "施工廠商": "廣泰營造有限公司",
         "監造廠商": "鼎麒水土保持技師事務所",
         "採購網址": "https://web.pcc.gov.tw/tps/atm/AtmAwardWithoutSso/QueryAtmAwardDetail?pkAtmMain=NzEyMzI4NjE=",
         "施工前照片": "https://i.ibb.co/vvQhYn6L/115025-01-01-01.jpg,https://i.ibb.co/BHgjH9PB/115025-01-02-01.jpg",
-        "施工後照片": null
+        "施工後照片": "https://i.ibb.co/0RcSCrGJ/115025-01-01-02.jpg,https://i.ibb.co/kgkj9qV1/115025-01-02-02.jpg"
       }
     },
     {
@@ -344,18 +319,18 @@
       },
       "properties": {
         "案件編號": "115025-明和里朝天宮廟旁社區道路改善工程",
-        "完工日期": null,
+        "完工日期": 1151118,
         "x1": 183334,
         "y1": 2556198,
         "派工時機": "一般案件",
         "搶修類型": "瀝青混凝土路面",
-        "案件狀態": "已派工/施工中",
+        "案件狀態": "已完工",
         "決標金額": 609000,
         "施工廠商": "廣泰營造有限公司",
         "監造廠商": "鼎麒水土保持技師事務所",
         "採購網址": "https://web.pcc.gov.tw/tps/atm/AtmAwardWithoutSso/QueryAtmAwardDetail?pkAtmMain=NzEyMzI4NjE=",
         "施工前照片": "https://i.ibb.co/G3bPVRvp/115025-02-01-01.jpg,https://i.ibb.co/67HV4qt8/115025-02-02-01.jpg",
-        "施工後照片": null
+        "施工後照片": "https://i.ibb.co/twzBhFY0/115025-02-01-02.jpg,https://i.ibb.co/DPf55Xr9/115025-02-02-02.jpg"
       }
     },
     {
@@ -369,17 +344,192 @@
       },
       "properties": {
         "案件編號": "115025-明和里朝天宮廟旁社區道路改善工程",
-        "完工日期": null,
+        "完工日期": 1151118,
         "x1": 183397,
         "y1": 2556222,
         "派工時機": "一般案件",
         "搶修類型": "瀝青混凝土路面",
-        "案件狀態": "已派工/施工中",
+        "案件狀態": "已完工",
         "決標金額": 609000,
         "施工廠商": "廣泰營造有限公司",
         "監造廠商": "鼎麒水土保持技師事務所",
         "採購網址": "https://web.pcc.gov.tw/tps/atm/AtmAwardWithoutSso/QueryAtmAwardDetail?pkAtmMain=NzEyMzI4NjE=",
-        "施工前照片": "https://i.ibb.co/6csC2VVc/115025-03-01-01.jpg,https://i.ibb.co/27vRPfTV/115025-03-02-01.jpg"
+        "施工前照片": "https://i.ibb.co/6csC2VVc/115025-03-01-01.jpg,https://i.ibb.co/27vRPfTV/115025-03-02-01.jpg",
+        "施工後照片": "https://i.ibb.co/QLRHWzb/115025-03-01-02.jpg,https://i.ibb.co/VY8Fc4sL/115025-03-02-02.jpg"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          120.34783957176707,
+          23.108310852987746
+        ]
+      },
+      "properties": {
+        "案件編號": "115031-明和里活動中心簡易籃球場修繕工程",
+        "完工日期": 1151130,
+        "x1": 183198,
+        "y1": 2556426,
+        "派工時機": "一般案件",
+        "搶修類型": "混凝土鋪面,籃板藍框更換,單燈熱浸鍍鋅鐵桿燈",
+        "案件狀態": "已完工",
+        "決標金額": 375000,
+        "施工廠商": " 元第土木包工業",
+        "監造廠商": "鼎麒水土保持技師事務所",
+        "採購網址": "https://web.pcc.gov.tw/tps/atm/AtmAwardWithoutSso/QueryAtmAwardDetail?pkAtmMain=NzEyNzg5OTE=",
+        "施工前照片": null,
+        "施工後照片": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          120.34609245682464,
+          23.10017643625879
+        ]
+      },
+      "properties": {
+        "案件編號": "115033-山上區懷恩堂納骨塔外牆油漆防水及屋簷補強修繕工程",
+        "完工日期": null,
+        "x1": 183015,
+        "y1": 2555526,
+        "派工時機": "一般案件",
+        "搶修類型": "牆面裂縫高壓灌注,防水漆,牆面瓦形烤漆鋼板,屋頂瓦形烤漆鋼板,不鏽鋼天溝,收邊烤漆鋼板,落水頭",
+        "案件狀態": "已派工/施工中",
+        "決標金額": 1823600,
+        "施工廠商": " 和晟營造有限公司",
+        "監造廠商": "丞信工程顧問有限公司",
+        "採購網址": "https://web.pcc.gov.tw/tps/atm/AtmAwardWithoutSso/QueryAtmAwardDetail?pkAtmMain=NzEzMTU1MjM=",
+        "施工前照片": null,
+        "施工後照片": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          120.3377894698478,
+          23.097324400362595
+        ]
+      },
+      "properties": {
+        "案件編號": "115034-115年0625豪雨山上區山上排水支流(明南段560地號)災後復建工程",
+        "完工日期": null,
+        "x1": 182163,
+        "y1": 2555214,
+        "派工時機": "一般案件",
+        "搶修類型": "護岸,固床工",
+        "案件狀態": "已派工/施工中",
+        "決標金額": 5872000,
+        "施工廠商": "巨曜營造有限公司",
+        "監造廠商": "鼎麒水土保持技師事務所",
+        "採購網址": "https://web.pcc.gov.tw/tps/atm/AtmAwardWithoutSso/QueryAtmAwardDetail?pkAtmMain=NzEzMjI3ODc=",
+        "施工前照片": null,
+        "施工後照片": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          120.39415642877128,
+          23.092096485322386
+        ]
+      },
+      "properties": {
+        "案件編號": "115035-115年0625豪雨山上區玉峰里牛稠埔段345-37等地號災後復建工程",
+        "完工日期": null,
+        "x1": 187935,
+        "y1": 2554610,
+        "派工時機": "一般案件",
+        "搶修類型": "護岸,固床工",
+        "案件狀態": "已派工/施工中",
+        "決標金額": 1730000,
+        "施工廠商": " 琮富土木包工有限公司",
+        "監造廠商": "鼎麒水土保持技師事務所",
+        "採購網址": "https://web.pcc.gov.tw/tps/atm/AtmAwardWithoutSso/QueryAtmAwardDetail?pkAtmMain=NzEzMjc3NzI=",
+        "施工前照片": null,
+        "施工後照片": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          120.35419279420044,
+          23.10261182181247
+        ]
+      },
+      "properties": {
+        "案件編號": "115039- 南洲里130號之19旁排水改善工程",
+        "完工日期": null,
+        "x1": 183846,
+        "y1": 2555792,
+        "派工時機": "一般案件",
+        "搶修類型": "暗溝",
+        "案件狀態": "已派工/施工中",
+        "決標金額": 768000,
+        "施工廠商": "裕軒土木包工業",
+        "監造廠商": "鼎麒水土保持技師事務所",
+        "採購網址": "https://web.pcc.gov.tw/tps/atm/AtmAwardWithoutSso/QueryAtmAwardDetail?pkAtmMain=NzEzNTA0MDk=",
+        "施工前照片": null,
+        "施工後照片": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          120.35707696116432,
+          23.099634591114363
+        ]
+      },
+      "properties": {
+        "案件編號": "115043- 山上區公兒二公園景觀改善工程",
+        "完工日期": null,
+        "x1": 184140,
+        "y1": 2555461,
+        "派工時機": "一般案件",
+        "搶修類型": "步道改善,新設緣石,鋪設天然礫石",
+        "案件狀態": "已派工/施工中",
+        "決標金額": 263000,
+        "施工廠商": "億晉營造有限公司",
+        "監造廠商": "榮承發工程顧問股份有限公司",
+        "採購網址": "https://web.pcc.gov.tw/tps/atm/AtmAwardWithoutSso/QueryAtmAwardDetail?pkAtmMain=NzEzNTg0ODA=",
+        "施工前照片": null,
+        "施工後照片": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          120.37848956049854,
+          23.08576859316433
+        ]
+      },
+      "properties": {
+        "案件編號": "115044-平陽里仙控麻農路擋土牆改善工程",
+        "完工日期": null,
+        "x1": 186327,
+        "y1": 2553916,
+        "派工時機": "一般案件",
+        "搶修類型": "擋土牆,混凝土路面,連續式護欄",
+        "案件狀態": "已派工/施工中",
+        "決標金額": 1368000,
+        "施工廠商": " 達嘉土木工程有限公司",
+        "監造廠商": "丞信工程顧問有限公司",
+        "採購網址": "https://web.pcc.gov.tw/tps/atm/AtmAwardWithoutSso/QueryAtmAwardDetail?pkAtmMain=NzEzNTg3Njc=",
+        "施工前照片": "https://i.ibb.co/5Xj7ZjyY/115024-01.jpg"
       }
     }
   ]

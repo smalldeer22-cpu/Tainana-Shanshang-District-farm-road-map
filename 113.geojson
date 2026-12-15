@@ -1,6 +1,7 @@
 {
   "type": "FeatureCollection",
-  "name": "Converted_Data",
+  "name": "113",
+  "office": "67000220",
   "crs": {
     "type": "name",
     "properties": {
@@ -13,8 +14,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          120.33334136053503,
-          23.11053491153246
+          120.33334136,
+          23.11053491
         ]
       },
       "properties": {
@@ -26,7 +27,7 @@
         "搶修類型": "沙包製作",
         "案件狀態": "已完工",
         "決標金額": 234063,
-        "施工廠商": " 森府土木包工有限公司",
+        "施工廠商": "森府土木包工有限公司",
         "監造廠商": "公所自辦",
         "採購網址": "https://web.pcc.gov.tw/tps/atm/AtmAwardWithoutSso/QueryAtmAwardDetail?pkAtmMain=NzA2OTE2NDA=",
         "施工前照片": "https://i.ibb.co/W4txz9nN/113-001-1-pre.jpg",
@@ -38,8 +39,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          120.35268222207708,
-          23.104122710772135
+          120.35268222,
+          23.10412271
         ]
       },
       "properties": {
@@ -51,7 +52,7 @@
         "搶修類型": "沙包製作",
         "案件狀態": "已完工",
         "決標金額": 234063,
-        "施工廠商": " 森府土木包工有限公司",
+        "施工廠商": "森府土木包工有限公司",
         "監造廠商": "公所自辦",
         "採購網址": "https://web.pcc.gov.tw/tps/atm/AtmAwardWithoutSso/QueryAtmAwardDetail?pkAtmMain=NzA2OTE2NDA=",
         "施工前照片": "https://i.ibb.co/CK0Pw8v3/113-001-2-pre.jpg",
@@ -63,8 +64,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          120.36348365211467,
-          23.098992316206722
+          120.36348365,
+          23.09899232
         ]
       },
       "properties": {
@@ -76,7 +77,7 @@
         "搶修類型": "沙包製作",
         "案件狀態": "已完工",
         "決標金額": 234063,
-        "施工廠商": " 森府土木包工有限公司",
+        "施工廠商": "森府土木包工有限公司",
         "監造廠商": "公所自辦",
         "採購網址": "https://web.pcc.gov.tw/tps/atm/AtmAwardWithoutSso/QueryAtmAwardDetail?pkAtmMain=NzA2OTE2NDA=",
         "施工前照片": "https://i.ibb.co/mFHhSLdM/113-001-3-pre.jpg",
@@ -88,8 +89,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          120.38183151822928,
-          23.087073038004434
+          120.38183152,
+          23.08707304
         ]
       },
       "properties": {
@@ -101,7 +102,7 @@
         "搶修類型": "樹木災害-倒竹鋸除",
         "案件狀態": "已完工",
         "決標金額": 8758,
-        "施工廠商": " 森府土木包工有限公司",
+        "施工廠商": "森府土木包工有限公司",
         "監造廠商": "公所自辦",
         "採購網址": "https://web.pcc.gov.tw/tps/atm/AtmAwardWithoutSso/QueryAtmAwardDetail?pkAtmMain=NzA2OTE2NDA=",
         "施工前照片": "https://i.ibb.co/7xV3ztjD/113-002.jpg",
@@ -113,8 +114,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          120.38184057683401,
-          23.087226588067963
+          120.38184058,
+          23.08722659
         ]
       },
       "properties": {
@@ -126,7 +127,7 @@
         "搶修類型": "樹木災害-倒竹鋸除",
         "案件狀態": "已完工",
         "決標金額": 8758,
-        "施工廠商": " 森府土木包工有限公司",
+        "施工廠商": "森府土木包工有限公司",
         "監造廠商": "公所自辦",
         "採購網址": "https://web.pcc.gov.tw/tps/atm/AtmAwardWithoutSso/QueryAtmAwardDetail?pkAtmMain=NzA2OTE2NDA=",
         "施工前照片": "https://i.ibb.co/DfcP2DtJ/113-003-1.jpg",
@@ -138,8 +139,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          120.3818774308311,
-          23.087705336661585
+          120.38187743,
+          23.08770534
         ]
       },
       "properties": {
@@ -151,7 +152,7 @@
         "搶修類型": "樹木災害-倒竹鋸除",
         "案件狀態": "已完工",
         "決標金額": 8758,
-        "施工廠商": " 森府土木包工有限公司",
+        "施工廠商": "森府土木包工有限公司",
         "監造廠商": "公所自辦",
         "採購網址": "https://web.pcc.gov.tw/tps/atm/AtmAwardWithoutSso/QueryAtmAwardDetail?pkAtmMain=NzA2OTE2NDA=",
         "施工前照片": "https://i.ibb.co/Tq4wt6cb/113-003-2.jpg",
@@ -163,8 +164,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          120.37854234263799,
-          23.082779781399324
+          120.37854234,
+          23.08277978
         ]
       },
       "properties": {
@@ -176,7 +177,7 @@
         "搶修類型": "樹木災害-倒竹鋸除",
         "案件狀態": "已完工",
         "決標金額": 19485,
-        "施工廠商": " 森府土木包工有限公司",
+        "施工廠商": "森府土木包工有限公司",
         "監造廠商": "公所自辦",
         "採購網址": "https://web.pcc.gov.tw/tps/atm/AtmAwardWithoutSso/QueryAtmAwardDetail?pkAtmMain=NzA2OTE2NDA=",
         "施工前照片": "https://i.ibb.co/wZKpPYGL/113-004-1.jpg",
@@ -188,8 +189,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          120.37944621833955,
-          23.081492005954292
+          120.37944622,
+          23.081492
         ]
       },
       "properties": {
@@ -201,7 +202,7 @@
         "搶修類型": "樹木災害-倒竹鋸除",
         "案件狀態": "已完工",
         "決標金額": 19485,
-        "施工廠商": " 森府土木包工有限公司",
+        "施工廠商": "森府土木包工有限公司",
         "監造廠商": "公所自辦",
         "採購網址": "https://web.pcc.gov.tw/tps/atm/AtmAwardWithoutSso/QueryAtmAwardDetail?pkAtmMain=NzA2OTE2NDA=",
         "施工前照片": "https://i.ibb.co/qLC3f7XY/113-004-2.jpg",
@@ -213,8 +214,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          120.38095508080009,
-          23.080233687683016
+          120.38095508,
+          23.08023369
         ]
       },
       "properties": {
@@ -226,7 +227,7 @@
         "搶修類型": "樹木災害-倒竹鋸除",
         "案件狀態": "已完工",
         "決標金額": 19485,
-        "施工廠商": " 森府土木包工有限公司",
+        "施工廠商": "森府土木包工有限公司",
         "監造廠商": "公所自辦",
         "採購網址": "https://web.pcc.gov.tw/tps/atm/AtmAwardWithoutSso/QueryAtmAwardDetail?pkAtmMain=NzA2OTE2NDA=",
         "施工前照片": "https://i.ibb.co/cKrmSLCx/113-004-3.jpg",
@@ -238,8 +239,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          120.3778172061684,
-          23.085522128638946
+          120.37781721,
+          23.08552213
         ]
       },
       "properties": {
@@ -251,7 +252,7 @@
         "搶修類型": "路邊落葉清除",
         "案件狀態": "已完工",
         "決標金額": 9743,
-        "施工廠商": " 森府土木包工有限公司",
+        "施工廠商": "森府土木包工有限公司",
         "監造廠商": "公所自辦",
         "採購網址": "https://web.pcc.gov.tw/tps/atm/AtmAwardWithoutSso/QueryAtmAwardDetail?pkAtmMain=NzA2OTE2NDA=",
         "施工前照片": "https://i.ibb.co/k21DWPJN/113-005.jpg",
@@ -263,8 +264,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          120.38394928732508,
-          23.087144525150215
+          120.38394929,
+          23.08714452
         ]
       },
       "properties": {
@@ -276,7 +277,7 @@
         "搶修類型": "路面易滑-落葉清除",
         "案件狀態": "已完工",
         "決標金額": 9743,
-        "施工廠商": " 森府土木包工有限公司",
+        "施工廠商": "森府土木包工有限公司",
         "監造廠商": "公所自辦",
         "採購網址": "https://web.pcc.gov.tw/tps/atm/AtmAwardWithoutSso/QueryAtmAwardDetail?pkAtmMain=NzA2OTE2NDA=",
         "施工前照片": "https://i.ibb.co/gbfBKRtp/113-006.jpg",
@@ -288,8 +289,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          120.37313032107214,
-          23.08590092691062
+          120.37313032,
+          23.08590093
         ]
       },
       "properties": {
@@ -301,7 +302,7 @@
         "搶修類型": "樹木災害-倒竹鋸除",
         "案件狀態": "已完工",
         "決標金額": 19682,
-        "施工廠商": " 森府土木包工有限公司",
+        "施工廠商": "森府土木包工有限公司",
         "監造廠商": "公所自辦",
         "採購網址": "https://web.pcc.gov.tw/tps/atm/AtmAwardWithoutSso/QueryAtmAwardDetail?pkAtmMain=NzA2OTE2NDA=",
         "施工前照片": "https://i.ibb.co/W4DMMkN1/113-007.jpg",
@@ -313,8 +314,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          120.36291713091687,
-          23.088713617145487
+          120.36291713,
+          23.08871362
         ]
       },
       "properties": {
@@ -326,7 +327,7 @@
         "搶修類型": "排水溝-清淤",
         "案件狀態": "已完工",
         "決標金額": 28539,
-        "施工廠商": " 森府土木包工有限公司",
+        "施工廠商": "森府土木包工有限公司",
         "監造廠商": "公所自辦",
         "採購網址": "https://web.pcc.gov.tw/tps/atm/AtmAwardWithoutSso/QueryAtmAwardDetail?pkAtmMain=NzA2OTE2NDA=",
         "施工前照片": "https://i.ibb.co/FkRdH20Y/113-008-1.jpg",
@@ -338,8 +339,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          120.36357620088782,
-          23.08763264486671
+          120.3635762,
+          23.08763264
         ]
       },
       "properties": {
@@ -351,7 +352,7 @@
         "搶修類型": "排水溝-清淤",
         "案件狀態": "已完工",
         "決標金額": 28539,
-        "施工廠商": " 森府土木包工有限公司",
+        "施工廠商": "森府土木包工有限公司",
         "監造廠商": "公所自辦",
         "採購網址": "https://web.pcc.gov.tw/tps/atm/AtmAwardWithoutSso/QueryAtmAwardDetail?pkAtmMain=NzA2OTE2NDA=",
         "施工前照片": "https://i.ibb.co/bRrpdQ0j/113-008-2.jpg",
@@ -363,8 +364,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          120.37726245785167,
-          23.097882368714334
+          120.37726246,
+          23.09788237
         ]
       },
       "properties": {
@@ -376,7 +377,7 @@
         "搶修類型": "路面易滑-落葉清除",
         "案件狀態": "已完工",
         "決標金額": 29720,
-        "施工廠商": " 森府土木包工有限公司",
+        "施工廠商": "森府土木包工有限公司",
         "監造廠商": "公所自辦",
         "採購網址": "https://web.pcc.gov.tw/tps/atm/AtmAwardWithoutSso/QueryAtmAwardDetail?pkAtmMain=NzA2OTE2NDA=",
         "施工前照片": "https://i.ibb.co/9XqKcDQ/113-009-1.jpg,https://i.ibb.co/MyN4F7bm/113-009-2.jpg",
@@ -388,8 +389,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          120.3893861013046,
-          23.100096989895327
+          120.3893861,
+          23.10009699
         ]
       },
       "properties": {
@@ -401,7 +402,7 @@
         "搶修類型": "樹木災害-危樹鋸除",
         "案件狀態": "已完工",
         "決標金額": 45268,
-        "施工廠商": " 森府土木包工有限公司",
+        "施工廠商": "森府土木包工有限公司",
         "監造廠商": "公所自辦",
         "採購網址": "https://web.pcc.gov.tw/tps/atm/AtmAwardWithoutSso/QueryAtmAwardDetail?pkAtmMain=NzA2OTE2NDA=",
         "施工前照片": "https://i.ibb.co/SwRjVyXM/113-010-1.jpg,https://i.ibb.co/j9ytrGht/113-010-2.jpg",
@@ -413,8 +414,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          120.3827895027894,
-          23.099583702036355
+          120.3827895,
+          23.0995837
         ]
       },
       "properties": {
@@ -426,7 +427,7 @@
         "搶修類型": "樹木災害-倒樹鋸除",
         "案件狀態": "已完工",
         "決標金額": 14172,
-        "施工廠商": " 森府土木包工有限公司",
+        "施工廠商": "森府土木包工有限公司",
         "監造廠商": "公所自辦",
         "採購網址": "https://web.pcc.gov.tw/tps/atm/AtmAwardWithoutSso/QueryAtmAwardDetail?pkAtmMain=NzA2OTE2NDA=",
         "施工前照片": "https://i.ibb.co/twxCPyGJ/113-011.jpg",
@@ -438,8 +439,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          120.38142135011573,
-          23.09565018440219
+          120.38142135,
+          23.09565018
         ]
       },
       "properties": {
@@ -451,7 +452,7 @@
         "搶修類型": "樹木災害-倒竹鋸除",
         "案件狀態": "已完工",
         "決標金額": 15254,
-        "施工廠商": " 森府土木包工有限公司",
+        "施工廠商": "森府土木包工有限公司",
         "監造廠商": "公所自辦",
         "採購網址": "https://web.pcc.gov.tw/tps/atm/AtmAwardWithoutSso/QueryAtmAwardDetail?pkAtmMain=NzA2OTE2NDA=",
         "施工前照片": "https://i.ibb.co/rK4L1qS3/113-012.jpg",
@@ -463,8 +464,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          120.38207272525757,
-          23.09836181314209
+          120.38207273,
+          23.09836181
         ]
       },
       "properties": {
@@ -476,7 +477,7 @@
         "搶修類型": "樹木災害-危樹鋸除",
         "案件狀態": "已完工",
         "決標金額": 15254,
-        "施工廠商": " 森府土木包工有限公司",
+        "施工廠商": "森府土木包工有限公司",
         "監造廠商": "公所自辦",
         "採購網址": "https://web.pcc.gov.tw/tps/atm/AtmAwardWithoutSso/QueryAtmAwardDetail?pkAtmMain=NzA2OTE2NDA=",
         "施工前照片": "https://i.ibb.co/1fPVhmRy/113-013.jpg",
@@ -488,8 +489,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          120.37941133564695,
-          23.097592832069942
+          120.37941134,
+          23.09759283
         ]
       },
       "properties": {
@@ -501,7 +502,7 @@
         "搶修類型": "路面修復-路緣坑洞修補",
         "案件狀態": "已完工",
         "決標金額": 48814,
-        "施工廠商": " 森府土木包工有限公司",
+        "施工廠商": "森府土木包工有限公司",
         "監造廠商": "公所自辦",
         "採購網址": "https://web.pcc.gov.tw/tps/atm/AtmAwardWithoutSso/QueryAtmAwardDetail?pkAtmMain=NzA2OTE2NDA=",
         "施工前照片": "https://i.ibb.co/356fCWb7/113-014.jpg",
@@ -513,8 +514,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          120.36494910181504,
-          23.09873634124295
+          120.3649491,
+          23.09873634
         ]
       },
       "properties": {
@@ -526,7 +527,7 @@
         "搶修類型": "樹木災害-倒樹鋸除",
         "案件狀態": "已完工",
         "決標金額": 30309,
-        "施工廠商": " 森府土木包工有限公司",
+        "施工廠商": "森府土木包工有限公司",
         "監造廠商": "公所自辦",
         "採購網址": "https://web.pcc.gov.tw/tps/atm/AtmAwardWithoutSso/QueryAtmAwardDetail?pkAtmMain=NzA2OTE2NDA=",
         "施工前照片": "https://i.ibb.co/6JGqPdRw/113-015.jpg",
@@ -538,8 +539,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          120.33660084009541,
-          23.134605035101416
+          120.33660084,
+          23.13460503
         ]
       },
       "properties": {
@@ -551,7 +552,7 @@
         "搶修類型": "集水井掏空修補",
         "案件狀態": "已完工",
         "決標金額": 155533,
-        "施工廠商": " 森府土木包工有限公司",
+        "施工廠商": "森府土木包工有限公司",
         "監造廠商": "公所自辦",
         "採購網址": "https://web.pcc.gov.tw/tps/atm/AtmAwardWithoutSso/QueryAtmAwardDetail?pkAtmMain=NzA2OTE2NDA=",
         "施工前照片": "https://i.ibb.co/d0Sx0h0n/113-016.jpg",
@@ -563,8 +564,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          120.3896638523581,
-          23.10343926156443
+          120.38966385,
+          23.10343926
         ]
       },
       "properties": {
@@ -576,7 +577,7 @@
         "搶修類型": "樹木災害-危樹鋸除",
         "案件狀態": "已完工",
         "決標金額": 145643,
-        "施工廠商": " 森府土木包工有限公司",
+        "施工廠商": "森府土木包工有限公司",
         "監造廠商": "公所自辦",
         "採購網址": "https://web.pcc.gov.tw/tps/atm/AtmAwardWithoutSso/QueryAtmAwardDetail?pkAtmMain=NzA2OTE2NDA=",
         "施工前照片": "https://i.ibb.co/HDR9jtK4/113-017-1.jpg",
@@ -588,8 +589,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          120.39102318927567,
-          23.102902696098184
+          120.39102319,
+          23.10290269
         ]
       },
       "properties": {
@@ -601,7 +602,7 @@
         "搶修類型": "樹木災害-危樹鋸除",
         "案件狀態": "已完工",
         "決標金額": 145643,
-        "施工廠商": " 森府土木包工有限公司",
+        "施工廠商": "森府土木包工有限公司",
         "監造廠商": "公所自辦",
         "採購網址": "https://web.pcc.gov.tw/tps/atm/AtmAwardWithoutSso/QueryAtmAwardDetail?pkAtmMain=NzA2OTE2NDA=",
         "施工前照片": "https://i.ibb.co/HLZnj4Hx/113-017-2.jpg",
@@ -613,8 +614,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          120.39314133595555,
-          23.102946974891445
+          120.39314134,
+          23.10294697
         ]
       },
       "properties": {
@@ -626,7 +627,7 @@
         "搶修類型": "樹木災害-危樹鋸除",
         "案件狀態": "已完工",
         "決標金額": 145643,
-        "施工廠商": " 森府土木包工有限公司",
+        "施工廠商": "森府土木包工有限公司",
         "監造廠商": "公所自辦",
         "採購網址": "https://web.pcc.gov.tw/tps/atm/AtmAwardWithoutSso/QueryAtmAwardDetail?pkAtmMain=NzA2OTE2NDA=",
         "施工前照片": "https://i.ibb.co/dwZGWKJm/113-017-3.jpg,https://i.ibb.co/JwrvwPKv/113-017-3.jpg",
@@ -638,8 +639,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          120.3936568870513,
-          23.103355318165
+          120.39365689,
+          23.10335532
         ]
       },
       "properties": {
@@ -651,7 +652,7 @@
         "搶修類型": "樹木災害-危樹鋸除",
         "案件狀態": "已完工",
         "決標金額": 145643,
-        "施工廠商": " 森府土木包工有限公司",
+        "施工廠商": "森府土木包工有限公司",
         "監造廠商": "公所自辦",
         "採購網址": "https://web.pcc.gov.tw/tps/atm/AtmAwardWithoutSso/QueryAtmAwardDetail?pkAtmMain=NzA2OTE2NDA=",
         "施工前照片": "https://i.ibb.co/b5GRFFRx/113-017-4.jpg,https://i.ibb.co/21jzDWsd/113-017-4.jpg",
@@ -663,8 +664,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          120.37052726365451,
-          23.09781953651439
+          120.37052726,
+          23.09781954
         ]
       },
       "properties": {
@@ -676,7 +677,7 @@
         "搶修類型": "路面修復-路緣坑洞修補",
         "案件狀態": "已完工",
         "決標金額": 56537,
-        "施工廠商": " 森府土木包工有限公司",
+        "施工廠商": "森府土木包工有限公司",
         "監造廠商": "公所自辦",
         "採購網址": "https://web.pcc.gov.tw/tps/atm/AtmAwardWithoutSso/QueryAtmAwardDetail?pkAtmMain=NzA2OTE2NDA=",
         "施工前照片": "https://i.ibb.co/MkH7xK3Q/113-018.jpg",
@@ -688,8 +689,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          120.3955914669041,
-          23.102974436301846
+          120.39559147,
+          23.10297444
         ]
       },
       "properties": {
@@ -701,7 +702,7 @@
         "搶修類型": "樹木災害-危樹鋸除",
         "案件狀態": "已完工",
         "決標金額": 192785,
-        "施工廠商": " 森府土木包工有限公司",
+        "施工廠商": "森府土木包工有限公司",
         "監造廠商": "公所自辦",
         "採購網址": "https://web.pcc.gov.tw/tps/atm/AtmAwardWithoutSso/QueryAtmAwardDetail?pkAtmMain=NzA2OTE2NDA=",
         "施工前照片": "https://i.ibb.co/yzj18gs/113-019-1.jpg,https://i.ibb.co/KzVt4tSw/113-019.jpg,https://i.ibb.co/TsdsYKd/113-019.jpg",
@@ -713,8 +714,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          120.39667926298334,
-          23.10421574481818
+          120.39667926,
+          23.10421574
         ]
       },
       "properties": {
@@ -726,7 +727,7 @@
         "搶修類型": "樹木災害-危樹鋸除",
         "案件狀態": "已完工",
         "決標金額": 192785,
-        "施工廠商": " 森府土木包工有限公司",
+        "施工廠商": "森府土木包工有限公司",
         "監造廠商": "公所自辦",
         "採購網址": "https://web.pcc.gov.tw/tps/atm/AtmAwardWithoutSso/QueryAtmAwardDetail?pkAtmMain=NzA2OTE2NDA=",
         "施工前照片": "https://i.ibb.co/GQRJMncr/113-019-2.jpg",
@@ -738,8 +739,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          120.39657285040478,
-          23.10399861157442
+          120.39657285,
+          23.10399861
         ]
       },
       "properties": {
@@ -751,7 +752,7 @@
         "搶修類型": "樹木災害-危樹鋸除",
         "案件狀態": "已完工",
         "決標金額": 192785,
-        "施工廠商": " 森府土木包工有限公司",
+        "施工廠商": "森府土木包工有限公司",
         "監造廠商": "公所自辦",
         "採購網址": "https://web.pcc.gov.tw/tps/atm/AtmAwardWithoutSso/QueryAtmAwardDetail?pkAtmMain=NzA2OTE2NDA=",
         "施工前照片": "https://i.ibb.co/gZK47cdC/113-019-3.jpg",
@@ -763,8 +764,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          120.37778788307395,
-          23.08553104338751
+          120.37778788,
+          23.08553104
         ]
       },
       "properties": {
@@ -776,7 +777,7 @@
         "搶修類型": "樹木災害-危竹鋸除",
         "案件狀態": "已完工",
         "決標金額": 129900,
-        "施工廠商": " 森府土木包工有限公司",
+        "施工廠商": "森府土木包工有限公司",
         "監造廠商": "公所自辦",
         "採購網址": "https://web.pcc.gov.tw/tps/atm/AtmAwardWithoutSso/QueryAtmAwardDetail?pkAtmMain=NzA2OTE2NDA=",
         "施工前照片": "https://i.ibb.co/DHsB0Fqv/113-020-1.jpg,https://i.ibb.co/1GSz2gjf/113-020-1.jpg",
@@ -788,8 +789,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          120.37720279327387,
-          23.085411343790465
+          120.37720279,
+          23.08541134
         ]
       },
       "properties": {
@@ -801,7 +802,7 @@
         "搶修類型": "樹木災害-危竹鋸除",
         "案件狀態": "已完工",
         "決標金額": 129900,
-        "施工廠商": " 森府土木包工有限公司",
+        "施工廠商": "森府土木包工有限公司",
         "監造廠商": "公所自辦",
         "採購網址": "https://web.pcc.gov.tw/tps/atm/AtmAwardWithoutSso/QueryAtmAwardDetail?pkAtmMain=NzA2OTE2NDA=",
         "施工前照片": "https://i.ibb.co/QvFtV8kr/113-020-2.jpg,https://i.ibb.co/Y4LsGJWp/113-020-2.jpg",
@@ -813,8 +814,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          120.38015224810688,
-          23.097803438721773
+          120.38015225,
+          23.09780344
         ]
       },
       "properties": {
@@ -826,7 +827,7 @@
         "搶修類型": "路面易滑-積水清除",
         "案件狀態": "已完工",
         "決標金額": 5412,
-        "施工廠商": " 森府土木包工有限公司",
+        "施工廠商": "森府土木包工有限公司",
         "監造廠商": "公所自辦",
         "採購網址": "https://web.pcc.gov.tw/tps/atm/AtmAwardWithoutSso/QueryAtmAwardDetail?pkAtmMain=NzA2OTE2NDA=",
         "施工前照片": "https://i.ibb.co/zT1k7K8G/113-021.jpg",
@@ -838,8 +839,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          120.39896808994465,
-          23.101009699653208
+          120.39896809,
+          23.1010097
         ]
       },
       "properties": {
@@ -851,7 +852,7 @@
         "搶修類型": "樹木災害-倒樹鋸除",
         "案件狀態": "已完工",
         "決標金額": 9743,
-        "施工廠商": " 森府土木包工有限公司",
+        "施工廠商": "森府土木包工有限公司",
         "監造廠商": "公所自辦",
         "採購網址": "https://web.pcc.gov.tw/tps/atm/AtmAwardWithoutSso/QueryAtmAwardDetail?pkAtmMain=NzA2OTE2NDA=",
         "施工前照片": "https://i.ibb.co/x8w6yzNK/113-022.jpg",
@@ -863,8 +864,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          120.35765600900402,
-          23.103086494548112
+          120.35765601,
+          23.10308649
         ]
       },
       "properties": {
@@ -876,7 +877,7 @@
         "搶修類型": "樹木災害-危樹鋸除",
         "案件狀態": "已完工",
         "決標金額": 9743,
-        "施工廠商": " 森府土木包工有限公司",
+        "施工廠商": "森府土木包工有限公司",
         "監造廠商": "公所自辦",
         "採購網址": "https://web.pcc.gov.tw/tps/atm/AtmAwardWithoutSso/QueryAtmAwardDetail?pkAtmMain=NzA2OTE2NDA=",
         "施工前照片": "https://i.ibb.co/pjvKjjCV/113-023.jpg",
@@ -888,8 +889,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          120.37313027919716,
-          23.08590995700638
+          120.37313028,
+          23.08590996
         ]
       },
       "properties": {
@@ -901,7 +902,7 @@
         "搶修類型": "排水孔堵塞",
         "案件狀態": "已完工",
         "決標金額": 8464,
-        "施工廠商": " 森府土木包工有限公司",
+        "施工廠商": "森府土木包工有限公司",
         "監造廠商": "公所自辦",
         "採購網址": "https://web.pcc.gov.tw/tps/atm/AtmAwardWithoutSso/QueryAtmAwardDetail?pkAtmMain=NzA2OTE2NDA=",
         "施工前照片": "https://i.ibb.co/FbvfwD9k/113-024.jpg",
@@ -913,8 +914,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          120.35893124992617,
-          23.101782296208295
+          120.35893125,
+          23.1017823
         ]
       },
       "properties": {
@@ -926,7 +927,7 @@
         "搶修類型": "樹木災害-倒竹鋸除",
         "案件狀態": "已完工",
         "決標金額": 70068,
-        "施工廠商": " 森府土木包工有限公司",
+        "施工廠商": "森府土木包工有限公司",
         "監造廠商": "公所自辦",
         "採購網址": "https://web.pcc.gov.tw/tps/atm/AtmAwardWithoutSso/QueryAtmAwardDetail?pkAtmMain=NzA2OTE2NDA=",
         "施工前照片": "https://i.ibb.co/gbqwqyz0/113-025.jpg,https://i.ibb.co/k29Dwz6v/113-025.jpg",
@@ -938,8 +939,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          120.38814155115791,
-          23.094692071422834
+          120.38814155,
+          23.09469207
         ]
       },
       "properties": {
@@ -951,7 +952,7 @@
         "搶修類型": "樹木災害-危竹鋸除",
         "案件狀態": "已完工",
         "決標金額": 44087,
-        "施工廠商": " 森府土木包工有限公司",
+        "施工廠商": "森府土木包工有限公司",
         "監造廠商": "公所自辦",
         "採購網址": "https://web.pcc.gov.tw/tps/atm/AtmAwardWithoutSso/QueryAtmAwardDetail?pkAtmMain=NzA2OTE2NDA=",
         "施工前照片": "https://i.ibb.co/TdZLT0J/113-026.jpg",
@@ -963,8 +964,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          120.3914433159249,
-          23.09415398536754
+          120.39144332,
+          23.09415398
         ]
       },
       "properties": {
@@ -976,7 +977,7 @@
         "搶修類型": "樹木災害-危竹鋸除",
         "案件狀態": "已完工",
         "決標金額": 70068,
-        "施工廠商": " 森府土木包工有限公司",
+        "施工廠商": "森府土木包工有限公司",
         "監造廠商": "公所自辦",
         "採購網址": "https://web.pcc.gov.tw/tps/atm/AtmAwardWithoutSso/QueryAtmAwardDetail?pkAtmMain=NzA2OTE2NDA=",
         "施工前照片": "https://i.ibb.co/SDR2RRbc/113-027-1.jpg",
@@ -988,8 +989,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          120.39115967270772,
-          23.09427931570951
+          120.39115967,
+          23.09427931
         ]
       },
       "properties": {
@@ -1001,7 +1002,7 @@
         "搶修類型": "樹木災害-危竹鋸除",
         "案件狀態": "已完工",
         "決標金額": 70068,
-        "施工廠商": " 森府土木包工有限公司",
+        "施工廠商": "森府土木包工有限公司",
         "監造廠商": "公所自辦",
         "採購網址": "https://web.pcc.gov.tw/tps/atm/AtmAwardWithoutSso/QueryAtmAwardDetail?pkAtmMain=NzA2OTE2NDA=",
         "施工前照片": "https://i.ibb.co/j9bJbS1P/113-027-2.jpg,https://i.ibb.co/VY3nWYYW/113-027-2.jpg",
@@ -1013,8 +1014,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          120.37678964744795,
-          23.09668850950331
+          120.37678965,
+          23.09668851
         ]
       },
       "properties": {
@@ -1026,7 +1027,7 @@
         "搶修類型": "樹木災害-倒樹鋸除",
         "案件狀態": "已完工",
         "決標金額": 19682,
-        "施工廠商": " 森府土木包工有限公司",
+        "施工廠商": "森府土木包工有限公司",
         "監造廠商": "公所自辦",
         "採購網址": "https://web.pcc.gov.tw/tps/atm/AtmAwardWithoutSso/QueryAtmAwardDetail?pkAtmMain=NzA2OTE2NDA=",
         "施工前照片": "https://i.ibb.co/v6PVZ0ZP/113-028-1.jpg",
@@ -1038,8 +1039,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          120.37652530021892,
-          23.0968590406131
+          120.3765253,
+          23.09685904
         ]
       },
       "properties": {
@@ -1051,7 +1052,7 @@
         "搶修類型": "樹木災害-倒樹鋸除",
         "案件狀態": "已完工",
         "決標金額": 19682,
-        "施工廠商": " 森府土木包工有限公司",
+        "施工廠商": "森府土木包工有限公司",
         "監造廠商": "公所自辦",
         "採購網址": "https://web.pcc.gov.tw/tps/atm/AtmAwardWithoutSso/QueryAtmAwardDetail?pkAtmMain=NzA2OTE2NDA=",
         "施工前照片": "https://i.ibb.co/S49JBgFB/113-028-2.jpg",
@@ -1063,8 +1064,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          120.38811752250153,
-          23.08921963290487
+          120.38811752,
+          23.08921963
         ]
       },
       "properties": {
@@ -1076,7 +1077,7 @@
         "搶修類型": "路面易滑-泥濘清除",
         "案件狀態": "已完工",
         "決標金額": 80301,
-        "施工廠商": " 森府土木包工有限公司",
+        "施工廠商": "森府土木包工有限公司",
         "監造廠商": "公所自辦",
         "採購網址": "https://web.pcc.gov.tw/tps/atm/AtmAwardWithoutSso/QueryAtmAwardDetail?pkAtmMain=NzA2OTE2NDA=",
         "施工前照片": "https://i.ibb.co/zTgHZHG0/113-029-1.jpg",
@@ -1088,8 +1089,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          120.38948849233303,
-          23.09039887505579
+          120.38948849,
+          23.09039887
         ]
       },
       "properties": {
@@ -1101,7 +1102,7 @@
         "搶修類型": "樹木災害-倒竹鋸除",
         "案件狀態": "已完工",
         "決標金額": 80301,
-        "施工廠商": " 森府土木包工有限公司",
+        "施工廠商": "森府土木包工有限公司",
         "監造廠商": "公所自辦",
         "採購網址": "https://web.pcc.gov.tw/tps/atm/AtmAwardWithoutSso/QueryAtmAwardDetail?pkAtmMain=NzA2OTE2NDA=",
         "施工前照片": "https://i.ibb.co/ZRJ3L8v4/113-029-2.jpg",
@@ -1113,8 +1114,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          120.38916858702135,
-          23.089910003008434
+          120.38916859,
+          23.08991
         ]
       },
       "properties": {
@@ -1126,7 +1127,7 @@
         "搶修類型": "樹木災害-倒竹鋸除",
         "案件狀態": "已完工",
         "決標金額": 80301,
-        "施工廠商": " 森府土木包工有限公司",
+        "施工廠商": "森府土木包工有限公司",
         "監造廠商": "公所自辦",
         "採購網址": "https://web.pcc.gov.tw/tps/atm/AtmAwardWithoutSso/QueryAtmAwardDetail?pkAtmMain=NzA2OTE2NDA=",
         "施工前照片": "https://i.ibb.co/0pMzv57z/113-029-3.jpg",
@@ -1138,8 +1139,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          120.38891509077308,
-          23.089845810314298
+          120.38891509,
+          23.08984581
         ]
       },
       "properties": {
@@ -1151,7 +1152,7 @@
         "搶修類型": "樹木災害-倒竹鋸除",
         "案件狀態": "已完工",
         "決標金額": 80301,
-        "施工廠商": " 森府土木包工有限公司",
+        "施工廠商": "森府土木包工有限公司",
         "監造廠商": "公所自辦",
         "採購網址": "https://web.pcc.gov.tw/tps/atm/AtmAwardWithoutSso/QueryAtmAwardDetail?pkAtmMain=NzA2OTE2NDA=",
         "施工前照片": "https://i.ibb.co/8pv1SsG/113-029-4.jpg,https://i.ibb.co/6SY8mfd/113-029-4.jpg",
@@ -1163,8 +1164,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          120.36285945321715,
-          23.094736556494926
+          120.36285945,
+          23.09473656
         ]
       },
       "properties": {
@@ -1176,7 +1177,7 @@
         "搶修類型": "排水溝-清淤",
         "案件狀態": "已完工",
         "決標金額": 25290,
-        "施工廠商": " 森府土木包工有限公司",
+        "施工廠商": "森府土木包工有限公司",
         "監造廠商": "公所自辦",
         "採購網址": "https://web.pcc.gov.tw/tps/atm/AtmAwardWithoutSso/QueryAtmAwardDetail?pkAtmMain=NzA2OTE2NDA=",
         "施工前照片": "https://i.ibb.co/nq6Jy5B7/113-030.jpg,https://i.ibb.co/tMshV4MR/113-030.jpg",
@@ -1188,8 +1189,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          120.35456832130998,
-          23.09552463158679
+          120.35456832,
+          23.09552463
         ]
       },
       "properties": {
@@ -1201,7 +1202,7 @@
         "搶修類型": "排水溝-清淤",
         "案件狀態": "已完工",
         "決標金額": 12990,
-        "施工廠商": " 森府土木包工有限公司",
+        "施工廠商": "森府土木包工有限公司",
         "監造廠商": "公所自辦",
         "採購網址": "https://web.pcc.gov.tw/tps/atm/AtmAwardWithoutSso/QueryAtmAwardDetail?pkAtmMain=NzA2OTE2NDA=",
         "施工前照片": "https://i.ibb.co/60tJfhQJ/113-031.jpg",
@@ -1213,8 +1214,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          120.38704985437673,
-          23.094344686830176
+          120.38704985,
+          23.09434469
         ]
       },
       "properties": {
@@ -1226,7 +1227,7 @@
         "搶修類型": "路面修復-路緣坑洞修補",
         "案件狀態": "已完工",
         "決標金額": 55061,
-        "施工廠商": " 森府土木包工有限公司",
+        "施工廠商": "森府土木包工有限公司",
         "監造廠商": "公所自辦",
         "採購網址": "https://web.pcc.gov.tw/tps/atm/AtmAwardWithoutSso/QueryAtmAwardDetail?pkAtmMain=NzA2OTE2NDA=",
         "施工前照片": "https://i.ibb.co/ds6Pqsh1/113-032.jpg",
@@ -1238,8 +1239,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          120.3613993568374,
-          23.089736934625133
+          120.36139936,
+          23.08973693
         ]
       },
       "properties": {
@@ -1251,7 +1252,7 @@
         "搶修類型": "排水溝-清淤",
         "案件狀態": "已完工",
         "決標金額": 22733,
-        "施工廠商": " 森府土木包工有限公司",
+        "施工廠商": "森府土木包工有限公司",
         "監造廠商": "公所自辦",
         "採購網址": "https://web.pcc.gov.tw/tps/atm/AtmAwardWithoutSso/QueryAtmAwardDetail?pkAtmMain=NzA2OTE2NDA=",
         "施工前照片": "https://i.ibb.co/C53Gq9QF/113-033-1.jpg,https://i.ibb.co/bRRBWyk4/113-033-2.jpg",
@@ -1263,8 +1264,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          120.34296290589151,
-          23.117420151795592
+          120.34296291,
+          23.11742015
         ]
       },
       "properties": {
@@ -1276,7 +1277,7 @@
         "搶修類型": "路面易滑-泥濘清除",
         "案件狀態": "已完工",
         "決標金額": 66327,
-        "施工廠商": " 森府土木包工有限公司",
+        "施工廠商": "森府土木包工有限公司",
         "監造廠商": "公所自辦",
         "採購網址": "https://web.pcc.gov.tw/tps/atm/AtmAwardWithoutSso/QueryAtmAwardDetail?pkAtmMain=NzA2OTE2NDA=",
         "施工前照片": "https://i.ibb.co/GfYPM9ZM/113-034-1.jpg",
@@ -1288,8 +1289,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          120.34303023422407,
-          23.117628126527666
+          120.34303023,
+          23.11762813
         ]
       },
       "properties": {
@@ -1301,7 +1302,7 @@
         "搶修類型": "路面易滑-泥濘清除",
         "案件狀態": "已完工",
         "決標金額": 66327,
-        "施工廠商": " 森府土木包工有限公司",
+        "施工廠商": "森府土木包工有限公司",
         "監造廠商": "公所自辦",
         "採購網址": "https://web.pcc.gov.tw/tps/atm/AtmAwardWithoutSso/QueryAtmAwardDetail?pkAtmMain=NzA2OTE2NDA=",
         "施工前照片": "https://i.ibb.co/tTgByh6L/113-034-2.jpg",
@@ -1313,8 +1314,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          120.36831894482634,
-          23.096203332600698
+          120.36831894,
+          23.09620333
         ]
       },
       "properties": {
@@ -1326,7 +1327,7 @@
         "搶修類型": "樹木災害-危樹鋸除",
         "案件狀態": "已完工",
         "決標金額": 41332,
-        "施工廠商": " 森府土木包工有限公司",
+        "施工廠商": "森府土木包工有限公司",
         "監造廠商": "公所自辦",
         "採購網址": "https://web.pcc.gov.tw/tps/atm/AtmAwardWithoutSso/QueryAtmAwardDetail?pkAtmMain=NzA2OTE2NDA=",
         "施工前照片": "https://i.ibb.co/7xJPKB8P/113-035.jpg,https://i.ibb.co/pB2bKBwF/113-035.jpg",
@@ -1338,8 +1339,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          120.38566592889545,
-          23.087422120401026
+          120.38566593,
+          23.08742212
         ]
       },
       "properties": {
@@ -1351,7 +1352,7 @@
         "搶修類型": "路面易滑-泥濘清除",
         "案件狀態": "已完工",
         "決標金額": 17910,
-        "施工廠商": " 森府土木包工有限公司",
+        "施工廠商": "森府土木包工有限公司",
         "監造廠商": "公所自辦",
         "採購網址": "https://web.pcc.gov.tw/tps/atm/AtmAwardWithoutSso/QueryAtmAwardDetail?pkAtmMain=NzA2OTE2NDA=",
         "施工前照片": "https://i.ibb.co/NfDPsHw/113-036-1.jpg",
@@ -1363,8 +1364,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          120.39100615332907,
-          23.08718995565831
+          120.39100615,
+          23.08718995
         ]
       },
       "properties": {
@@ -1376,7 +1377,7 @@
         "搶修類型": "路面易滑-泥濘清除",
         "案件狀態": "已完工",
         "決標金額": 17910,
-        "施工廠商": " 森府土木包工有限公司",
+        "施工廠商": "森府土木包工有限公司",
         "監造廠商": "公所自辦",
         "採購網址": "https://web.pcc.gov.tw/tps/atm/AtmAwardWithoutSso/QueryAtmAwardDetail?pkAtmMain=NzA2OTE2NDA=",
         "施工前照片": "https://i.ibb.co/Jw9BPCNz/113-036-2.jpg",
@@ -1388,8 +1389,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          120.37307159038232,
-          23.085936814834994
+          120.37307159,
+          23.08593681
         ]
       },
       "properties": {
@@ -1401,7 +1402,7 @@
         "搶修類型": "路面易滑-泥濘清除",
         "案件狀態": "已完工",
         "決標金額": 7380,
-        "施工廠商": " 森府土木包工有限公司",
+        "施工廠商": "森府土木包工有限公司",
         "監造廠商": "公所自辦",
         "採購網址": "https://web.pcc.gov.tw/tps/atm/AtmAwardWithoutSso/QueryAtmAwardDetail?pkAtmMain=NzA2OTE2NDA=",
         "施工前照片": "https://i.ibb.co/21Bh71SH/113-037.jpg",
@@ -1413,8 +1414,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          120.38042741292068,
-          23.080367073089032
+          120.38042741,
+          23.08036707
         ]
       },
       "properties": {
@@ -1426,7 +1427,7 @@
         "搶修類型": "路面易滑-積土清除",
         "案件狀態": "已完工",
         "決標金額": 7380,
-        "施工廠商": " 森府土木包工有限公司",
+        "施工廠商": "森府土木包工有限公司",
         "監造廠商": "公所自辦",
         "採購網址": "https://web.pcc.gov.tw/tps/atm/AtmAwardWithoutSso/QueryAtmAwardDetail?pkAtmMain=NzA2OTE2NDA=",
         "施工前照片": "https://i.ibb.co/wNXk50q4/113-038-1.jpg",
@@ -1438,8 +1439,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          120.38054589979407,
-          23.080069538629164
+          120.3805459,
+          23.08006954
         ]
       },
       "properties": {
@@ -1451,7 +1452,7 @@
         "搶修類型": "路面易滑-積土清除",
         "案件狀態": "已完工",
         "決標金額": 7380,
-        "施工廠商": " 森府土木包工有限公司",
+        "施工廠商": "森府土木包工有限公司",
         "監造廠商": "公所自辦",
         "採購網址": "https://web.pcc.gov.tw/tps/atm/AtmAwardWithoutSso/QueryAtmAwardDetail?pkAtmMain=NzA2OTE2NDA=",
         "施工前照片": "https://i.ibb.co/21bNd2jg/113-038-2.jpg",
@@ -1463,8 +1464,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          120.38714755009678,
-          23.083562917492117
+          120.38714755,
+          23.08356292
         ]
       },
       "properties": {
@@ -1476,7 +1477,7 @@
         "搶修類型": "排水溝-清淤",
         "案件狀態": "已完工",
         "決標金額": 22044,
-        "施工廠商": " 森府土木包工有限公司",
+        "施工廠商": "森府土木包工有限公司",
         "監造廠商": "公所自辦",
         "採購網址": "https://web.pcc.gov.tw/tps/atm/AtmAwardWithoutSso/QueryAtmAwardDetail?pkAtmMain=NzA2OTE2NDA=",
         "施工前照片": "https://i.ibb.co/xSLvvvz3/113-039.jpg",
@@ -1488,8 +1489,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          120.38286763632448,
-          23.099574977244977
+          120.38286764,
+          23.09957498
         ]
       },
       "properties": {
@@ -1501,7 +1502,7 @@
         "搶修類型": "樹木災害-危竹鋸除",
         "案件狀態": "已完工",
         "決標金額": 150959,
-        "施工廠商": " 森府土木包工有限公司",
+        "施工廠商": "森府土木包工有限公司",
         "監造廠商": "公所自辦",
         "採購網址": "https://web.pcc.gov.tw/tps/atm/AtmAwardWithoutSso/QueryAtmAwardDetail?pkAtmMain=NzA2OTE2NDA=",
         "施工前照片": "https://i.ibb.co/qHW0jst/113-040-1.jpg,https://i.ibb.co/qYb1YfjC/113-040-1.jpg",
@@ -1513,8 +1514,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          120.3830722574172,
-          23.09965704936238
+          120.38307226,
+          23.09965705
         ]
       },
       "properties": {
@@ -1526,7 +1527,7 @@
         "搶修類型": "樹木災害-危竹鋸除",
         "案件狀態": "已完工",
         "決標金額": 150959,
-        "施工廠商": " 森府土木包工有限公司",
+        "施工廠商": "森府土木包工有限公司",
         "監造廠商": "公所自辦",
         "採購網址": "https://web.pcc.gov.tw/tps/atm/AtmAwardWithoutSso/QueryAtmAwardDetail?pkAtmMain=NzA2OTE2NDA=",
         "施工前照片": "https://i.ibb.co/xKgcYLJX/113-040-2.jpg,https://i.ibb.co/4ncs1d2p/113-040-2.jpg",
@@ -1538,8 +1539,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          120.38332576894447,
-          23.09972125169509
+          120.38332577,
+          23.09972125
         ]
       },
       "properties": {
@@ -1551,7 +1552,7 @@
         "搶修類型": "樹木災害-危竹鋸除",
         "案件狀態": "已完工",
         "決標金額": 150959,
-        "施工廠商": " 森府土木包工有限公司",
+        "施工廠商": "森府土木包工有限公司",
         "監造廠商": "公所自辦",
         "採購網址": "https://web.pcc.gov.tw/tps/atm/AtmAwardWithoutSso/QueryAtmAwardDetail?pkAtmMain=NzA2OTE2NDA=",
         "施工前照片": "https://i.ibb.co/ksJnb3vq/113-040-3.jpg,https://i.ibb.co/G4LyP7HK/113-040-3.jpg",
@@ -1563,8 +1564,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          120.35263683343216,
-          23.087109578906258
+          120.35263683,
+          23.08710958
         ]
       },
       "properties": {
@@ -1576,7 +1577,7 @@
         "搶修類型": "路面易滑-積土清除",
         "案件狀態": "已完工",
         "決標金額": 14761,
-        "施工廠商": " 森府土木包工有限公司",
+        "施工廠商": "森府土木包工有限公司",
         "監造廠商": "公所自辦",
         "採購網址": "https://web.pcc.gov.tw/tps/atm/AtmAwardWithoutSso/QueryAtmAwardDetail?pkAtmMain=NzA2OTE2NDA=",
         "施工前照片": "https://i.ibb.co/ZzkS1Hf4/113-041.jpg",
@@ -1588,8 +1589,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          120.38190873615656,
-          23.08726297592557
+          120.38190874,
+          23.08726297
         ]
       },
       "properties": {
@@ -1601,7 +1602,7 @@
         "搶修類型": "樹木災害-倒竹鋸除",
         "案件狀態": "已完工",
         "決標金額": 8758,
-        "施工廠商": " 森府土木包工有限公司",
+        "施工廠商": "森府土木包工有限公司",
         "監造廠商": "公所自辦",
         "採購網址": "https://web.pcc.gov.tw/tps/atm/AtmAwardWithoutSso/QueryAtmAwardDetail?pkAtmMain=NzA2OTE2NDA=",
         "施工前照片": "https://i.ibb.co/HffYYRcx/113-042.jpg",
@@ -1613,8 +1614,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          120.37202514396421,
-          23.088479190533135
+          120.37202514,
+          23.08847919
         ]
       },
       "properties": {
@@ -1626,7 +1627,7 @@
         "搶修類型": "樹木災害-倒竹鋸除",
         "案件狀態": "已完工",
         "決標金額": 8758,
-        "施工廠商": " 森府土木包工有限公司",
+        "施工廠商": "森府土木包工有限公司",
         "監造廠商": "公所自辦",
         "採購網址": "https://web.pcc.gov.tw/tps/atm/AtmAwardWithoutSso/QueryAtmAwardDetail?pkAtmMain=NzA2OTE2NDA=",
         "施工前照片": "https://i.ibb.co/G483B2sg/113-043.jpg",
@@ -1638,8 +1639,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          120.38824324682956,
-          23.083007287575825
+          120.38824325,
+          23.08300729
         ]
       },
       "properties": {
@@ -1651,7 +1652,7 @@
         "搶修類型": "路面修復-路緣坑洞修補",
         "案件狀態": "已完工",
         "決標金額": 62785,
-        "施工廠商": " 森府土木包工有限公司",
+        "施工廠商": "森府土木包工有限公司",
         "監造廠商": "公所自辦",
         "採購網址": "https://web.pcc.gov.tw/tps/atm/AtmAwardWithoutSso/QueryAtmAwardDetail?pkAtmMain=NzA2OTE2NDA=",
         "施工前照片": "https://i.ibb.co/SXk0pM27/113-044.jpg",
@@ -1663,8 +1664,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          120.37811654326019,
-          23.084105555317233
+          120.37811654,
+          23.08410555
         ]
       },
       "properties": {
@@ -1676,7 +1677,7 @@
         "搶修類型": "排水溝-清淤",
         "案件狀態": "已完工",
         "決標金額": 10924,
-        "施工廠商": " 森府土木包工有限公司",
+        "施工廠商": "森府土木包工有限公司",
         "監造廠商": "公所自辦",
         "採購網址": "https://web.pcc.gov.tw/tps/atm/AtmAwardWithoutSso/QueryAtmAwardDetail?pkAtmMain=NzA2OTE2NDA=",
         "施工前照片": "https://i.ibb.co/rRsgN24b/113-045.jpg",
@@ -1688,8 +1689,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          120.37837500567251,
-          23.08308615215932
+          120.37837501,
+          23.08308615
         ]
       },
       "properties": {
@@ -1701,7 +1702,7 @@
         "搶修類型": "樹木災害-倒竹鋸除",
         "案件狀態": "已完工",
         "決標金額": 35033,
-        "施工廠商": " 森府土木包工有限公司",
+        "施工廠商": "森府土木包工有限公司",
         "監造廠商": "公所自辦",
         "採購網址": "https://web.pcc.gov.tw/tps/atm/AtmAwardWithoutSso/QueryAtmAwardDetail?pkAtmMain=NzA2OTE2NDA=",
         "施工前照片": "https://i.ibb.co/GfcyCVdQ/113-046-1.jpg",
@@ -1713,8 +1714,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          120.37940848221567,
-          23.083334033477833
+          120.37940848,
+          23.08333403
         ]
       },
       "properties": {
@@ -1726,7 +1727,7 @@
         "搶修類型": "樹木災害-倒竹鋸除",
         "案件狀態": "已完工",
         "決標金額": 35033,
-        "施工廠商": " 森府土木包工有限公司",
+        "施工廠商": "森府土木包工有限公司",
         "監造廠商": "公所自辦",
         "採購網址": "https://web.pcc.gov.tw/tps/atm/AtmAwardWithoutSso/QueryAtmAwardDetail?pkAtmMain=NzA2OTE2NDA=",
         "施工前照片": "https://i.ibb.co/kgsyGLkN/113-046-2.jpg",
@@ -1738,8 +1739,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          120.38023979695377,
-          23.093613742080016
+          120.3802398,
+          23.09361374
         ]
       },
       "properties": {
@@ -1751,7 +1752,7 @@
         "搶修類型": "排水溝-清淤",
         "案件狀態": "已完工",
         "決標金額": 22044,
-        "施工廠商": " 森府土木包工有限公司",
+        "施工廠商": "森府土木包工有限公司",
         "監造廠商": "公所自辦",
         "採購網址": "https://web.pcc.gov.tw/tps/atm/AtmAwardWithoutSso/QueryAtmAwardDetail?pkAtmMain=NzA2OTE2NDA=",
         "施工前照片": "https://i.ibb.co/BYkCMj1/113-047.jpg",
@@ -1763,8 +1764,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          120.38102027022106,
-          23.09583824794857
+          120.38102027,
+          23.09583825
         ]
       },
       "properties": {
@@ -1776,7 +1777,7 @@
         "搶修類型": "排水溝-清淤",
         "案件狀態": "已完工",
         "決標金額": 79514,
-        "施工廠商": " 森府土木包工有限公司",
+        "施工廠商": "森府土木包工有限公司",
         "監造廠商": "公所自辦",
         "採購網址": "https://web.pcc.gov.tw/tps/atm/AtmAwardWithoutSso/QueryAtmAwardDetail?pkAtmMain=NzA2OTE2NDA=",
         "施工前照片": "https://i.ibb.co/k2Ky6GwH/113-048-1.jpg,https://i.ibb.co/HppG5HKT/113-048-1.jpg",
@@ -1788,8 +1789,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          120.3818223462861,
-          23.095480180007787
+          120.38182235,
+          23.09548018
         ]
       },
       "properties": {
@@ -1801,7 +1802,7 @@
         "搶修類型": "排水溝-清淤",
         "案件狀態": "已完工",
         "決標金額": 79514,
-        "施工廠商": " 森府土木包工有限公司",
+        "施工廠商": "森府土木包工有限公司",
         "監造廠商": "公所自辦",
         "採購網址": "https://web.pcc.gov.tw/tps/atm/AtmAwardWithoutSso/QueryAtmAwardDetail?pkAtmMain=NzA2OTE2NDA=",
         "施工前照片": "https://i.ibb.co/dsfCB4L6/113-048-2.jpg,https://i.ibb.co/qMWRhDjz/113-048-2.jpg",
@@ -1813,8 +1814,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          120.36501560651898,
-          23.0949709987675
+          120.36501561,
+          23.094971
         ]
       },
       "properties": {
@@ -1826,7 +1827,7 @@
         "搶修類型": "樹木災害-倒竹鋸除",
         "案件狀態": "已完工",
         "決標金額": 28539,
-        "施工廠商": " 森府土木包工有限公司",
+        "施工廠商": "森府土木包工有限公司",
         "監造廠商": "公所自辦",
         "採購網址": "https://web.pcc.gov.tw/tps/atm/AtmAwardWithoutSso/QueryAtmAwardDetail?pkAtmMain=NzA2OTE2NDA=",
         "施工前照片": "https://i.ibb.co/RpGcs7N6/113-049-1.jpg",
@@ -1838,8 +1839,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          120.36567762798961,
-          23.09534389982399
+          120.36567763,
+          23.0953439
         ]
       },
       "properties": {
@@ -1851,7 +1852,7 @@
         "搶修類型": "樹木災害-倒竹鋸除",
         "案件狀態": "已完工",
         "決標金額": 28539,
-        "施工廠商": " 森府土木包工有限公司",
+        "施工廠商": "森府土木包工有限公司",
         "監造廠商": "公所自辦",
         "採購網址": "https://web.pcc.gov.tw/tps/atm/AtmAwardWithoutSso/QueryAtmAwardDetail?pkAtmMain=NzA2OTE2NDA=",
         "施工前照片": "https://i.ibb.co/9m385BK2/113-049-2.jpg",
@@ -1863,8 +1864,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          120.38644946480666,
-          23.09973342324435
+          120.38644946,
+          23.09973342
         ]
       },
       "properties": {
@@ -1876,7 +1877,7 @@
         "搶修類型": "排水溝-維修",
         "案件狀態": "已完工",
         "決標金額": 181255,
-        "施工廠商": " 森府土木包工有限公司",
+        "施工廠商": "森府土木包工有限公司",
         "監造廠商": "公所自辦",
         "採購網址": "https://web.pcc.gov.tw/tps/atm/AtmAwardWithoutSso/QueryAtmAwardDetail?pkAtmMain=NzA2OTE2NDA=",
         "施工前照片": "https://i.ibb.co/N6qmmWHy/113-050.jpg",
@@ -1888,8 +1889,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          120.3792021142149,
-          23.098513095557458
+          120.37920211,
+          23.09851309
         ]
       },
       "properties": {
@@ -1901,7 +1902,7 @@
         "搶修類型": "樹木災害-倒竹鋸除",
         "案件狀態": "已完工",
         "決標金額": 32476,
-        "施工廠商": " 森府土木包工有限公司",
+        "施工廠商": "森府土木包工有限公司",
         "監造廠商": "公所自辦",
         "採購網址": "https://web.pcc.gov.tw/tps/atm/AtmAwardWithoutSso/QueryAtmAwardDetail?pkAtmMain=NzA2OTE2NDA=",
         "施工前照片": "https://i.ibb.co/F49PQKTs/113-051.jpg,https://i.ibb.co/Rp11F2nH/113-051.jpg",
@@ -1913,8 +1914,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          120.38583342801356,
-          23.080632001917788
+          120.38583343,
+          23.080632
         ]
       },
       "properties": {
@@ -1926,7 +1927,7 @@
         "搶修類型": "樹木災害-倒樹鋸除",
         "案件狀態": "已完工",
         "決標金額": 20273,
-        "施工廠商": " 森府土木包工有限公司",
+        "施工廠商": "森府土木包工有限公司",
         "監造廠商": "公所自辦",
         "採購網址": "https://web.pcc.gov.tw/tps/atm/AtmAwardWithoutSso/QueryAtmAwardDetail?pkAtmMain=NzA2OTE2NDA=",
         "施工前照片": "https://i.ibb.co/d0rYYDzv/113-052-1.jpg",
@@ -1938,8 +1939,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          120.38565762183268,
-          23.080658409125466
+          120.38565762,
+          23.08065841
         ]
       },
       "properties": {
@@ -1951,7 +1952,7 @@
         "搶修類型": "樹木災害-倒樹鋸除",
         "案件狀態": "已完工",
         "決標金額": 20273,
-        "施工廠商": " 森府土木包工有限公司",
+        "施工廠商": "森府土木包工有限公司",
         "監造廠商": "公所自辦",
         "採購網址": "https://web.pcc.gov.tw/tps/atm/AtmAwardWithoutSso/QueryAtmAwardDetail?pkAtmMain=NzA2OTE2NDA=",
         "施工前照片": "https://i.ibb.co/ccDvQ4Yw/113-052-2.jpg",
@@ -1963,8 +1964,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          120.33740369177666,
-          23.110299175652948
+          120.33740369,
+          23.11029917
         ]
       },
       "properties": {
@@ -1976,7 +1977,7 @@
         "搶修類型": "路面修復-下陷修補",
         "案件狀態": "已完工",
         "決標金額": 190559,
-        "施工廠商": " 森府土木包工有限公司",
+        "施工廠商": "森府土木包工有限公司",
         "監造廠商": "公所自辦",
         "採購網址": "https://web.pcc.gov.tw/tps/atm/AtmAwardWithoutSso/QueryAtmAwardDetail?pkAtmMain=NzA2OTE2NDA=",
         "施工前照片": "https://i.ibb.co/cXsc8Xxj/113-053.jpg",
@@ -1988,8 +1989,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          120.38952366126018,
-          23.099898856086224
+          120.38952366,
+          23.09989885
         ]
       },
       "properties": {
@@ -2001,7 +2002,7 @@
         "搶修類型": "樹木災害-倒樹鋸除",
         "案件狀態": "已完工",
         "決標金額": 42218,
-        "施工廠商": " 森府土木包工有限公司",
+        "施工廠商": "森府土木包工有限公司",
         "監造廠商": "公所自辦",
         "採購網址": "https://web.pcc.gov.tw/tps/atm/AtmAwardWithoutSso/QueryAtmAwardDetail?pkAtmMain=NzA2OTE2NDA=",
         "施工前照片": "https://i.ibb.co/TMM11mk3/113-054.jpg,https://i.ibb.co/WN0B8xtW/113-054.jpg",
@@ -2013,8 +2014,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          120.36561948476714,
-          23.095253363792448
+          120.36561948,
+          23.09525336
         ]
       },
       "properties": {
@@ -2026,7 +2027,7 @@
         "搶修類型": "樹木災害-倒竹鋸除",
         "案件狀態": "已完工",
         "決標金額": 14270,
-        "施工廠商": " 森府土木包工有限公司",
+        "施工廠商": "森府土木包工有限公司",
         "監造廠商": "公所自辦",
         "採購網址": "https://web.pcc.gov.tw/tps/atm/AtmAwardWithoutSso/QueryAtmAwardDetail?pkAtmMain=NzA2OTE2NDA=",
         "施工前照片": "https://i.ibb.co/d0c0sfjJ/113-055.jpg",
@@ -2038,8 +2039,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          120.38821992688287,
-          23.094629163239393
+          120.38821993,
+          23.09462916
         ]
       },
       "properties": {
@@ -2051,7 +2052,7 @@
         "搶修類型": "樹木災害-倒竹鋸除",
         "案件狀態": "已完工",
         "決標金額": 14270,
-        "施工廠商": " 森府土木包工有限公司",
+        "施工廠商": "森府土木包工有限公司",
         "監造廠商": "公所自辦",
         "採購網址": "https://web.pcc.gov.tw/tps/atm/AtmAwardWithoutSso/QueryAtmAwardDetail?pkAtmMain=NzA2OTE2NDA=",
         "施工前照片": "https://i.ibb.co/k2SpddMH/113-056.jpg",
@@ -2063,8 +2064,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          120.37530441979182,
-          23.084338275129422
+          120.37530442,
+          23.08433827
         ]
       },
       "properties": {
@@ -2076,7 +2077,7 @@
         "搶修類型": "路面修復-路緣坑洞修補",
         "案件狀態": "已完工",
         "決標金額": 48370,
-        "施工廠商": " 森府土木包工有限公司",
+        "施工廠商": "森府土木包工有限公司",
         "監造廠商": "公所自辦",
         "採購網址": "https://web.pcc.gov.tw/tps/atm/AtmAwardWithoutSso/QueryAtmAwardDetail?pkAtmMain=NzA2OTE2NDA=",
         "施工前照片": "https://i.ibb.co/KcKB51t2/113-057.jpg",
@@ -2088,8 +2089,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          120.38667832434066,
-          23.085872847680655
+          120.38667832,
+          23.08587285
         ]
       },
       "properties": {
@@ -2101,7 +2102,7 @@
         "搶修類型": "樹木災害-倒竹鋸除",
         "案件狀態": "已完工",
         "決標金額": 8758,
-        "施工廠商": " 森府土木包工有限公司",
+        "施工廠商": "森府土木包工有限公司",
         "監造廠商": "公所自辦",
         "採購網址": "https://web.pcc.gov.tw/tps/atm/AtmAwardWithoutSso/QueryAtmAwardDetail?pkAtmMain=NzA2OTE2NDA=",
         "施工前照片": "https://i.ibb.co/Mrbx6mR/113-058.jpg",
@@ -2113,8 +2114,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          120.38882498912773,
-          23.10329153149296
+          120.38882499,
+          23.10329153
         ]
       },
       "properties": {
@@ -2126,7 +2127,7 @@
         "搶修類型": "樹木災害-倒樹鋸除",
         "案件狀態": "已完工",
         "決標金額": 351620,
-        "施工廠商": " 森府土木包工有限公司",
+        "施工廠商": "森府土木包工有限公司",
         "監造廠商": "公所自辦",
         "採購網址": "https://web.pcc.gov.tw/tps/atm/AtmAwardWithoutSso/QueryAtmAwardDetail?pkAtmMain=NzA2OTE2NDA=",
         "施工前照片": "https://i.ibb.co/5xYXqRfT/113-059.jpg,https://i.ibb.co/xq852hF0/113-059-1.jpg,https://i.ibb.co/7JCNYx1f/113-059-2.jpg",
@@ -2138,8 +2139,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          120.3908000528523,
-          23.1025948060947
+          120.39080005,
+          23.1025948
         ]
       },
       "properties": {
@@ -2151,7 +2152,7 @@
         "搶修類型": "路面易滑-土石清除",
         "案件狀態": "已完工",
         "決標金額": 8464,
-        "施工廠商": " 森府土木包工有限公司",
+        "施工廠商": "森府土木包工有限公司",
         "監造廠商": "公所自辦",
         "採購網址": "https://web.pcc.gov.tw/tps/atm/AtmAwardWithoutSso/QueryAtmAwardDetail?pkAtmMain=NzA2OTE2NDA=",
         "施工前照片": "https://i.ibb.co/HWzwGpj/113-060.jpg",
@@ -2163,8 +2164,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          120.37377474141583,
-          23.096387611582823
+          120.37377474,
+          23.09638761
         ]
       },
       "properties": {
@@ -2176,7 +2177,7 @@
         "搶修類型": "路面易滑-積土清除",
         "案件狀態": "已完工",
         "決標金額": 16336,
-        "施工廠商": " 森府土木包工有限公司",
+        "施工廠商": "森府土木包工有限公司",
         "監造廠商": "公所自辦",
         "採購網址": "https://web.pcc.gov.tw/tps/atm/AtmAwardWithoutSso/QueryAtmAwardDetail?pkAtmMain=NzA2OTE2NDA=",
         "施工前照片": "https://i.ibb.co/Rk0GR6FM/113-061.jpg",
@@ -2188,8 +2189,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          120.36612528747646,
-          23.095634665486095
+          120.36612529,
+          23.09563466
         ]
       },
       "properties": {
@@ -2201,7 +2202,7 @@
         "搶修類型": "樹木災害-危竹鋸除",
         "案件狀態": "已完工",
         "決標金額": 50976,
-        "施工廠商": " 森府土木包工有限公司",
+        "施工廠商": "森府土木包工有限公司",
         "監造廠商": "公所自辦",
         "採購網址": "https://web.pcc.gov.tw/tps/atm/AtmAwardWithoutSso/QueryAtmAwardDetail?pkAtmMain=NzA2OTE2NDA=",
         "施工前照片": "https://i.ibb.co/jvpG6Jj0/113-062.jpg",
@@ -2213,8 +2214,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          120.39098332051283,
-          23.094423119959153
+          120.39098332,
+          23.09442312
         ]
       },
       "properties": {
@@ -2226,7 +2227,7 @@
         "搶修類型": "樹木災害-倒竹鋸除",
         "案件狀態": "已完工",
         "決標金額": 42119,
-        "施工廠商": " 森府土木包工有限公司",
+        "施工廠商": "森府土木包工有限公司",
         "監造廠商": "公所自辦",
         "採購網址": "https://web.pcc.gov.tw/tps/atm/AtmAwardWithoutSso/QueryAtmAwardDetail?pkAtmMain=NzA2OTE2NDA=",
         "施工前照片": "https://i.ibb.co/4RPZHgj3/113-063-1.jpg",
@@ -2238,8 +2239,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          120.39106234588924,
-          23.09421572846239
+          120.39106235,
+          23.09421573
         ]
       },
       "properties": {
@@ -2251,7 +2252,7 @@
         "搶修類型": "樹木災害-倒竹鋸除",
         "案件狀態": "已完工",
         "決標金額": 42119,
-        "施工廠商": " 森府土木包工有限公司",
+        "施工廠商": "森府土木包工有限公司",
         "監造廠商": "公所自辦",
         "採購網址": "https://web.pcc.gov.tw/tps/atm/AtmAwardWithoutSso/QueryAtmAwardDetail?pkAtmMain=NzA2OTE2NDA=",
         "施工前照片": "https://i.ibb.co/twdQh5DW/113-063-2.jpg",
@@ -2263,8 +2264,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          120.37712642270355,
-          23.097746378253916
+          120.37712642,
+          23.09774638
         ]
       },
       "properties": {
@@ -2276,7 +2277,7 @@
         "搶修類型": "路面易滑-積土清除",
         "案件狀態": "已完工",
         "決標金額": 12892,
-        "施工廠商": " 森府土木包工有限公司",
+        "施工廠商": "森府土木包工有限公司",
         "監造廠商": "公所自辦",
         "採購網址": "https://web.pcc.gov.tw/tps/atm/AtmAwardWithoutSso/QueryAtmAwardDetail?pkAtmMain=NzA2OTE2NDA=",
         "施工前照片": "https://i.ibb.co/3y6JWJK4/113-064-1.jpg",
@@ -2288,8 +2289,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          120.38124891155918,
-          23.092804976089603
+          120.38124891,
+          23.09280497
         ]
       },
       "properties": {
@@ -2301,7 +2302,7 @@
         "搶修類型": "路面易滑-積土清除",
         "案件狀態": "已完工",
         "決標金額": 7380,
-        "施工廠商": " 森府土木包工有限公司",
+        "施工廠商": "森府土木包工有限公司",
         "監造廠商": "公所自辦",
         "採購網址": "https://web.pcc.gov.tw/tps/atm/AtmAwardWithoutSso/QueryAtmAwardDetail?pkAtmMain=NzA2OTE2NDA=",
         "施工前照片": "https://i.ibb.co/fY1VrrNt/113-065.jpg",
@@ -2313,8 +2314,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          120.38331919525335,
-          23.094745552028474
+          120.3833192,
+          23.09474555
         ]
       },
       "properties": {
@@ -2326,7 +2327,7 @@
         "搶修類型": "排水溝-清淤",
         "案件狀態": "已完工",
         "決標金額": 38773,
-        "施工廠商": " 森府土木包工有限公司",
+        "施工廠商": "森府土木包工有限公司",
         "監造廠商": "公所自辦",
         "採購網址": "https://web.pcc.gov.tw/tps/atm/AtmAwardWithoutSso/QueryAtmAwardDetail?pkAtmMain=NzA2OTE2NDA=",
         "施工前照片": "https://i.ibb.co/qLMY071L/113-066.jpg",
@@ -2338,8 +2339,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          120.37679336906363,
-          23.09799791094259
+          120.37679337,
+          23.09799791
         ]
       },
       "properties": {
@@ -2351,7 +2352,7 @@
         "搶修類型": "補充抽水站油料",
         "案件狀態": "已完工",
         "決標金額": 29107,
-        "施工廠商": " 森府土木包工有限公司",
+        "施工廠商": "森府土木包工有限公司",
         "監造廠商": "公所自辦",
         "採購網址": "https://web.pcc.gov.tw/tps/atm/AtmAwardWithoutSso/QueryAtmAwardDetail?pkAtmMain=NzA2OTE2NDA=",
         "施工前照片": "https://i.ibb.co/KcG3MNWP/113-067.jpg",
@@ -2363,8 +2364,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          120.3671899733426,
-          23.080892534715396
+          120.36718997,
+          23.08089253
         ]
       },
       "properties": {
@@ -2376,7 +2377,7 @@
         "搶修類型": "看板移除",
         "案件狀態": "已完工",
         "決標金額": 29130,
-        "施工廠商": " 森府土木包工有限公司",
+        "施工廠商": "森府土木包工有限公司",
         "監造廠商": "公所自辦",
         "採購網址": "https://web.pcc.gov.tw/tps/atm/AtmAwardWithoutSso/QueryAtmAwardDetail?pkAtmMain=NzA2OTE2NDA=",
         "施工前照片": "https://i.ibb.co/LDXTpkNx/113-068-1.jpg",
@@ -2388,8 +2389,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          120.36262769510758,
-          23.08385417537399
+          120.3626277,
+          23.08385417
         ]
       },
       "properties": {
@@ -2401,7 +2402,7 @@
         "搶修類型": "樹木災害-倒樹鋸除",
         "案件狀態": "已完工",
         "決標金額": 29130,
-        "施工廠商": " 森府土木包工有限公司",
+        "施工廠商": "森府土木包工有限公司",
         "監造廠商": "公所自辦",
         "採購網址": "https://web.pcc.gov.tw/tps/atm/AtmAwardWithoutSso/QueryAtmAwardDetail?pkAtmMain=NzA2OTE2NDA=",
         "施工前照片": "https://i.ibb.co/YnMdFLC/113-068-2.jpg",
@@ -2413,8 +2414,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          120.37804745689195,
-          23.09275627715743
+          120.37804746,
+          23.09275628
         ]
       },
       "properties": {
@@ -2426,7 +2427,7 @@
         "搶修類型": "樹木災害-倒樹鋸除",
         "案件狀態": "已完工",
         "決標金額": 29130,
-        "施工廠商": " 森府土木包工有限公司",
+        "施工廠商": "森府土木包工有限公司",
         "監造廠商": "公所自辦",
         "採購網址": "https://web.pcc.gov.tw/tps/atm/AtmAwardWithoutSso/QueryAtmAwardDetail?pkAtmMain=NzA2OTE2NDA=",
         "施工前照片": "https://i.ibb.co/0Vckg7hR/113-068-3.jpg",
@@ -2438,8 +2439,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          120.3752837747209,
-          23.09725146388437
+          120.37528377,
+          23.09725146
         ]
       },
       "properties": {
@@ -2451,7 +2452,7 @@
         "搶修類型": "樹木災害-倒樹鋸除",
         "案件狀態": "已完工",
         "決標金額": 29130,
-        "施工廠商": " 森府土木包工有限公司",
+        "施工廠商": "森府土木包工有限公司",
         "監造廠商": "公所自辦",
         "採購網址": "https://web.pcc.gov.tw/tps/atm/AtmAwardWithoutSso/QueryAtmAwardDetail?pkAtmMain=NzA2OTE2NDA=",
         "施工前照片": "https://i.ibb.co/ymvC9RSr/113-068-4.jpg",
@@ -2463,8 +2464,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          120.373749172717,
-          23.093479768853587
+          120.37374917,
+          23.09347977
         ]
       },
       "properties": {
@@ -2476,7 +2477,7 @@
         "搶修類型": "N/A",
         "案件狀態": "已完工",
         "決標金額": 29130,
-        "施工廠商": " 森府土木包工有限公司",
+        "施工廠商": "森府土木包工有限公司",
         "監造廠商": "公所自辦",
         "採購網址": "https://web.pcc.gov.tw/tps/atm/AtmAwardWithoutSso/QueryAtmAwardDetail?pkAtmMain=NzA2OTE2NDA=",
         "施工前照片": "https://i.ibb.co/zYLwfX6/113-068-5.jpg",
@@ -2488,8 +2489,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          120.37836640787809,
-          23.082833270717906
+          120.37836641,
+          23.08283327
         ]
       },
       "properties": {
@@ -2501,7 +2502,7 @@
         "搶修類型": "樹木災害-倒竹鋸除",
         "案件狀態": "已完工",
         "決標金額": 29130,
-        "施工廠商": " 森府土木包工有限公司",
+        "施工廠商": "森府土木包工有限公司",
         "監造廠商": "公所自辦",
         "採購網址": "https://web.pcc.gov.tw/tps/atm/AtmAwardWithoutSso/QueryAtmAwardDetail?pkAtmMain=NzA2OTE2NDA=",
         "施工前照片": "https://i.ibb.co/q3g16DT0/113-068-6.jpg",
@@ -2513,8 +2514,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          120.37836640787809,
-          23.082833270717906
+          120.37836641,
+          23.08283327
         ]
       },
       "properties": {
@@ -2526,7 +2527,7 @@
         "搶修類型": "N/A",
         "案件狀態": "已完工",
         "決標金額": 114549,
-        "施工廠商": " 森府土木包工有限公司",
+        "施工廠商": "森府土木包工有限公司",
         "監造廠商": "公所自辦",
         "採購網址": "https://web.pcc.gov.tw/tps/atm/AtmAwardWithoutSso/QueryAtmAwardDetail?pkAtmMain=NzA2OTE2NDA=",
         "施工前照片": "https://i.ibb.co/m5vr8wf7/113-069-2.jpg",
@@ -2538,8 +2539,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          120.36479118454277,
-          23.094952035549905
+          120.36479118,
+          23.09495203
         ]
       },
       "properties": {
@@ -2551,7 +2552,7 @@
         "搶修類型": "樹木災害-倒樹鋸除",
         "案件狀態": "已完工",
         "決標金額": 114549,
-        "施工廠商": " 森府土木包工有限公司",
+        "施工廠商": "森府土木包工有限公司",
         "監造廠商": "公所自辦",
         "採購網址": "https://web.pcc.gov.tw/tps/atm/AtmAwardWithoutSso/QueryAtmAwardDetail?pkAtmMain=NzA2OTE2NDA=",
         "施工前照片": "https://i.ibb.co/mrNmrrKN/113-069-3.jpg",
@@ -2563,8 +2564,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          120.33132648195502,
-          23.109334402462956
+          120.33132648,
+          23.1093344
         ]
       },
       "properties": {
@@ -2576,7 +2577,7 @@
         "搶修類型": "樹木災害-倒樹鋸除",
         "案件狀態": "已完工",
         "決標金額": 114549,
-        "施工廠商": " 森府土木包工有限公司",
+        "施工廠商": "森府土木包工有限公司",
         "監造廠商": "公所自辦",
         "採購網址": "https://web.pcc.gov.tw/tps/atm/AtmAwardWithoutSso/QueryAtmAwardDetail?pkAtmMain=NzA2OTE2NDA=",
         "施工前照片": "https://i.ibb.co/YBvvm0YH/113-069-4-1.jpg",
@@ -2588,8 +2589,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          120.36071484111277,
-          23.09619078580795
+          120.36071484,
+          23.09619078
         ]
       },
       "properties": {
@@ -2601,7 +2602,7 @@
         "搶修類型": "樹木災害-倒樹鋸除",
         "案件狀態": "已完工",
         "決標金額": 114549,
-        "施工廠商": " 森府土木包工有限公司",
+        "施工廠商": "森府土木包工有限公司",
         "監造廠商": "公所自辦",
         "採購網址": "https://web.pcc.gov.tw/tps/atm/AtmAwardWithoutSso/QueryAtmAwardDetail?pkAtmMain=NzA2OTE2NDA=",
         "施工前照片": "https://i.ibb.co/TDrWyqkv/113-069-4-2.jpg",
@@ -2613,8 +2614,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          120.373749172717,
-          23.093479768853587
+          120.37374917,
+          23.09347977
         ]
       },
       "properties": {
@@ -2626,7 +2627,7 @@
         "搶修類型": "N/A",
         "案件狀態": "已完工",
         "決標金額": 114549,
-        "施工廠商": " 森府土木包工有限公司",
+        "施工廠商": "森府土木包工有限公司",
         "監造廠商": "公所自辦",
         "採購網址": "https://web.pcc.gov.tw/tps/atm/AtmAwardWithoutSso/QueryAtmAwardDetail?pkAtmMain=NzA2OTE2NDA=",
         "施工前照片": "https://i.ibb.co/6GbhX1t/113-069-4-3.jpg",
@@ -2638,8 +2639,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          120.37226680443311,
-          23.097393011012464
+          120.3722668,
+          23.09739301
         ]
       },
       "properties": {
@@ -2651,7 +2652,7 @@
         "搶修類型": "路面易滑-積土清除",
         "案件狀態": "已完工",
         "決標金額": 187759,
-        "施工廠商": " 森府土木包工有限公司",
+        "施工廠商": "森府土木包工有限公司",
         "監造廠商": "公所自辦",
         "採購網址": "https://web.pcc.gov.tw/tps/atm/AtmAwardWithoutSso/QueryAtmAwardDetail?pkAtmMain=NzA2OTE2NDA=",
         "施工前照片": "https://i.ibb.co/0jh5sWzv/113-070-1-1.jpg,https://i.ibb.co/60bxm5pd/113-070-1-2.jpg",
@@ -2663,8 +2664,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          120.38383271037483,
-          23.099867715349536
+          120.38383271,
+          23.09986771
         ]
       },
       "properties": {
@@ -2676,7 +2677,7 @@
         "搶修類型": "樹木災害-倒樹鋸除",
         "案件狀態": "已完工",
         "決標金額": 187759,
-        "施工廠商": " 森府土木包工有限公司",
+        "施工廠商": "森府土木包工有限公司",
         "監造廠商": "公所自辦",
         "採購網址": "https://web.pcc.gov.tw/tps/atm/AtmAwardWithoutSso/QueryAtmAwardDetail?pkAtmMain=NzA2OTE2NDA=",
         "施工前照片": "https://i.ibb.co/PvvPqQBs/113-070-2.jpg",
@@ -2688,8 +2689,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          120.35905238769611,
-          23.096825192012997
+          120.35905239,
+          23.09682519
         ]
       },
       "properties": {
@@ -2701,7 +2702,7 @@
         "搶修類型": "看板移除",
         "案件狀態": "已完工",
         "決標金額": 187759,
-        "施工廠商": " 森府土木包工有限公司",
+        "施工廠商": "森府土木包工有限公司",
         "監造廠商": "公所自辦",
         "採購網址": "https://web.pcc.gov.tw/tps/atm/AtmAwardWithoutSso/QueryAtmAwardDetail?pkAtmMain=NzA2OTE2NDA=",
         "施工前照片": "https://i.ibb.co/V0MKF3TQ/113-070-3.jpg",
@@ -2713,8 +2714,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          120.36071484111277,
-          23.09619078580795
+          120.36071484,
+          23.09619078
         ]
       },
       "properties": {
@@ -2726,7 +2727,7 @@
         "搶修類型": "N/A",
         "案件狀態": "已完工",
         "決標金額": 187759,
-        "施工廠商": " 森府土木包工有限公司",
+        "施工廠商": "森府土木包工有限公司",
         "監造廠商": "公所自辦",
         "採購網址": "https://web.pcc.gov.tw/tps/atm/AtmAwardWithoutSso/QueryAtmAwardDetail?pkAtmMain=NzA2OTE2NDA=",
         "施工前照片": "https://i.ibb.co/HTz4j1N3/113-070-4-1.jpg",
@@ -2738,8 +2739,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          120.3361358905172,
-          23.110031971811033
+          120.33613589,
+          23.11003197
         ]
       },
       "properties": {
@@ -2751,7 +2752,7 @@
         "搶修類型": "樹木災害-倒樹鋸除",
         "案件狀態": "已完工",
         "決標金額": 187759,
-        "施工廠商": " 森府土木包工有限公司",
+        "施工廠商": "森府土木包工有限公司",
         "監造廠商": "公所自辦",
         "採購網址": "https://web.pcc.gov.tw/tps/atm/AtmAwardWithoutSso/QueryAtmAwardDetail?pkAtmMain=NzA2OTE2NDA=",
         "施工前照片": "https://i.ibb.co/N2ThW86Q/113-070-5.jpg",
@@ -2763,8 +2764,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          120.39872046438721,
-          23.104006807377033
+          120.39872046,
+          23.10400681
         ]
       },
       "properties": {
@@ -2776,7 +2777,7 @@
         "搶修類型": "樹木災害-倒樹鋸除",
         "案件狀態": "已完工",
         "決標金額": 187759,
-        "施工廠商": " 森府土木包工有限公司",
+        "施工廠商": "森府土木包工有限公司",
         "監造廠商": "公所自辦",
         "採購網址": "https://web.pcc.gov.tw/tps/atm/AtmAwardWithoutSso/QueryAtmAwardDetail?pkAtmMain=NzA2OTE2NDA=",
         "施工前照片": "https://i.ibb.co/twTjhHWZ/113-070-6.jpg",
@@ -2788,8 +2789,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          120.37619108030938,
-          23.09736341455168
+          120.37619108,
+          23.09736341
         ]
       },
       "properties": {
@@ -2801,7 +2802,7 @@
         "搶修類型": "排水溝-清淤",
         "案件狀態": "已完工",
         "決標金額": 187759,
-        "施工廠商": " 森府土木包工有限公司",
+        "施工廠商": "森府土木包工有限公司",
         "監造廠商": "公所自辦",
         "採購網址": "https://web.pcc.gov.tw/tps/atm/AtmAwardWithoutSso/QueryAtmAwardDetail?pkAtmMain=NzA2OTE2NDA=",
         "施工前照片": "https://i.ibb.co/SwQ5cSsf/113-070-7.jpg",
@@ -2813,8 +2814,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          120.36572617964146,
-          23.09539827633315
+          120.36572618,
+          23.09539828
         ]
       },
       "properties": {
@@ -2826,7 +2827,7 @@
         "搶修類型": "擋土牆土石滑落",
         "案件狀態": "已完工",
         "決標金額": 187759,
-        "施工廠商": " 森府土木包工有限公司",
+        "施工廠商": "森府土木包工有限公司",
         "監造廠商": "公所自辦",
         "採購網址": "https://web.pcc.gov.tw/tps/atm/AtmAwardWithoutSso/QueryAtmAwardDetail?pkAtmMain=NzA2OTE2NDA=",
         "施工前照片": "https://i.ibb.co/dJVpC192/113-070-8.jpg,https://i.ibb.co/ZzkHpdFB/113-070-8-2.jpg,https://i.ibb.co/fdZkJMFK/113-070-8-2-79-2.jpg",
@@ -2838,8 +2839,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          120.39531930875927,
-          23.10271151613739
+          120.39531931,
+          23.10271151
         ]
       },
       "properties": {
@@ -2851,7 +2852,7 @@
         "搶修類型": "路面易滑-積土清除",
         "案件狀態": "已完工",
         "決標金額": 187759,
-        "施工廠商": " 森府土木包工有限公司",
+        "施工廠商": "森府土木包工有限公司",
         "監造廠商": "公所自辦",
         "採購網址": "https://web.pcc.gov.tw/tps/atm/AtmAwardWithoutSso/QueryAtmAwardDetail?pkAtmMain=NzA2OTE2NDA=",
         "施工前照片": "https://i.ibb.co/FkrM5w7H/113-070-9.jpg",
@@ -2863,8 +2864,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          120.38397856924212,
-          23.08714463937118
+          120.38397857,
+          23.08714464
         ]
       },
       "properties": {
@@ -2876,7 +2877,7 @@
         "搶修類型": "路面易滑-積土清除",
         "案件狀態": "已完工",
         "決標金額": 111791,
-        "施工廠商": " 森府土木包工有限公司",
+        "施工廠商": "森府土木包工有限公司",
         "監造廠商": "公所自辦",
         "採購網址": "https://web.pcc.gov.tw/tps/atm/AtmAwardWithoutSso/QueryAtmAwardDetail?pkAtmMain=NzA2OTE2NDA=",
         "施工前照片": "https://i.ibb.co/3Y51qRk2/113-071-1.jpg,https://i.ibb.co/670PMYyt/113-071-1-78-5.jpg",
@@ -2888,8 +2889,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          120.3733843459833,
-          23.085847753401175
+          120.37338435,
+          23.08584775
         ]
       },
       "properties": {
@@ -2901,7 +2902,7 @@
         "搶修類型": "樹木災害-倒樹鋸除",
         "案件狀態": "已完工",
         "決標金額": 111791,
-        "施工廠商": " 森府土木包工有限公司",
+        "施工廠商": "森府土木包工有限公司",
         "監造廠商": "公所自辦",
         "採購網址": "https://web.pcc.gov.tw/tps/atm/AtmAwardWithoutSso/QueryAtmAwardDetail?pkAtmMain=NzA2OTE2NDA=",
         "施工前照片": "https://i.ibb.co/FbBtQ0k3/113-071-2.jpg,https://i.ibb.co/BH6zjLjB/113-071-2-75-2.jpg",
@@ -2913,8 +2914,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          120.38559534674422,
-          23.087918510935936
+          120.38559535,
+          23.08791851
         ]
       },
       "properties": {
@@ -2926,7 +2927,7 @@
         "搶修類型": "路面易滑-積土清除",
         "案件狀態": "已完工",
         "決標金額": 111791,
-        "施工廠商": " 森府土木包工有限公司",
+        "施工廠商": "森府土木包工有限公司",
         "監造廠商": "公所自辦",
         "採購網址": "https://web.pcc.gov.tw/tps/atm/AtmAwardWithoutSso/QueryAtmAwardDetail?pkAtmMain=NzA2OTE2NDA=",
         "施工前照片": "https://i.ibb.co/S4PyMSzn/113-071-3.jpg",
@@ -2938,8 +2939,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          120.35913864953012,
-          23.09921855348355
+          120.35913865,
+          23.09921855
         ]
       },
       "properties": {
@@ -2951,7 +2952,7 @@
         "搶修類型": "樹木災害-倒樹鋸除",
         "案件狀態": "已完工",
         "決標金額": 111791,
-        "施工廠商": " 森府土木包工有限公司",
+        "施工廠商": "森府土木包工有限公司",
         "監造廠商": "公所自辦",
         "採購網址": "https://web.pcc.gov.tw/tps/atm/AtmAwardWithoutSso/QueryAtmAwardDetail?pkAtmMain=NzA2OTE2NDA=",
         "施工前照片": "https://i.ibb.co/pr5vf2Y1/113-071-4.jpg",
@@ -2963,8 +2964,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          120.39097335583592,
-          23.094468232890193
+          120.39097336,
+          23.09446823
         ]
       },
       "properties": {
@@ -2976,7 +2977,7 @@
         "搶修類型": "樹木災害-倒樹鋸除",
         "案件狀態": "已完工",
         "決標金額": 111791,
-        "施工廠商": " 森府土木包工有限公司",
+        "施工廠商": "森府土木包工有限公司",
         "監造廠商": "公所自辦",
         "採購網址": "https://web.pcc.gov.tw/tps/atm/AtmAwardWithoutSso/QueryAtmAwardDetail?pkAtmMain=NzA2OTE2NDA=",
         "施工前照片": "https://i.ibb.co/bgCjt3FP/113-071-5.jpg",
@@ -2988,8 +2989,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          120.38181112971996,
-          23.08726259388688
+          120.38181113,
+          23.08726259
         ]
       },
       "properties": {
@@ -3001,7 +3002,7 @@
         "搶修類型": "樹木災害-倒竹鋸除",
         "案件狀態": "已完工",
         "決標金額": 111791,
-        "施工廠商": " 森府土木包工有限公司",
+        "施工廠商": "森府土木包工有限公司",
         "監造廠商": "公所自辦",
         "採購網址": "https://web.pcc.gov.tw/tps/atm/AtmAwardWithoutSso/QueryAtmAwardDetail?pkAtmMain=NzA2OTE2NDA=",
         "施工前照片": "https://i.ibb.co/d46RpXKm/113-071-6.jpg",
@@ -3013,8 +3014,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          120.38558579162188,
-          23.09646110889203
+          120.38558579,
+          23.09646111
         ]
       },
       "properties": {
@@ -3026,7 +3027,7 @@
         "搶修類型": "樹木災害-倒樹鋸除",
         "案件狀態": "已完工",
         "決標金額": 111791,
-        "施工廠商": " 森府土木包工有限公司",
+        "施工廠商": "森府土木包工有限公司",
         "監造廠商": "公所自辦",
         "採購網址": "https://web.pcc.gov.tw/tps/atm/AtmAwardWithoutSso/QueryAtmAwardDetail?pkAtmMain=NzA2OTE2NDA=",
         "施工前照片": "https://i.ibb.co/v4whtbpj/113-071-7.jpg",
@@ -3038,8 +3039,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          120.39031903518573,
-          23.09886344921317
+          120.39031904,
+          23.09886345
         ]
       },
       "properties": {
@@ -3051,7 +3052,7 @@
         "搶修類型": "樹木災害-倒竹鋸除",
         "案件狀態": "已完工",
         "決標金額": 111791,
-        "施工廠商": " 森府土木包工有限公司",
+        "施工廠商": "森府土木包工有限公司",
         "監造廠商": "公所自辦",
         "採購網址": "https://web.pcc.gov.tw/tps/atm/AtmAwardWithoutSso/QueryAtmAwardDetail?pkAtmMain=NzA2OTE2NDA=",
         "施工前照片": "https://i.ibb.co/hxLgrYY9/113-071-8.jpg",
@@ -3063,8 +3064,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          120.37749348759509,
-          23.08587303346575
+          120.37749349,
+          23.08587303
         ]
       },
       "properties": {
@@ -3076,7 +3077,7 @@
         "搶修類型": "樹木災害-倒竹鋸除",
         "案件狀態": "已完工",
         "決標金額": 111791,
-        "施工廠商": " 森府土木包工有限公司",
+        "施工廠商": "森府土木包工有限公司",
         "監造廠商": "公所自辦",
         "採購網址": "https://web.pcc.gov.tw/tps/atm/AtmAwardWithoutSso/QueryAtmAwardDetail?pkAtmMain=NzA2OTE2NDA=",
         "施工前照片": "https://i.ibb.co/v46RBQKZ/113-071-9.jpg,https://i.ibb.co/0yPbY1K0/113-071-9-91-1.jpg",
@@ -3088,8 +3089,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          120.3467129089148,
-          23.08693167111282
+          120.34671291,
+          23.08693167
         ]
       },
       "properties": {
@@ -3101,7 +3102,7 @@
         "搶修類型": "排水溝-清淤",
         "案件狀態": "已完工",
         "決標金額": 111791,
-        "施工廠商": " 森府土木包工有限公司",
+        "施工廠商": "森府土木包工有限公司",
         "監造廠商": "公所自辦",
         "採購網址": "https://web.pcc.gov.tw/tps/atm/AtmAwardWithoutSso/QueryAtmAwardDetail?pkAtmMain=NzA2OTE2NDA=",
         "施工前照片": "https://i.ibb.co/9mcCpgyX/113-071-10.jpg",
@@ -3113,8 +3114,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          120.38579277647328,
-          23.087431644061443
+          120.38579278,
+          23.08743164
         ]
       },
       "properties": {
@@ -3126,7 +3127,7 @@
         "搶修類型": "路面易滑-積土清除",
         "案件狀態": "已完工",
         "決標金額": 111791,
-        "施工廠商": " 森府土木包工有限公司",
+        "施工廠商": "森府土木包工有限公司",
         "監造廠商": "公所自辦",
         "採購網址": "https://web.pcc.gov.tw/tps/atm/AtmAwardWithoutSso/QueryAtmAwardDetail?pkAtmMain=NzA2OTE2NDA=",
         "施工前照片": "https://i.ibb.co/b59S0cCT/113-071-11.jpg,https://i.ibb.co/5W6nK8cx/113-071-11-78-1-1.jpg,https://i.ibb.co/chJgY5md/113-071-11-2.jpg,https://i.ibb.co/hR9Y1qvv/113-071-11-2-78-1-2.jpg,https://i.ibb.co/NgBQB29m/113-071-11-3.jpg,https://i.ibb.co/r2qtm1pL/113-071-11-3-78-1-3.jpg",
@@ -3138,8 +3139,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          120.3990784383909,
-          23.09595316391448
+          120.39907844,
+          23.09595316
         ]
       },
       "properties": {
@@ -3151,7 +3152,7 @@
         "搶修類型": "路面易滑-積土清除",
         "案件狀態": "已完工",
         "決標金額": 111791,
-        "施工廠商": " 森府土木包工有限公司",
+        "施工廠商": "森府土木包工有限公司",
         "監造廠商": "公所自辦",
         "採購網址": "https://web.pcc.gov.tw/tps/atm/AtmAwardWithoutSso/QueryAtmAwardDetail?pkAtmMain=NzA2OTE2NDA=",
         "施工前照片": "https://i.ibb.co/LhPSzr38/113-071-12.jpg",
@@ -3163,8 +3164,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          120.37695588129401,
-          23.096625953830277
+          120.37695588,
+          23.09662595
         ]
       },
       "properties": {
@@ -3176,7 +3177,7 @@
         "搶修類型": "樹木災害-倒竹鋸除",
         "案件狀態": "已完工",
         "決標金額": 111396,
-        "施工廠商": " 森府土木包工有限公司",
+        "施工廠商": "森府土木包工有限公司",
         "監造廠商": "公所自辦",
         "採購網址": "https://web.pcc.gov.tw/tps/atm/AtmAwardWithoutSso/QueryAtmAwardDetail?pkAtmMain=NzA2OTE2NDA=",
         "施工前照片": "https://i.ibb.co/3ymRchJf/113-072-1.jpg",
@@ -3188,8 +3189,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          120.3866101643738,
-          23.08583646186267
+          120.38661016,
+          23.08583646
         ]
       },
       "properties": {
@@ -3201,7 +3202,7 @@
         "搶修類型": "樹木災害-倒竹鋸除",
         "案件狀態": "已完工",
         "決標金額": 111396,
-        "施工廠商": " 森府土木包工有限公司",
+        "施工廠商": "森府土木包工有限公司",
         "監造廠商": "公所自辦",
         "採購網址": "https://web.pcc.gov.tw/tps/atm/AtmAwardWithoutSso/QueryAtmAwardDetail?pkAtmMain=NzA2OTE2NDA=",
         "施工前照片": "https://i.ibb.co/0R9XJWBq/113-072-2.jpg,https://i.ibb.co/jPQh8G7w/113-072-2.jpg",
@@ -3213,8 +3214,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          120.38723518893296,
-          23.08360840892281
+          120.38723519,
+          23.08360841
         ]
       },
       "properties": {
@@ -3226,7 +3227,7 @@
         "搶修類型": "樹木災害-倒樹鋸除",
         "案件狀態": "已完工",
         "決標金額": 111396,
-        "施工廠商": " 森府土木包工有限公司",
+        "施工廠商": "森府土木包工有限公司",
         "監造廠商": "公所自辦",
         "採購網址": "https://web.pcc.gov.tw/tps/atm/AtmAwardWithoutSso/QueryAtmAwardDetail?pkAtmMain=NzA2OTE2NDA=",
         "施工前照片": "https://i.ibb.co/HfdrZbPc/113-072-3.jpg",
@@ -3238,8 +3239,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          120.36617214500986,
-          23.096050244751765
+          120.36617215,
+          23.09605024
         ]
       },
       "properties": {
@@ -3251,7 +3252,7 @@
         "搶修類型": "樹木災害-倒樹鋸除",
         "案件狀態": "已完工",
         "決標金額": 111396,
-        "施工廠商": " 森府土木包工有限公司",
+        "施工廠商": "森府土木包工有限公司",
         "監造廠商": "公所自辦",
         "採購網址": "https://web.pcc.gov.tw/tps/atm/AtmAwardWithoutSso/QueryAtmAwardDetail?pkAtmMain=NzA2OTE2NDA=",
         "施工前照片": "https://i.ibb.co/bM8yK257/113-072-4.jpg,https://i.ibb.co/fGDTGbv3/113-072-4-80-5.jpg",
@@ -3263,8 +3264,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          120.37713459458438,
-          23.085383984044455
+          120.37713459,
+          23.08538398
         ]
       },
       "properties": {
@@ -3276,7 +3277,7 @@
         "搶修類型": "樹木災害-倒樹鋸除",
         "案件狀態": "已完工",
         "決標金額": 111396,
-        "施工廠商": " 森府土木包工有限公司",
+        "施工廠商": "森府土木包工有限公司",
         "監造廠商": "公所自辦",
         "採購網址": "https://web.pcc.gov.tw/tps/atm/AtmAwardWithoutSso/QueryAtmAwardDetail?pkAtmMain=NzA2OTE2NDA=",
         "施工前照片": "https://i.ibb.co/0yqdVQXk/113-072-5.jpg",
@@ -3288,8 +3289,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          120.38591494723401,
-          23.08847060076964
+          120.38591495,
+          23.0884706
         ]
       },
       "properties": {
@@ -3301,7 +3302,7 @@
         "搶修類型": "路面易滑-積土清除",
         "案件狀態": "已完工",
         "決標金額": 111396,
-        "施工廠商": " 森府土木包工有限公司",
+        "施工廠商": "森府土木包工有限公司",
         "監造廠商": "公所自辦",
         "採購網址": "https://web.pcc.gov.tw/tps/atm/AtmAwardWithoutSso/QueryAtmAwardDetail?pkAtmMain=NzA2OTE2NDA=",
         "施工前照片": "https://i.ibb.co/tpc2Zrs7/113-072-6.jpg",
@@ -3313,8 +3314,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          120.39776691927034,
-          23.092354114528245
+          120.39776692,
+          23.09235411
         ]
       },
       "properties": {
@@ -3326,7 +3327,7 @@
         "搶修類型": "樹木災害-倒竹鋸除",
         "案件狀態": "已完工",
         "決標金額": 111396,
-        "施工廠商": " 森府土木包工有限公司",
+        "施工廠商": "森府土木包工有限公司",
         "監造廠商": "公所自辦",
         "採購網址": "https://web.pcc.gov.tw/tps/atm/AtmAwardWithoutSso/QueryAtmAwardDetail?pkAtmMain=NzA2OTE2NDA=",
         "施工前照片": "https://i.ibb.co/qMNy17fc/113-072-7-1.jpg,https://i.ibb.co/gn7c0fP/113-072-7-2.jpg",
@@ -3338,8 +3339,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          120.38186068894689,
-          23.095633844574703
+          120.38186069,
+          23.09563384
         ]
       },
       "properties": {
@@ -3351,7 +3352,7 @@
         "搶修類型": "樹木災害-倒竹鋸除",
         "案件狀態": "已完工",
         "決標金額": 111396,
-        "施工廠商": " 森府土木包工有限公司",
+        "施工廠商": "森府土木包工有限公司",
         "監造廠商": "公所自辦",
         "採購網址": "https://web.pcc.gov.tw/tps/atm/AtmAwardWithoutSso/QueryAtmAwardDetail?pkAtmMain=NzA2OTE2NDA=",
         "施工前照片": "https://i.ibb.co/G4zd8SF8/113-072-8.jpg",
@@ -3363,8 +3364,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          120.33552713085565,
-          23.10280525588687
+          120.33552713,
+          23.10280525
         ]
       },
       "properties": {
@@ -3376,7 +3377,7 @@
         "搶修類型": "看板移除",
         "案件狀態": "已完工",
         "決標金額": 55504,
-        "施工廠商": " 森府土木包工有限公司",
+        "施工廠商": "森府土木包工有限公司",
         "監造廠商": "公所自辦",
         "採購網址": "https://web.pcc.gov.tw/tps/atm/AtmAwardWithoutSso/QueryAtmAwardDetail?pkAtmMain=NzA2OTE2NDA=",
         "施工前照片": "https://i.ibb.co/1YFwTDZ2/113-073-1.jpg",
@@ -3388,8 +3389,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          120.35913864953012,
-          23.09921855348355
+          120.35913865,
+          23.09921855
         ]
       },
       "properties": {
@@ -3401,7 +3402,7 @@
         "搶修類型": "N/A",
         "案件狀態": "已完工",
         "決標金額": 55504,
-        "施工廠商": " 森府土木包工有限公司",
+        "施工廠商": "森府土木包工有限公司",
         "監造廠商": "公所自辦",
         "採購網址": "https://web.pcc.gov.tw/tps/atm/AtmAwardWithoutSso/QueryAtmAwardDetail?pkAtmMain=NzA2OTE2NDA=",
         "施工前照片": null,
@@ -3413,8 +3414,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          120.33432624801858,
-          23.12263950941092
+          120.33432625,
+          23.12263951
         ]
       },
       "properties": {
@@ -3426,7 +3427,7 @@
         "搶修類型": "樹木災害-倒樹鋸除",
         "案件狀態": "已完工",
         "決標金額": 55504,
-        "施工廠商": " 森府土木包工有限公司",
+        "施工廠商": "森府土木包工有限公司",
         "監造廠商": "公所自辦",
         "採購網址": "https://web.pcc.gov.tw/tps/atm/AtmAwardWithoutSso/QueryAtmAwardDetail?pkAtmMain=NzA2OTE2NDA=",
         "施工前照片": null,
@@ -3438,8 +3439,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          120.3361358905172,
-          23.110031971811033
+          120.33613589,
+          23.11003197
         ]
       },
       "properties": {
@@ -3451,7 +3452,7 @@
         "搶修類型": "N/A",
         "案件狀態": "已完工",
         "決標金額": 55504,
-        "施工廠商": " 森府土木包工有限公司",
+        "施工廠商": "森府土木包工有限公司",
         "監造廠商": "公所自辦",
         "採購網址": "https://web.pcc.gov.tw/tps/atm/AtmAwardWithoutSso/QueryAtmAwardDetail?pkAtmMain=NzA2OTE2NDA=",
         "施工前照片": "https://i.ibb.co/vCPCH1kb/113-073-3.jpg,https://i.ibb.co/4wqhrMVD/113-073-3-90-4.jpg",
@@ -3463,8 +3464,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          120.3880749170961,
-          23.081381184423527
+          120.38807492,
+          23.08138118
         ]
       },
       "properties": {
@@ -3476,7 +3477,7 @@
         "搶修類型": "路面易滑-積土清除",
         "案件狀態": "已完工",
         "決標金額": 55504,
-        "施工廠商": " 森府土木包工有限公司",
+        "施工廠商": "森府土木包工有限公司",
         "監造廠商": "公所自辦",
         "採購網址": "https://web.pcc.gov.tw/tps/atm/AtmAwardWithoutSso/QueryAtmAwardDetail?pkAtmMain=NzA2OTE2NDA=",
         "施工前照片": "https://i.ibb.co/bqq1Ns5/113-073-5.jpg",
@@ -3488,8 +3489,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          120.35261744202047,
-          23.087082408710906
+          120.35261744,
+          23.08708241
         ]
       },
       "properties": {
@@ -3501,7 +3502,7 @@
         "搶修類型": "路面易滑-積土清除",
         "案件狀態": "已完工",
         "決標金額": 127930,
-        "施工廠商": " 森府土木包工有限公司",
+        "施工廠商": "森府土木包工有限公司",
         "監造廠商": "公所自辦",
         "採購網址": "https://web.pcc.gov.tw/tps/atm/AtmAwardWithoutSso/QueryAtmAwardDetail?pkAtmMain=NzA2OTE2NDA=",
         "施工前照片": "https://i.ibb.co/8p4WWCh/113-074-1.jpg",
@@ -3513,8 +3514,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          120.37158271142741,
-          23.097561864156123
+          120.37158271,
+          23.09756186
         ]
       },
       "properties": {
@@ -3526,7 +3527,7 @@
         "搶修類型": "路面易滑-積土清除",
         "案件狀態": "已完工",
         "決標金額": 127930,
-        "施工廠商": " 森府土木包工有限公司",
+        "施工廠商": "森府土木包工有限公司",
         "監造廠商": "公所自辦",
         "採購網址": "https://web.pcc.gov.tw/tps/atm/AtmAwardWithoutSso/QueryAtmAwardDetail?pkAtmMain=NzA2OTE2NDA=",
         "施工前照片": "https://i.ibb.co/G4djsfHy/113-074-2.jpg",
@@ -3538,8 +3539,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          120.38127435455159,
-          23.09790717326573
+          120.38127435,
+          23.09790717
         ]
       },
       "properties": {
@@ -3551,7 +3552,7 @@
         "搶修類型": "路面修復-路緣坑洞修補",
         "案件狀態": "已完工",
         "決標金額": 127930,
-        "施工廠商": " 森府土木包工有限公司",
+        "施工廠商": "森府土木包工有限公司",
         "監造廠商": "公所自辦",
         "採購網址": "https://web.pcc.gov.tw/tps/atm/AtmAwardWithoutSso/QueryAtmAwardDetail?pkAtmMain=NzA2OTE2NDA=",
         "施工前照片": "https://i.ibb.co/XZktSXvm/113-074-3-1.jpg,https://i.ibb.co/vxgLQ7Zp/113-074-3-2.jpg",
@@ -3563,8 +3564,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          120.38970878522149,
-          23.104297310128644
+          120.38970879,
+          23.10429731
         ]
       },
       "properties": {
@@ -3576,7 +3577,7 @@
         "搶修類型": "排水溝-清淤",
         "案件狀態": "已完工",
         "決標金額": 127930,
-        "施工廠商": " 森府土木包工有限公司",
+        "施工廠商": "森府土木包工有限公司",
         "監造廠商": "公所自辦",
         "採購網址": "https://web.pcc.gov.tw/tps/atm/AtmAwardWithoutSso/QueryAtmAwardDetail?pkAtmMain=NzA2OTE2NDA=",
         "施工前照片": "https://i.ibb.co/MDD7MSxk/113-074-4-1.jpg,https://i.ibb.co/1YXZghk0/113-074-4-2.jpg,https://i.ibb.co/Xkjs3z6g/113-074-4-3.jpg,https://i.ibb.co/zWxKKzBG/113-074-4-4.jpg",
@@ -3588,8 +3589,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          120.38813614474934,
-          23.08941837113001
+          120.38813614,
+          23.08941837
         ]
       },
       "properties": {
@@ -3601,7 +3602,7 @@
         "搶修類型": "樹木災害-倒竹鋸除",
         "案件狀態": "已完工",
         "決標金額": 110316,
-        "施工廠商": " 森府土木包工有限公司",
+        "施工廠商": "森府土木包工有限公司",
         "監造廠商": "公所自辦",
         "採購網址": "https://web.pcc.gov.tw/tps/atm/AtmAwardWithoutSso/QueryAtmAwardDetail?pkAtmMain=NzA2OTE2NDA=",
         "施工前照片": "https://i.ibb.co/vCfpYj9C/113-075-1-1.jpg,https://i.ibb.co/vxfp5jsh/113-075-1-2.jpg,https://i.ibb.co/Mkgy47TQ/113-075-1-3.jpg,https://i.ibb.co/jkDm2qMh/113-075.jpg",
@@ -3613,8 +3614,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          120.3733843459833,
-          23.085847753401175
+          120.37338435,
+          23.08584775
         ]
       },
       "properties": {
@@ -3626,7 +3627,7 @@
         "搶修類型": "N/A",
         "案件狀態": "已完工",
         "決標金額": 110316,
-        "施工廠商": " 森府土木包工有限公司",
+        "施工廠商": "森府土木包工有限公司",
         "監造廠商": "公所自辦",
         "採購網址": "https://web.pcc.gov.tw/tps/atm/AtmAwardWithoutSso/QueryAtmAwardDetail?pkAtmMain=NzA2OTE2NDA=",
         "施工前照片": null,
@@ -3638,8 +3639,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          120.35208829193616,
-          23.09158632467163
+          120.35208829,
+          23.09158632
         ]
       },
       "properties": {
@@ -3651,7 +3652,7 @@
         "搶修類型": "樹木災害-倒樹鋸除",
         "案件狀態": "已完工",
         "決標金額": 110316,
-        "施工廠商": " 森府土木包工有限公司",
+        "施工廠商": "森府土木包工有限公司",
         "監造廠商": "公所自辦",
         "採購網址": "https://web.pcc.gov.tw/tps/atm/AtmAwardWithoutSso/QueryAtmAwardDetail?pkAtmMain=NzA2OTE2NDA=",
         "施工前照片": "https://i.ibb.co/zVzBbxFc/113-075-3-1.jpg,https://i.ibb.co/Q30yY2XT/113-075-3-2.jpg,https://i.ibb.co/vt7zvRY/113-075-3-3.jpg",
@@ -3663,8 +3664,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          120.38859089287662,
-          23.094621569934144
+          120.38859089,
+          23.09462157
         ]
       },
       "properties": {
@@ -3676,7 +3677,7 @@
         "搶修類型": "路面修復-路緣坑洞修補",
         "案件狀態": "已完工",
         "決標金額": 110316,
-        "施工廠商": " 森府土木包工有限公司",
+        "施工廠商": "森府土木包工有限公司",
         "監造廠商": "公所自辦",
         "採購網址": "https://web.pcc.gov.tw/tps/atm/AtmAwardWithoutSso/QueryAtmAwardDetail?pkAtmMain=NzA2OTE2NDA=",
         "施工前照片": "https://i.ibb.co/k6rDQQP4/113-075-4-1.jpg,https://i.ibb.co/gFfJgvg9/113-075-4-2.jpg",
@@ -3688,8 +3689,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          120.36341248759338,
-          23.101664978490096
+          120.36341249,
+          23.10166498
         ]
       },
       "properties": {
@@ -3701,7 +3702,7 @@
         "搶修類型": "樹木災害-倒樹鋸除",
         "案件狀態": "已完工",
         "決標金額": 65541,
-        "施工廠商": " 森府土木包工有限公司",
+        "施工廠商": "森府土木包工有限公司",
         "監造廠商": "公所自辦",
         "採購網址": "https://web.pcc.gov.tw/tps/atm/AtmAwardWithoutSso/QueryAtmAwardDetail?pkAtmMain=NzA2OTE2NDA=",
         "施工前照片": "https://i.ibb.co/GfnPBBMG/113-076-1.jpg",
@@ -3713,8 +3714,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          120.35825331615715,
-          23.098591871107526
+          120.35825332,
+          23.09859187
         ]
       },
       "properties": {
@@ -3726,7 +3727,7 @@
         "搶修類型": "樹木災害-倒樹鋸除",
         "案件狀態": "已完工",
         "決標金額": 65541,
-        "施工廠商": " 森府土木包工有限公司",
+        "施工廠商": "森府土木包工有限公司",
         "監造廠商": "公所自辦",
         "採購網址": "https://web.pcc.gov.tw/tps/atm/AtmAwardWithoutSso/QueryAtmAwardDetail?pkAtmMain=NzA2OTE2NDA=",
         "施工前照片": "https://i.ibb.co/0j232pwc/113-076-2.jpg",
@@ -3738,8 +3739,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          120.374863159138,
-          23.097439434206493
+          120.37486316,
+          23.09743943
         ]
       },
       "properties": {
@@ -3751,7 +3752,7 @@
         "搶修類型": "樹木災害-倒樹鋸除",
         "案件狀態": "已完工",
         "決標金額": 65541,
-        "施工廠商": " 森府土木包工有限公司",
+        "施工廠商": "森府土木包工有限公司",
         "監造廠商": "公所自辦",
         "採購網址": "https://web.pcc.gov.tw/tps/atm/AtmAwardWithoutSso/QueryAtmAwardDetail?pkAtmMain=NzA2OTE2NDA=",
         "施工前照片": "https://i.ibb.co/B5R7gGwp/113-076-3.jpg",
@@ -3763,8 +3764,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          120.3619124714739,
-          23.103031516979907
+          120.36191247,
+          23.10303152
         ]
       },
       "properties": {
@@ -3776,7 +3777,7 @@
         "搶修類型": "樹木災害-倒竹鋸除",
         "案件狀態": "已完工",
         "決標金額": 65541,
-        "施工廠商": " 森府土木包工有限公司",
+        "施工廠商": "森府土木包工有限公司",
         "監造廠商": "公所自辦",
         "採購網址": "https://web.pcc.gov.tw/tps/atm/AtmAwardWithoutSso/QueryAtmAwardDetail?pkAtmMain=NzA2OTE2NDA=",
         "施工前照片": "https://i.ibb.co/0wwNybd/113-076-4.jpg",
@@ -3788,8 +3789,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          120.38127435455159,
-          23.09790717326573
+          120.38127435,
+          23.09790717
         ]
       },
       "properties": {
@@ -3801,7 +3802,7 @@
         "搶修類型": "N/A",
         "案件狀態": "已完工",
         "決標金額": 65541,
-        "施工廠商": " 森府土木包工有限公司",
+        "施工廠商": "森府土木包工有限公司",
         "監造廠商": "公所自辦",
         "採購網址": "https://web.pcc.gov.tw/tps/atm/AtmAwardWithoutSso/QueryAtmAwardDetail?pkAtmMain=NzA2OTE2NDA=",
         "施工前照片": null,
@@ -3813,8 +3814,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          120.38859089287662,
-          23.094621569934144
+          120.38859089,
+          23.09462157
         ]
       },
       "properties": {
@@ -3826,7 +3827,7 @@
         "搶修類型": "N/A",
         "案件狀態": "已完工",
         "決標金額": 65541,
-        "施工廠商": " 森府土木包工有限公司",
+        "施工廠商": "森府土木包工有限公司",
         "監造廠商": "公所自辦",
         "採購網址": "https://web.pcc.gov.tw/tps/atm/AtmAwardWithoutSso/QueryAtmAwardDetail?pkAtmMain=NzA2OTE2NDA=",
         "施工前照片": null,
@@ -3838,8 +3839,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          120.35656269052521,
-          23.105131901727596
+          120.35656269,
+          23.1051319
         ]
       },
       "properties": {
@@ -3851,7 +3852,7 @@
         "搶修類型": "樹木災害-危樹鋸除",
         "案件狀態": "已完工",
         "決標金額": 114254,
-        "施工廠商": " 森府土木包工有限公司",
+        "施工廠商": "森府土木包工有限公司",
         "監造廠商": "公所自辦",
         "採購網址": "https://web.pcc.gov.tw/tps/atm/AtmAwardWithoutSso/QueryAtmAwardDetail?pkAtmMain=NzA2OTE2NDA=",
         "施工前照片": "https://i.ibb.co/qMMXWVtq/113-077-1.jpg,https://i.ibb.co/nNnvMBX5/113-077-1.jpg",
@@ -3863,8 +3864,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          120.39017200129793,
-          23.098998335311453
+          120.390172,
+          23.09899833
         ]
       },
       "properties": {
@@ -3876,7 +3877,7 @@
         "搶修類型": "路面修復-路緣掏空修補",
         "案件狀態": "已完工",
         "決標金額": 114254,
-        "施工廠商": " 森府土木包工有限公司",
+        "施工廠商": "森府土木包工有限公司",
         "監造廠商": "公所自辦",
         "採購網址": "https://web.pcc.gov.tw/tps/atm/AtmAwardWithoutSso/QueryAtmAwardDetail?pkAtmMain=NzA2OTE2NDA=",
         "施工前照片": "https://i.ibb.co/MkVbk8ZG/113-077-2.jpg",
@@ -3888,8 +3889,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          120.38579277647328,
-          23.087431644061443
+          120.38579278,
+          23.08743164
         ]
       },
       "properties": {
@@ -3901,7 +3902,7 @@
         "搶修類型": "N/A",
         "案件狀態": "已完工",
         "決標金額": 120650,
-        "施工廠商": " 森府土木包工有限公司",
+        "施工廠商": "森府土木包工有限公司",
         "監造廠商": "公所自辦",
         "採購網址": "https://web.pcc.gov.tw/tps/atm/AtmAwardWithoutSso/QueryAtmAwardDetail?pkAtmMain=NzA2OTE2NDA=",
         "施工前照片": null,
@@ -3913,8 +3914,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          120.38638587668949,
-          23.08579043922422
+          120.38638588,
+          23.08579044
         ]
       },
       "properties": {
@@ -3926,7 +3927,7 @@
         "搶修類型": "路面修復-路緣掏空修補",
         "案件狀態": "已完工",
         "決標金額": 120650,
-        "施工廠商": " 森府土木包工有限公司",
+        "施工廠商": "森府土木包工有限公司",
         "監造廠商": "公所自辦",
         "採購網址": "https://web.pcc.gov.tw/tps/atm/AtmAwardWithoutSso/QueryAtmAwardDetail?pkAtmMain=NzA2OTE2NDA=",
         "施工前照片": "https://i.ibb.co/k2F3hVsz/113-078-2.jpg",
@@ -3938,8 +3939,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          120.38356932248085,
-          23.086989527873502
+          120.38356932,
+          23.08698953
         ]
       },
       "properties": {
@@ -3951,7 +3952,7 @@
         "搶修類型": "路面易滑-積土清除",
         "案件狀態": "已完工",
         "決標金額": 120650,
-        "施工廠商": " 森府土木包工有限公司",
+        "施工廠商": "森府土木包工有限公司",
         "監造廠商": "公所自辦",
         "採購網址": "https://web.pcc.gov.tw/tps/atm/AtmAwardWithoutSso/QueryAtmAwardDetail?pkAtmMain=NzA2OTE2NDA=",
         "施工前照片": "https://i.ibb.co/LzNPgdgM/113-078-3-1.jpg,https://i.ibb.co/Nd321VZ1/113-078-3-2.jpg",
@@ -3963,8 +3964,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          120.38961460895418,
-          23.0905709378444
+          120.38961461,
+          23.09057094
         ]
       },
       "properties": {
@@ -3976,7 +3977,7 @@
         "搶修類型": "路面修復-路緣掏空修補",
         "案件狀態": "已完工",
         "決標金額": 120650,
-        "施工廠商": " 森府土木包工有限公司",
+        "施工廠商": "森府土木包工有限公司",
         "監造廠商": "公所自辦",
         "採購網址": "https://web.pcc.gov.tw/tps/atm/AtmAwardWithoutSso/QueryAtmAwardDetail?pkAtmMain=NzA2OTE2NDA=",
         "施工前照片": "https://i.ibb.co/C5mWdXrm/113-078-4-1.jpg,https://i.ibb.co/qYbmH2V4/113-078-4-2.jpg,https://i.ibb.co/XfsRL66B/113-078-4-3.jpg",
@@ -3988,8 +3989,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          120.38397856924212,
-          23.08714463937118
+          120.38397857,
+          23.08714464
         ]
       },
       "properties": {
@@ -4001,7 +4002,7 @@
         "搶修類型": "N/A",
         "案件狀態": "已完工",
         "決標金額": 120650,
-        "施工廠商": " 森府土木包工有限公司",
+        "施工廠商": "森府土木包工有限公司",
         "監造廠商": "公所自辦",
         "採購網址": "https://web.pcc.gov.tw/tps/atm/AtmAwardWithoutSso/QueryAtmAwardDetail?pkAtmMain=NzA2OTE2NDA=",
         "施工前照片": null,
@@ -4013,8 +4014,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          120.37349698166055,
-          23.09523966770502
+          120.37349698,
+          23.09523967
         ]
       },
       "properties": {
@@ -4026,7 +4027,7 @@
         "搶修類型": "樹木災害-危竹鋸除",
         "案件狀態": "已完工",
         "決標金額": 120650,
-        "施工廠商": " 森府土木包工有限公司",
+        "施工廠商": "森府土木包工有限公司",
         "監造廠商": "公所自辦",
         "採購網址": "https://web.pcc.gov.tw/tps/atm/AtmAwardWithoutSso/QueryAtmAwardDetail?pkAtmMain=NzA2OTE2NDA=",
         "施工前照片": "https://i.ibb.co/9mJtYSJ9/113-078-6.jpg",
@@ -4038,8 +4039,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          120.36479118454277,
-          23.094952035549905
+          120.36479118,
+          23.09495203
         ]
       },
       "properties": {
@@ -4051,7 +4052,7 @@
         "搶修類型": "N/A",
         "案件狀態": "已完工",
         "決標金額": 149087,
-        "施工廠商": " 森府土木包工有限公司",
+        "施工廠商": "森府土木包工有限公司",
         "監造廠商": "公所自辦",
         "採購網址": "https://web.pcc.gov.tw/tps/atm/AtmAwardWithoutSso/QueryAtmAwardDetail?pkAtmMain=NzA2OTE2NDA=",
         "施工前照片": "https://i.ibb.co/BVt80YBk/113-079-2-184.jpg",
@@ -4063,8 +4064,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          120.36572617964146,
-          23.09539827633315
+          120.36572618,
+          23.09539828
         ]
       },
       "properties": {
@@ -4076,7 +4077,7 @@
         "搶修類型": "N/A",
         "案件狀態": "已完工",
         "決標金額": 149087,
-        "施工廠商": " 森府土木包工有限公司",
+        "施工廠商": "森府土木包工有限公司",
         "監造廠商": "公所自辦",
         "採購網址": "https://web.pcc.gov.tw/tps/atm/AtmAwardWithoutSso/QueryAtmAwardDetail?pkAtmMain=NzA2OTE2NDA=",
         "施工前照片": null,
@@ -4088,8 +4089,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          120.37063724053422,
-          23.093070064432798
+          120.37063724,
+          23.09307006
         ]
       },
       "properties": {
@@ -4101,7 +4102,7 @@
         "搶修類型": "N/A",
         "案件狀態": "已完工",
         "決標金額": 149087,
-        "施工廠商": " 森府土木包工有限公司",
+        "施工廠商": "森府土木包工有限公司",
         "監造廠商": "公所自辦",
         "採購網址": "https://web.pcc.gov.tw/tps/atm/AtmAwardWithoutSso/QueryAtmAwardDetail?pkAtmMain=NzA2OTE2NDA=",
         "施工前照片": "https://i.ibb.co/4ZNLHnK5/113-079-2.jpg",
@@ -4113,8 +4114,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          120.38326595595719,
-          23.089300092988967
+          120.38326596,
+          23.08930009
         ]
       },
       "properties": {
@@ -4126,7 +4127,7 @@
         "搶修類型": "路面易滑-積土清除",
         "案件狀態": "已完工",
         "決標金額": 138164,
-        "施工廠商": " 森府土木包工有限公司",
+        "施工廠商": "森府土木包工有限公司",
         "監造廠商": "公所自辦",
         "採購網址": "https://web.pcc.gov.tw/tps/atm/AtmAwardWithoutSso/QueryAtmAwardDetail?pkAtmMain=NzA2OTE2NDA=",
         "施工前照片": "https://i.ibb.co/zH70NrYb/113-080-1.jpg",
@@ -4138,8 +4139,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          120.38559534674422,
-          23.087918510935936
+          120.38559535,
+          23.08791851
         ]
       },
       "properties": {
@@ -4151,7 +4152,7 @@
         "搶修類型": "N/A",
         "案件狀態": "已完工",
         "決標金額": 138164,
-        "施工廠商": " 森府土木包工有限公司",
+        "施工廠商": "森府土木包工有限公司",
         "監造廠商": "公所自辦",
         "採購網址": "https://web.pcc.gov.tw/tps/atm/AtmAwardWithoutSso/QueryAtmAwardDetail?pkAtmMain=NzA2OTE2NDA=",
         "施工前照片": null,
@@ -4163,8 +4164,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          120.39017200129793,
-          23.098998335311453
+          120.390172,
+          23.09899833
         ]
       },
       "properties": {
@@ -4176,7 +4177,7 @@
         "搶修類型": "N/A",
         "案件狀態": "已完工",
         "決標金額": 138164,
-        "施工廠商": " 森府土木包工有限公司",
+        "施工廠商": "森府土木包工有限公司",
         "監造廠商": "公所自辦",
         "採購網址": "https://web.pcc.gov.tw/tps/atm/AtmAwardWithoutSso/QueryAtmAwardDetail?pkAtmMain=NzA2OTE2NDA=",
         "施工前照片": null,
@@ -4188,8 +4189,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          120.38861098726355,
-          23.09449522395836
+          120.38861099,
+          23.09449522
         ]
       },
       "properties": {
@@ -4201,7 +4202,7 @@
         "搶修類型": "路面修復-路緣坑洞修補",
         "案件狀態": "已完工",
         "決標金額": 138164,
-        "施工廠商": " 森府土木包工有限公司",
+        "施工廠商": "森府土木包工有限公司",
         "監造廠商": "公所自辦",
         "採購網址": "https://web.pcc.gov.tw/tps/atm/AtmAwardWithoutSso/QueryAtmAwardDetail?pkAtmMain=NzA2OTE2NDA=",
         "施工前照片": "https://i.ibb.co/KjKfbQjf/113-080-4.jpg",
@@ -4213,8 +4214,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          120.36617214500986,
-          23.096050244751765
+          120.36617215,
+          23.09605024
         ]
       },
       "properties": {
@@ -4226,7 +4227,7 @@
         "搶修類型": "N/A",
         "案件狀態": "已完工",
         "決標金額": 138164,
-        "施工廠商": " 森府土木包工有限公司",
+        "施工廠商": "森府土木包工有限公司",
         "監造廠商": "公所自辦",
         "採購網址": "https://web.pcc.gov.tw/tps/atm/AtmAwardWithoutSso/QueryAtmAwardDetail?pkAtmMain=NzA2OTE2NDA=",
         "施工前照片": "https://i.ibb.co/Cph4VFRm/113-080.jpg",
@@ -4238,8 +4239,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          120.36071484111277,
-          23.09619078580795
+          120.36071484,
+          23.09619078
         ]
       },
       "properties": {
@@ -4251,7 +4252,7 @@
         "搶修類型": "N/A",
         "案件狀態": "已完工",
         "決標金額": 70560,
-        "施工廠商": " 森府土木包工有限公司",
+        "施工廠商": "森府土木包工有限公司",
         "監造廠商": "公所自辦",
         "採購網址": "https://web.pcc.gov.tw/tps/atm/AtmAwardWithoutSso/QueryAtmAwardDetail?pkAtmMain=NzA2OTE2NDA=",
         "施工前照片": null,
@@ -4263,8 +4264,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          120.40029958241837,
-          23.10673092686937
+          120.40029958,
+          23.10673093
         ]
       },
       "properties": {
@@ -4276,7 +4277,7 @@
         "搶修類型": "路面易滑-積土清除",
         "案件狀態": "已完工",
         "決標金額": 70560,
-        "施工廠商": " 森府土木包工有限公司",
+        "施工廠商": "森府土木包工有限公司",
         "監造廠商": "公所自辦",
         "採購網址": "https://web.pcc.gov.tw/tps/atm/AtmAwardWithoutSso/QueryAtmAwardDetail?pkAtmMain=NzA2OTE2NDA=",
         "施工前照片": "https://i.ibb.co/V04NDb3t/113-081-2.jpg",
@@ -4288,8 +4289,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          120.37514005677141,
-          23.090333719430777
+          120.37514006,
+          23.09033372
         ]
       },
       "properties": {
@@ -4301,7 +4302,7 @@
         "搶修類型": "路面易滑-泥濘清除",
         "案件狀態": "已完工",
         "決標金額": 70560,
-        "施工廠商": " 森府土木包工有限公司",
+        "施工廠商": "森府土木包工有限公司",
         "監造廠商": "公所自辦",
         "採購網址": "https://web.pcc.gov.tw/tps/atm/AtmAwardWithoutSso/QueryAtmAwardDetail?pkAtmMain=NzA2OTE2NDA=",
         "施工前照片": "https://i.ibb.co/bMQ3ZQWz/113-081-3.jpg",
@@ -4313,8 +4314,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          120.38240306326642,
-          23.08802345260125
+          120.38240306,
+          23.08802345
         ]
       },
       "properties": {
@@ -4326,7 +4327,7 @@
         "搶修類型": "路面修復-路緣坑洞修補",
         "案件狀態": "已完工",
         "決標金額": 91223,
-        "施工廠商": " 森府土木包工有限公司",
+        "施工廠商": "森府土木包工有限公司",
         "監造廠商": "公所自辦",
         "採購網址": "https://web.pcc.gov.tw/tps/atm/AtmAwardWithoutSso/QueryAtmAwardDetail?pkAtmMain=NzA2OTE2NDA=",
         "施工前照片": "https://i.ibb.co/3Y8Jx6fg/113-082-1.jpg",
@@ -4338,8 +4339,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          120.38404594730115,
-          23.087352598464
+          120.38404595,
+          23.0873526
         ]
       },
       "properties": {
@@ -4351,7 +4352,7 @@
         "搶修類型": "樹木災害-倒竹鋸除",
         "案件狀態": "已完工",
         "決標金額": 91223,
-        "施工廠商": " 森府土木包工有限公司",
+        "施工廠商": "森府土木包工有限公司",
         "監造廠商": "公所自辦",
         "採購網址": "https://web.pcc.gov.tw/tps/atm/AtmAwardWithoutSso/QueryAtmAwardDetail?pkAtmMain=NzA2OTE2NDA=",
         "施工前照片": "https://i.ibb.co/v62yVcSh/113-082-2.jpg",
@@ -4363,8 +4364,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          120.37893374251469,
-          23.088939964306803
+          120.37893374,
+          23.08893996
         ]
       },
       "properties": {
@@ -4376,7 +4377,7 @@
         "搶修類型": "樹木災害-倒樹鋸除",
         "案件狀態": "已完工",
         "決標金額": 91223,
-        "施工廠商": " 森府土木包工有限公司",
+        "施工廠商": "森府土木包工有限公司",
         "監造廠商": "公所自辦",
         "採購網址": "https://web.pcc.gov.tw/tps/atm/AtmAwardWithoutSso/QueryAtmAwardDetail?pkAtmMain=NzA2OTE2NDA=",
         "施工前照片": "https://i.ibb.co/Fk1d6XHk/113-082-3.jpg",
@@ -4388,8 +4389,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          120.38181112971996,
-          23.08726259388688
+          120.38181113,
+          23.08726259
         ]
       },
       "properties": {
@@ -4401,7 +4402,7 @@
         "搶修類型": "N/A",
         "案件狀態": "已完工",
         "決標金額": 91223,
-        "施工廠商": " 森府土木包工有限公司",
+        "施工廠商": "森府土木包工有限公司",
         "監造廠商": "公所自辦",
         "採購網址": "https://web.pcc.gov.tw/tps/atm/AtmAwardWithoutSso/QueryAtmAwardDetail?pkAtmMain=NzA2OTE2NDA=",
         "施工前照片": null,
@@ -4413,8 +4414,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          120.3671899733426,
-          23.080892534715396
+          120.36718997,
+          23.08089253
         ]
       },
       "properties": {
@@ -4426,7 +4427,7 @@
         "搶修類型": "N/A",
         "案件狀態": "已完工",
         "決標金額": 91223,
-        "施工廠商": " 森府土木包工有限公司",
+        "施工廠商": "森府土木包工有限公司",
         "監造廠商": "公所自辦",
         "採購網址": "https://web.pcc.gov.tw/tps/atm/AtmAwardWithoutSso/QueryAtmAwardDetail?pkAtmMain=NzA2OTE2NDA=",
         "施工前照片": null,
@@ -4438,8 +4439,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          120.36262769510758,
-          23.08385417537399
+          120.3626277,
+          23.08385417
         ]
       },
       "properties": {
@@ -4451,7 +4452,7 @@
         "搶修類型": "N/A",
         "案件狀態": "已完工",
         "決標金額": 91223,
-        "施工廠商": " 森府土木包工有限公司",
+        "施工廠商": "森府土木包工有限公司",
         "監造廠商": "公所自辦",
         "採購網址": "https://web.pcc.gov.tw/tps/atm/AtmAwardWithoutSso/QueryAtmAwardDetail?pkAtmMain=NzA2OTE2NDA=",
         "施工前照片": null,
@@ -4463,8 +4464,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          120.38638587668949,
-          23.08579043922422
+          120.38638588,
+          23.08579044
         ]
       },
       "properties": {
@@ -4476,7 +4477,7 @@
         "搶修類型": "N/A",
         "案件狀態": "已完工",
         "決標金額": 15253,
-        "施工廠商": " 森府土木包工有限公司",
+        "施工廠商": "森府土木包工有限公司",
         "監造廠商": "公所自辦",
         "採購網址": "https://web.pcc.gov.tw/tps/atm/AtmAwardWithoutSso/QueryAtmAwardDetail?pkAtmMain=NzA2OTE2NDA=",
         "施工前照片": null,
@@ -4488,8 +4489,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          120.38961460895418,
-          23.0905709378444
+          120.38961461,
+          23.09057094
         ]
       },
       "properties": {
@@ -4501,7 +4502,7 @@
         "搶修類型": "N/A",
         "案件狀態": "已完工",
         "決標金額": 15253,
-        "施工廠商": " 森府土木包工有限公司",
+        "施工廠商": "森府土木包工有限公司",
         "監造廠商": "公所自辦",
         "採購網址": "https://web.pcc.gov.tw/tps/atm/AtmAwardWithoutSso/QueryAtmAwardDetail?pkAtmMain=NzA2OTE2NDA=",
         "施工前照片": "https://i.ibb.co/4kNVmbs/113-083.jpg",
@@ -4513,8 +4514,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          120.37347842728987,
-          23.097135946740618
+          120.37347843,
+          23.09713595
         ]
       },
       "properties": {
@@ -4526,7 +4527,7 @@
         "搶修類型": "排水溝-清淤",
         "案件狀態": "已完工",
         "決標金額": 48811,
-        "施工廠商": " 森府土木包工有限公司",
+        "施工廠商": "森府土木包工有限公司",
         "監造廠商": "公所自辦",
         "採購網址": "https://web.pcc.gov.tw/tps/atm/AtmAwardWithoutSso/QueryAtmAwardDetail?pkAtmMain=NzA2OTE2NDA=",
         "施工前照片": "https://i.ibb.co/W4xsNjxh/113-084-1.jpg,https://i.ibb.co/MkspfHjZ/113-084-2.jpg",
@@ -4538,8 +4539,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          120.36071484111277,
-          23.09619078580795
+          120.36071484,
+          23.09619078
         ]
       },
       "properties": {
@@ -4551,7 +4552,7 @@
         "搶修類型": "N/A",
         "案件狀態": "已完工",
         "決標金額": 85617,
-        "施工廠商": " 森府土木包工有限公司",
+        "施工廠商": "森府土木包工有限公司",
         "監造廠商": "公所自辦",
         "採購網址": "https://web.pcc.gov.tw/tps/atm/AtmAwardWithoutSso/QueryAtmAwardDetail?pkAtmMain=NzA2OTE2NDA=",
         "施工前照片": null,
@@ -4563,8 +4564,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          120.37842496978283,
-          23.082833501184027
+          120.37842497,
+          23.0828335
         ]
       },
       "properties": {
@@ -4576,7 +4577,7 @@
         "搶修類型": "樹木災害-倒竹鋸除",
         "案件狀態": "已完工",
         "決標金額": 33262,
-        "施工廠商": " 森府土木包工有限公司",
+        "施工廠商": "森府土木包工有限公司",
         "監造廠商": "公所自辦",
         "採購網址": "https://web.pcc.gov.tw/tps/atm/AtmAwardWithoutSso/QueryAtmAwardDetail?pkAtmMain=NzA2OTE2NDA=",
         "施工前照片": "https://i.ibb.co/tTq1W3Fv/113-086.jpg,https://i.ibb.co/spPHrfwC/113-086.jpg",
@@ -4588,8 +4589,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          120.37958252997612,
-          23.081564783606336
+          120.37958253,
+          23.08156478
         ]
       },
       "properties": {
@@ -4601,7 +4602,7 @@
         "搶修類型": "樹木災害-倒竹鋸除",
         "案件狀態": "已完工",
         "決標金額": 20273,
-        "施工廠商": " 森府土木包工有限公司",
+        "施工廠商": "森府土木包工有限公司",
         "監造廠商": "公所自辦",
         "採購網址": "https://web.pcc.gov.tw/tps/atm/AtmAwardWithoutSso/QueryAtmAwardDetail?pkAtmMain=NzA2OTE2NDA=",
         "施工前照片": "https://i.ibb.co/4wWJcmsv/113-087.jpg",
@@ -4613,8 +4614,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          120.37242777264126,
-          23.08585298550639
+          120.37242777,
+          23.08585298
         ]
       },
       "properties": {
@@ -4626,7 +4627,7 @@
         "搶修類型": "路面易滑-積土清除",
         "案件狀態": "已完工",
         "決標金額": 14761,
-        "施工廠商": " 森府土木包工有限公司",
+        "施工廠商": "森府土木包工有限公司",
         "監造廠商": "公所自辦",
         "採購網址": "https://web.pcc.gov.tw/tps/atm/AtmAwardWithoutSso/QueryAtmAwardDetail?pkAtmMain=NzA2OTE2NDA=",
         "施工前照片": "https://i.ibb.co/MxvJRCDb/113-088.jpg",
@@ -4638,8 +4639,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          120.38383271037483,
-          23.099867715349536
+          120.38383271,
+          23.09986771
         ]
       },
       "properties": {
@@ -4651,7 +4652,7 @@
         "搶修類型": "N/A",
         "案件狀態": "已完工",
         "決標金額": 39364,
-        "施工廠商": " 森府土木包工有限公司",
+        "施工廠商": "森府土木包工有限公司",
         "監造廠商": "公所自辦",
         "採購網址": "https://web.pcc.gov.tw/tps/atm/AtmAwardWithoutSso/QueryAtmAwardDetail?pkAtmMain=NzA2OTE2NDA=",
         "施工前照片": null,
@@ -4663,8 +4664,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          120.39097335583592,
-          23.094468232890193
+          120.39097336,
+          23.09446823
         ]
       },
       "properties": {
@@ -4676,7 +4677,7 @@
         "搶修類型": "N/A",
         "案件狀態": "已完工",
         "決標金額": 39364,
-        "施工廠商": " 森府土木包工有限公司",
+        "施工廠商": "森府土木包工有限公司",
         "監造廠商": "公所自辦",
         "採購網址": "https://web.pcc.gov.tw/tps/atm/AtmAwardWithoutSso/QueryAtmAwardDetail?pkAtmMain=NzA2OTE2NDA=",
         "施工前照片": null,
@@ -4688,8 +4689,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          120.39872046438721,
-          23.104006807377033
+          120.39872046,
+          23.10400681
         ]
       },
       "properties": {
@@ -4701,7 +4702,7 @@
         "搶修類型": "N/A",
         "案件狀態": "已完工",
         "決標金額": 39364,
-        "施工廠商": " 森府土木包工有限公司",
+        "施工廠商": "森府土木包工有限公司",
         "監造廠商": "公所自辦",
         "採購網址": "https://web.pcc.gov.tw/tps/atm/AtmAwardWithoutSso/QueryAtmAwardDetail?pkAtmMain=NzA2OTE2NDA=",
         "施工前照片": null,
@@ -4713,8 +4714,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          120.38353435334247,
-          23.09465608960374
+          120.38353435,
+          23.09465609
         ]
       },
       "properties": {
@@ -4726,7 +4727,7 @@
         "搶修類型": "樹木災害-倒樹鋸除",
         "案件狀態": "已完工",
         "決標金額": 65148,
-        "施工廠商": " 森府土木包工有限公司",
+        "施工廠商": "森府土木包工有限公司",
         "監造廠商": "公所自辦",
         "採購網址": "https://web.pcc.gov.tw/tps/atm/AtmAwardWithoutSso/QueryAtmAwardDetail?pkAtmMain=NzA2OTE2NDA=",
         "施工前照片": "https://i.ibb.co/kgzryzj2/113-090-1-184.jpg",
@@ -4738,8 +4739,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          120.37804745689195,
-          23.09275627715743
+          120.37804746,
+          23.09275628
         ]
       },
       "properties": {
@@ -4751,7 +4752,7 @@
         "搶修類型": "N/A",
         "案件狀態": "已完工",
         "決標金額": 65148,
-        "施工廠商": " 森府土木包工有限公司",
+        "施工廠商": "森府土木包工有限公司",
         "監造廠商": "公所自辦",
         "採購網址": "https://web.pcc.gov.tw/tps/atm/AtmAwardWithoutSso/QueryAtmAwardDetail?pkAtmMain=NzA2OTE2NDA=",
         "施工前照片": "https://i.ibb.co/1tJTF9fq/113-090-1-184.jpg",
@@ -4763,8 +4764,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          120.37683503426541,
-          23.12281317143134
+          120.37683503,
+          23.12281317
         ]
       },
       "properties": {
@@ -4776,7 +4777,7 @@
         "搶修類型": "N/A",
         "案件狀態": "已完工",
         "決標金額": 65148,
-        "施工廠商": " 森府土木包工有限公司",
+        "施工廠商": "森府土木包工有限公司",
         "監造廠商": "公所自辦",
         "採購網址": "https://web.pcc.gov.tw/tps/atm/AtmAwardWithoutSso/QueryAtmAwardDetail?pkAtmMain=NzA2OTE2NDA=",
         "施工前照片": null,
@@ -4788,8 +4789,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          120.37749348759509,
-          23.08587303346575
+          120.37749349,
+          23.08587303
         ]
       },
       "properties": {
@@ -4801,7 +4802,7 @@
         "搶修類型": "N/A",
         "案件狀態": "已完工",
         "決標金額": 20273,
-        "施工廠商": " 森府土木包工有限公司",
+        "施工廠商": "森府土木包工有限公司",
         "監造廠商": "公所自辦",
         "採購網址": "https://web.pcc.gov.tw/tps/atm/AtmAwardWithoutSso/QueryAtmAwardDetail?pkAtmMain=NzA2OTE2NDA=",
         "施工前照片": null,
@@ -4813,8 +4814,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          120.38970878522149,
-          23.104297310128644
+          120.38970879,
+          23.10429731
         ]
       },
       "properties": {
@@ -4826,7 +4827,7 @@
         "搶修類型": "N/A",
         "案件狀態": "已完工",
         "決標金額": 20273,
-        "施工廠商": " 森府土木包工有限公司",
+        "施工廠商": "森府土木包工有限公司",
         "監造廠商": "公所自辦",
         "採購網址": "https://web.pcc.gov.tw/tps/atm/AtmAwardWithoutSso/QueryAtmAwardDetail?pkAtmMain=NzA2OTE2NDA=",
         "施工前照片": null,
@@ -4838,8 +4839,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          120.38970878522149,
-          23.104297310128644
+          120.38970879,
+          23.10429731
         ]
       },
       "properties": {
@@ -4851,7 +4852,7 @@
         "搶修類型": "土尾清運",
         "案件狀態": "已完工",
         "決標金額": 70264,
-        "施工廠商": " 森府土木包工有限公司",
+        "施工廠商": "森府土木包工有限公司",
         "監造廠商": "公所自辦",
         "採購網址": "https://web.pcc.gov.tw/tps/atm/AtmAwardWithoutSso/QueryAtmAwardDetail?pkAtmMain=NzA2OTE2NDA=",
         "施工前照片": "https://i.ibb.co/6Rs1dTrJ/113-092-2.jpg",
@@ -4863,8 +4864,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          120.34100795046308,
-          23.119904329281358
+          120.34100795,
+          23.11990433
         ]
       },
       "properties": {
@@ -4876,7 +4877,7 @@
         "搶修類型": "路面易滑-泥濘清除",
         "案件狀態": "已完工",
         "決標金額": 70264,
-        "施工廠商": " 森府土木包工有限公司",
+        "施工廠商": "森府土木包工有限公司",
         "監造廠商": "公所自辦",
         "採購網址": "https://web.pcc.gov.tw/tps/atm/AtmAwardWithoutSso/QueryAtmAwardDetail?pkAtmMain=NzA2OTE2NDA=",
         "施工前照片": "https://i.ibb.co/6Rp2wxsd/113-092-2.jpg",
@@ -4888,8 +4889,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          120.38644946480666,
-          23.09973342324435
+          120.38644946,
+          23.09973342
         ]
       },
       "properties": {
@@ -4901,7 +4902,7 @@
         "搶修類型": "排水溝-清淤",
         "案件狀態": "已完工",
         "決標金額": 62192,
-        "施工廠商": " 森府土木包工有限公司",
+        "施工廠商": "森府土木包工有限公司",
         "監造廠商": "公所自辦",
         "採購網址": "https://web.pcc.gov.tw/tps/atm/AtmAwardWithoutSso/QueryAtmAwardDetail?pkAtmMain=NzA2OTE2NDA=",
         "施工前照片": "https://i.ibb.co/KzFY0p58/113-093.jpg,https://i.ibb.co/8nG5P3VF/113-093.jpg",
@@ -4913,8 +4914,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          120.3994126981967,
-          23.09761600743243
+          120.3994127,
+          23.09761601
         ]
       },
       "properties": {
@@ -4926,7 +4927,7 @@
         "搶修類型": "路面易滑-積土清除",
         "案件狀態": "已完工",
         "決標金額": 14761,
-        "施工廠商": " 森府土木包工有限公司",
+        "施工廠商": "森府土木包工有限公司",
         "監造廠商": "公所自辦",
         "採購網址": "https://web.pcc.gov.tw/tps/atm/AtmAwardWithoutSso/QueryAtmAwardDetail?pkAtmMain=NzA2OTE2NDA=",
         "施工前照片": "https://i.ibb.co/k2QhT3X6/113-094.jpg",
@@ -4938,8 +4939,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          120.39120219160891,
-          23.104339198472694
+          120.39120219,
+          23.1043392
         ]
       },
       "properties": {
@@ -4951,7 +4952,7 @@
         "搶修類型": "邊坡土石滑落",
         "案件狀態": "已完工",
         "決標金額": 37395,
-        "施工廠商": " 森府土木包工有限公司",
+        "施工廠商": "森府土木包工有限公司",
         "監造廠商": "公所自辦",
         "採購網址": "https://web.pcc.gov.tw/tps/atm/AtmAwardWithoutSso/QueryAtmAwardDetail?pkAtmMain=NzA2OTE2NDA=",
         "施工前照片": "https://i.ibb.co/gZHm28pD/113-095.jpg,https://i.ibb.co/rRxxrgf9/113-095.jpg",
@@ -4963,8 +4964,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          120.39712125605064,
-          23.105797730686927
+          120.39712126,
+          23.10579773
         ]
       },
       "properties": {
@@ -4976,7 +4977,7 @@
         "搶修類型": "邊坡土石滑落",
         "案件狀態": "已完工",
         "決標金額": 19878,
-        "施工廠商": " 森府土木包工有限公司",
+        "施工廠商": "森府土木包工有限公司",
         "監造廠商": "公所自辦",
         "採購網址": "https://web.pcc.gov.tw/tps/atm/AtmAwardWithoutSso/QueryAtmAwardDetail?pkAtmMain=NzA2OTE2NDA=",
         "施工前照片": "https://i.ibb.co/Qv71tHVx/113-096.jpg",
@@ -4988,8 +4989,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          120.35286443932108,
-          23.08646033471625
+          120.35286444,
+          23.08646033
         ]
       },
       "properties": {
@@ -5001,7 +5002,7 @@
         "搶修類型": "路面易滑-積土清除",
         "案件狀態": "已完工",
         "決標金額": 25390,
-        "施工廠商": " 森府土木包工有限公司",
+        "施工廠商": "森府土木包工有限公司",
         "監造廠商": "公所自辦",
         "採購網址": "https://web.pcc.gov.tw/tps/atm/AtmAwardWithoutSso/QueryAtmAwardDetail?pkAtmMain=NzA2OTE2NDA=",
         "施工前照片": "https://i.ibb.co/9mx4xxGJ/113-097.jpg",
@@ -5013,8 +5014,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          120.37842281458538,
-          23.085425180281646
+          120.37842281,
+          23.08542518
         ]
       },
       "properties": {
@@ -5026,7 +5027,7 @@
         "搶修類型": "邊坡土石滑落",
         "案件狀態": "已完工",
         "決標金額": 28341,
-        "施工廠商": " 森府土木包工有限公司",
+        "施工廠商": "森府土木包工有限公司",
         "監造廠商": "公所自辦",
         "採購網址": "https://web.pcc.gov.tw/tps/atm/AtmAwardWithoutSso/QueryAtmAwardDetail?pkAtmMain=NzA2OTE2NDA=",
         "施工前照片": "https://i.ibb.co/fdvKJ3nf/113-098.jpg",
@@ -5038,8 +5039,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          120.38467951102376,
-          23.096123459574216
+          120.38467951,
+          23.09612346
         ]
       },
       "properties": {
@@ -5051,7 +5052,7 @@
         "搶修類型": "路面易滑-積土清除",
         "案件狀態": "已完工",
         "決標金額": 14761,
-        "施工廠商": " 森府土木包工有限公司",
+        "施工廠商": "森府土木包工有限公司",
         "監造廠商": "公所自辦",
         "採購網址": "https://web.pcc.gov.tw/tps/atm/AtmAwardWithoutSso/QueryAtmAwardDetail?pkAtmMain=NzA2OTE2NDA=",
         "施工前照片": "https://i.ibb.co/hRCZs6Ws/113-099.jpg",
@@ -5063,8 +5064,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          120.37329633379746,
-          23.08588352523215
+          120.37329633,
+          23.08588352
         ]
       },
       "properties": {
@@ -5076,7 +5077,7 @@
         "搶修類型": "路面易滑-積土清除",
         "案件狀態": "已完工",
         "決標金額": 14761,
-        "施工廠商": " 森府土木包工有限公司",
+        "施工廠商": "森府土木包工有限公司",
         "監造廠商": "公所自辦",
         "採購網址": "https://web.pcc.gov.tw/tps/atm/AtmAwardWithoutSso/QueryAtmAwardDetail?pkAtmMain=NzA2OTE2NDA=",
         "施工前照片": "https://i.ibb.co/gL2k0wdc/113-100-1.jpg,https://i.ibb.co/prL5tCMs/113-100-2.jpg",
@@ -5088,8 +5089,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          120.37825701060453,
-          23.085397436851057
+          120.37825701,
+          23.08539744
         ]
       },
       "properties": {
@@ -5101,7 +5102,7 @@
         "搶修類型": "邊坡土石滑落",
         "案件狀態": "已完工",
         "決標金額": 41330,
-        "施工廠商": " 森府土木包工有限公司",
+        "施工廠商": "森府土木包工有限公司",
         "監造廠商": "公所自辦",
         "採購網址": "https://web.pcc.gov.tw/tps/atm/AtmAwardWithoutSso/QueryAtmAwardDetail?pkAtmMain=NzA2OTE2NDA=",
         "施工前照片": "https://i.ibb.co/jvMwbWQ0/113-101.jpg,https://i.ibb.co/5X5cRyX0/113-101.jpg",
@@ -5113,8 +5114,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          120.38044742970742,
-          23.08025878827404
+          120.38044743,
+          23.08025879
         ]
       },
       "properties": {
@@ -5126,7 +5127,7 @@
         "搶修類型": "路面易滑-積土清除",
         "案件狀態": "已完工",
         "決標金額": 8464,
-        "施工廠商": " 森府土木包工有限公司",
+        "施工廠商": "森府土木包工有限公司",
         "監造廠商": "公所自辦",
         "採購網址": "https://web.pcc.gov.tw/tps/atm/AtmAwardWithoutSso/QueryAtmAwardDetail?pkAtmMain=NzA2OTE2NDA=",
         "施工前照片": "https://i.ibb.co/cKBKXGVP/113-102.jpg",
@@ -5138,8 +5139,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          120.3865940934211,
-          23.087227062145672
+          120.38659409,
+          23.08722706
         ]
       },
       "properties": {
@@ -5151,7 +5152,7 @@
         "搶修類型": "路面易滑-積土清除",
         "案件狀態": "已完工",
         "決標金額": 8464,
-        "施工廠商": " 森府土木包工有限公司",
+        "施工廠商": "森府土木包工有限公司",
         "監造廠商": "公所自辦",
         "採購網址": "https://web.pcc.gov.tw/tps/atm/AtmAwardWithoutSso/QueryAtmAwardDetail?pkAtmMain=NzA2OTE2NDA=",
         "施工前照片": "https://i.ibb.co/7JbqXr0L/113-103-1.jpg,https://i.ibb.co/bRdR695b/113-103-2.jpg",
@@ -5163,8 +5164,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          120.3917965122451,
-          23.095925279943216
+          120.39179651,
+          23.09592528
         ]
       },
       "properties": {
@@ -5176,7 +5177,7 @@
         "搶修類型": "路面修復-路緣坑洞修補",
         "案件狀態": "已完工",
         "決標金額": 53535,
-        "施工廠商": " 森府土木包工有限公司",
+        "施工廠商": "森府土木包工有限公司",
         "監造廠商": "公所自辦",
         "採購網址": "https://web.pcc.gov.tw/tps/atm/AtmAwardWithoutSso/QueryAtmAwardDetail?pkAtmMain=NzA2OTE2NDA=",
         "施工前照片": "https://i.ibb.co/sdfqBSZg/113-104.jpg",
@@ -5188,8 +5189,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          120.3787556000107,
-          23.08947204923674
+          120.3787556,
+          23.08947205
         ]
       },
       "properties": {
@@ -5201,7 +5202,7 @@
         "搶修類型": "樹木災害-倒樹鋸除",
         "案件狀態": "已完工",
         "決標金額": 15155,
-        "施工廠商": " 森府土木包工有限公司",
+        "施工廠商": "森府土木包工有限公司",
         "監造廠商": "公所自辦",
         "採購網址": "https://web.pcc.gov.tw/tps/atm/AtmAwardWithoutSso/QueryAtmAwardDetail?pkAtmMain=NzA2OTE2NDA=",
         "施工前照片": "https://i.ibb.co/84PsV83h/113-105.jpg",
@@ -5213,8 +5214,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          120.37916281942573,
-          23.098567122559967
+          120.37916282,
+          23.09856712
         ]
       },
       "properties": {
@@ -5226,7 +5227,7 @@
         "搶修類型": "樹木災害-倒竹鋸除",
         "案件狀態": "已完工",
         "決標金額": 28539,
-        "施工廠商": " 森府土木包工有限公司",
+        "施工廠商": "森府土木包工有限公司",
         "監造廠商": "公所自辦",
         "採購網址": "https://web.pcc.gov.tw/tps/atm/AtmAwardWithoutSso/QueryAtmAwardDetail?pkAtmMain=NzA2OTE2NDA=",
         "施工前照片": "https://i.ibb.co/jPMJtgmF/113-106.jpg",
@@ -5238,8 +5239,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          120.33607392307744,
-          23.098807178467904
+          120.33607392,
+          23.09880718
         ]
       },
       "properties": {
@@ -5251,7 +5252,7 @@
         "搶修類型": "排水溝-掏空修補",
         "案件狀態": "已完工",
         "決標金額": 48121,
-        "施工廠商": " 森府土木包工有限公司",
+        "施工廠商": "森府土木包工有限公司",
         "監造廠商": "公所自辦",
         "採購網址": "https://web.pcc.gov.tw/tps/atm/AtmAwardWithoutSso/QueryAtmAwardDetail?pkAtmMain=NzA2OTE2NDA=",
         "施工前照片": "https://i.ibb.co/Hpr0b0BJ/113-107.jpg",
@@ -5263,8 +5264,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          120.38563612795876,
-          23.093977981536
+          120.38563613,
+          23.09397798
         ]
       },
       "properties": {
@@ -5276,7 +5277,7 @@
         "搶修類型": "路面修復-路緣坑洞修補",
         "案件狀態": "已完工",
         "決標金額": 45663,
-        "施工廠商": " 森府土木包工有限公司",
+        "施工廠商": "森府土木包工有限公司",
         "監造廠商": "公所自辦",
         "採購網址": "https://web.pcc.gov.tw/tps/atm/AtmAwardWithoutSso/QueryAtmAwardDetail?pkAtmMain=NzA2OTE2NDA=",
         "施工前照片": "https://i.ibb.co/4R9V2RBb/113-108-1.jpg",
@@ -5288,8 +5289,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          120.38492471599871,
-          23.09372236432894
+          120.38492472,
+          23.09372236
         ]
       },
       "properties": {
@@ -5301,7 +5302,7 @@
         "搶修類型": "路面修復-路緣坑洞修補",
         "案件狀態": "已完工",
         "決標金額": 45663,
-        "施工廠商": " 森府土木包工有限公司",
+        "施工廠商": "森府土木包工有限公司",
         "監造廠商": "公所自辦",
         "採購網址": "https://web.pcc.gov.tw/tps/atm/AtmAwardWithoutSso/QueryAtmAwardDetail?pkAtmMain=NzA2OTE2NDA=",
         "施工前照片": "https://i.ibb.co/zVSrNmcp/113-108-2.jpg",
@@ -5313,8 +5314,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          120.37928968168826,
-          23.08157266337538
+          120.37928968,
+          23.08157266
         ]
       },
       "properties": {
@@ -5326,7 +5327,7 @@
         "搶修類型": "樹木災害-倒竹鋸除",
         "案件狀態": "已完工",
         "決標金額": 12792,
-        "施工廠商": " 森府土木包工有限公司",
+        "施工廠商": "森府土木包工有限公司",
         "監造廠商": "公所自辦",
         "採購網址": "https://web.pcc.gov.tw/tps/atm/AtmAwardWithoutSso/QueryAtmAwardDetail?pkAtmMain=NzA2OTE2NDA=",
         "施工前照片": "https://i.ibb.co/tMHM0Xfs/113-109.jpg",
@@ -5338,8 +5339,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          120.37971991883862,
-          23.08140277822801
+          120.37971992,
+          23.08140278
         ]
       },
       "properties": {
@@ -5351,7 +5352,7 @@
         "搶修類型": "樹木災害-倒竹鋸除",
         "案件狀態": "已完工",
         "決標金額": 12792,
-        "施工廠商": " 森府土木包工有限公司",
+        "施工廠商": "森府土木包工有限公司",
         "監造廠商": "公所自辦",
         "採購網址": "https://web.pcc.gov.tw/tps/atm/AtmAwardWithoutSso/QueryAtmAwardDetail?pkAtmMain=NzA2OTE2NDA=",
         "施工前照片": "https://i.ibb.co/391MpJfz/113-109-2.jpg",
@@ -5363,8 +5364,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          120.36008341664339,
-          23.091420262551413
+          120.36008342,
+          23.09142026
         ]
       },
       "properties": {
@@ -5376,7 +5377,7 @@
         "搶修類型": "橋底清淤",
         "案件狀態": "已完工",
         "決標金額": 75283,
-        "施工廠商": " 森府土木包工有限公司",
+        "施工廠商": "森府土木包工有限公司",
         "監造廠商": "公所自辦",
         "採購網址": "https://web.pcc.gov.tw/tps/atm/AtmAwardWithoutSso/QueryAtmAwardDetail?pkAtmMain=NzA2OTE2NDA=",
         "施工前照片": "https://i.ibb.co/TxzWYnRJ/113-110-1.jpg",
@@ -5388,8 +5389,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          120.36139794883246,
-          23.0900349269579
+          120.36139795,
+          23.09003493
         ]
       },
       "properties": {
@@ -5401,7 +5402,7 @@
         "搶修類型": "橋底清淤",
         "案件狀態": "已完工",
         "決標金額": 75283,
-        "施工廠商": " 森府土木包工有限公司",
+        "施工廠商": "森府土木包工有限公司",
         "監造廠商": "公所自辦",
         "採購網址": "https://web.pcc.gov.tw/tps/atm/AtmAwardWithoutSso/QueryAtmAwardDetail?pkAtmMain=NzA2OTE2NDA=",
         "施工前照片": "https://i.ibb.co/1GhqFkXG/113-110-2.jpg,https://i.ibb.co/WNpFZcLK/113-110-2.jpg",
@@ -5413,8 +5414,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          120.38837043899096,
-          23.091568484176932
+          120.38837044,
+          23.09156848
         ]
       },
       "properties": {
@@ -5426,7 +5427,7 @@
         "搶修類型": "邊坡土石滑落",
         "案件狀態": "已完工",
         "決標金額": 60029,
-        "施工廠商": " 森府土木包工有限公司",
+        "施工廠商": "森府土木包工有限公司",
         "監造廠商": "公所自辦",
         "採購網址": "https://web.pcc.gov.tw/tps/atm/AtmAwardWithoutSso/QueryAtmAwardDetail?pkAtmMain=NzA2OTE2NDA=",
         "施工前照片": "https://i.ibb.co/d0xC4LF1/113-111.jpg,https://i.ibb.co/bgR64t0Z/113-111.jpg",
@@ -5438,8 +5439,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          120.38659421635572,
-          23.087199971793652
+          120.38659422,
+          23.08719997
         ]
       },
       "properties": {
@@ -5451,7 +5452,7 @@
         "搶修類型": "路面易滑-積土清除",
         "案件狀態": "已完工",
         "決標金額": 16926,
-        "施工廠商": " 森府土木包工有限公司",
+        "施工廠商": "森府土木包工有限公司",
         "監造廠商": "公所自辦",
         "採購網址": "https://web.pcc.gov.tw/tps/atm/AtmAwardWithoutSso/QueryAtmAwardDetail?pkAtmMain=NzA2OTE2NDA=",
         "施工前照片": "https://i.ibb.co/VYHnRgpg/113-112-1.jpg",
@@ -5463,8 +5464,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          120.38048642887694,
-          23.080267971504963
+          120.38048643,
+          23.08026797
         ]
       },
       "properties": {
@@ -5476,7 +5477,7 @@
         "搶修類型": "路面易滑-積土清除",
         "案件狀態": "已完工",
         "決標金額": 16926,
-        "施工廠商": " 森府土木包工有限公司",
+        "施工廠商": "森府土木包工有限公司",
         "監造廠商": "公所自辦",
         "採購網址": "https://web.pcc.gov.tw/tps/atm/AtmAwardWithoutSso/QueryAtmAwardDetail?pkAtmMain=NzA2OTE2NDA=",
         "施工前照片": "https://i.ibb.co/JWzWWjJ0/113-112-2.jpg",
@@ -5488,8 +5489,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          120.37324753115699,
-          23.08588333156992
+          120.37324753,
+          23.08588333
         ]
       },
       "properties": {
@@ -5501,7 +5502,7 @@
         "搶修類型": "路面易滑-積土清除",
         "案件狀態": "已完工",
         "決標金額": 16926,
-        "施工廠商": " 森府土木包工有限公司",
+        "施工廠商": "森府土木包工有限公司",
         "監造廠商": "公所自辦",
         "採購網址": "https://web.pcc.gov.tw/tps/atm/AtmAwardWithoutSso/QueryAtmAwardDetail?pkAtmMain=NzA2OTE2NDA=",
         "施工前照片": "https://i.ibb.co/VpqSRqJY/113-113-1.jpg",
@@ -5513,8 +5514,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          120.37205733414339,
-          23.08575218022334
+          120.37205733,
+          23.08575218
         ]
       },
       "properties": {
@@ -5526,7 +5527,7 @@
         "搶修類型": "路面易滑-積土清除",
         "案件狀態": "已完工",
         "決標金額": 16926,
-        "施工廠商": " 森府土木包工有限公司",
+        "施工廠商": "森府土木包工有限公司",
         "監造廠商": "公所自辦",
         "採購網址": "https://web.pcc.gov.tw/tps/atm/AtmAwardWithoutSso/QueryAtmAwardDetail?pkAtmMain=NzA2OTE2NDA=",
         "施工前照片": "https://i.ibb.co/1JbW5qdX/113-113-2.jpg",
@@ -5538,8 +5539,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          120.37843253357019,
-          23.085434248800198
+          120.37843253,
+          23.08543425
         ]
       },
       "properties": {
@@ -5551,7 +5552,7 @@
         "搶修類型": "邊坡土石滑落",
         "案件狀態": "已完工",
         "決標金額": 27553,
-        "施工廠商": " 森府土木包工有限公司",
+        "施工廠商": "森府土木包工有限公司",
         "監造廠商": "公所自辦",
         "採購網址": "https://web.pcc.gov.tw/tps/atm/AtmAwardWithoutSso/QueryAtmAwardDetail?pkAtmMain=NzA2OTE2NDA=",
         "施工前照片": "https://i.ibb.co/DD5hjXdm/113-114.jpg",
@@ -5563,8 +5564,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          120.38885398855766,
-          23.103354855603854
+          120.38885399,
+          23.10335485
         ]
       },
       "properties": {
@@ -5576,7 +5577,7 @@
         "搶修類型": "路面修復-路緣坑洞修補",
         "案件狀態": "已完工",
         "決標金額": 23324,
-        "施工廠商": " 森府土木包工有限公司",
+        "施工廠商": "森府土木包工有限公司",
         "監造廠商": "公所自辦",
         "採購網址": "https://web.pcc.gov.tw/tps/atm/AtmAwardWithoutSso/QueryAtmAwardDetail?pkAtmMain=NzA2OTE2NDA=",
         "施工前照片": "https://i.ibb.co/svNsJQ58/113-115.jpg",
@@ -5588,8 +5589,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          120.39052695021482,
-          23.10470683327029
+          120.39052695,
+          23.10470683
         ]
       },
       "properties": {
@@ -5601,7 +5602,7 @@
         "搶修類型": "樹木災害-倒樹鋸除",
         "案件狀態": "已完工",
         "決標金額": 12596,
-        "施工廠商": " 森府土木包工有限公司",
+        "施工廠商": "森府土木包工有限公司",
         "監造廠商": "公所自辦",
         "採購網址": "https://web.pcc.gov.tw/tps/atm/AtmAwardWithoutSso/QueryAtmAwardDetail?pkAtmMain=NzA2OTE2NDA=",
         "施工前照片": "https://i.ibb.co/B2KXn67L/113-116.jpg",
@@ -5613,8 +5614,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          120.3526630879854,
-          23.10404136035123
+          120.35266309,
+          23.10404136
         ]
       },
       "properties": {
@@ -5626,7 +5627,7 @@
         "搶修類型": "沙包製作",
         "案件狀態": "已完工",
         "決標金額": 63849,
-        "施工廠商": " 森府土木包工有限公司",
+        "施工廠商": "森府土木包工有限公司",
         "監造廠商": "公所自辦",
         "採購網址": "https://web.pcc.gov.tw/tps/atm/AtmAwardWithoutSso/QueryAtmAwardDetail?pkAtmMain=NzA2OTE2NDA=",
         "施工前照片": "https://i.ibb.co/5NGY0z5/113-117-1.jpg,https://i.ibb.co/20CZsjmN/113-117-2.jpg,https://i.ibb.co/DDNPcCKc/113-117-3.jpg",
@@ -5638,8 +5639,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          120.3528248784068,
-          23.086568535444965
+          120.35282488,
+          23.08656853
         ]
       },
       "properties": {
@@ -5651,7 +5652,7 @@
         "搶修類型": "路面易滑-積土清除",
         "案件狀態": "已完工",
         "決標金額": 30409,
-        "施工廠商": " 森府土木包工有限公司",
+        "施工廠商": "森府土木包工有限公司",
         "監造廠商": "公所自辦",
         "採購網址": "https://web.pcc.gov.tw/tps/atm/AtmAwardWithoutSso/QueryAtmAwardDetail?pkAtmMain=NzA2OTE2NDA=",
         "施工前照片": "https://i.ibb.co/WvnrGFCx/113-118.jpg,https://i.ibb.co/53GH3wz/113-118.jpg",
@@ -5663,8 +5664,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          120.39111549563543,
-          23.097584224886784
+          120.3911155,
+          23.09758422
         ]
       },
       "properties": {
@@ -5676,7 +5677,7 @@
         "搶修類型": "排水溝-清淤",
         "案件狀態": "已完工",
         "決標金額": 277904,
-        "施工廠商": " 森府土木包工有限公司",
+        "施工廠商": "森府土木包工有限公司",
         "監造廠商": "公所自辦",
         "採購網址": "https://web.pcc.gov.tw/tps/atm/AtmAwardWithoutSso/QueryAtmAwardDetail?pkAtmMain=NzA2OTE2NDA=",
         "施工前照片": ",https://i.ibb.co/BR1sPZC/113-119.jpg,https://i.ibb.co/8Lw4KW8T/113-119.jpg",
@@ -5688,8 +5689,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          120.36105211935016,
-          23.0805969189087
+          120.36105212,
+          23.08059692
         ]
       },
       "properties": {
@@ -5701,7 +5702,7 @@
         "搶修類型": "排水溝-掏空修補",
         "案件狀態": "已完工",
         "決標金額": 21011,
-        "施工廠商": " 森府土木包工有限公司",
+        "施工廠商": "森府土木包工有限公司",
         "監造廠商": "公所自辦",
         "採購網址": "https://web.pcc.gov.tw/tps/atm/AtmAwardWithoutSso/QueryAtmAwardDetail?pkAtmMain=NzA2OTE2NDA=",
         "施工前照片": "https://i.ibb.co/qM3ZyTKj/113-120.jpg",
@@ -5713,8 +5714,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          120.36758778187969,
-          23.08765779045914
+          120.36758778,
+          23.08765779
         ]
       },
       "properties": {
@@ -5726,7 +5727,7 @@
         "搶修類型": "樹木災害-倒竹鋸除",
         "案件狀態": "已完工",
         "決標金額": 19485,
-        "施工廠商": " 森府土木包工有限公司",
+        "施工廠商": "森府土木包工有限公司",
         "監造廠商": "公所自辦",
         "採購網址": "https://web.pcc.gov.tw/tps/atm/AtmAwardWithoutSso/QueryAtmAwardDetail?pkAtmMain=NzA2OTE2NDA=",
         "施工前照片": "https://i.ibb.co/qMmk87yF/113-121-1.jpg",
@@ -5738,8 +5739,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          120.38252651918592,
-          23.099456249996155
+          120.38252652,
+          23.09945625
         ]
       },
       "properties": {
@@ -5751,7 +5752,7 @@
         "搶修類型": "樹木災害-倒竹鋸除",
         "案件狀態": "已完工",
         "決標金額": 19485,
-        "施工廠商": " 森府土木包工有限公司",
+        "施工廠商": "森府土木包工有限公司",
         "監造廠商": "公所自辦",
         "採購網址": "https://web.pcc.gov.tw/tps/atm/AtmAwardWithoutSso/QueryAtmAwardDetail?pkAtmMain=NzA2OTE2NDA=",
         "施工前照片": "https://i.ibb.co/VWp4bgGT/113-121-2.jpg",
@@ -5763,8 +5764,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          120.36552216968037,
-          23.095189761055856
+          120.36552217,
+          23.09518976
         ]
       },
       "properties": {
@@ -5776,7 +5777,7 @@
         "搶修類型": "樹木災害-倒竹鋸除",
         "案件狀態": "已完工",
         "決標金額": 44482,
-        "施工廠商": " 森府土木包工有限公司",
+        "施工廠商": "森府土木包工有限公司",
         "監造廠商": "公所自辦",
         "採購網址": "https://web.pcc.gov.tw/tps/atm/AtmAwardWithoutSso/QueryAtmAwardDetail?pkAtmMain=NzA2OTE2NDA=",
         "施工前照片": "https://i.ibb.co/BKTtGtKc/113-122-6-1.jpg",
@@ -5788,8 +5789,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          120.36481066442762,
-          23.09496114416174
+          120.36481066,
+          23.09496114
         ]
       },
       "properties": {
@@ -5801,7 +5802,7 @@
         "搶修類型": "樹木災害-倒樹鋸除",
         "案件狀態": "已完工",
         "決標金額": 44482,
-        "施工廠商": " 森府土木包工有限公司",
+        "施工廠商": "森府土木包工有限公司",
         "監造廠商": "公所自辦",
         "採購網址": "https://web.pcc.gov.tw/tps/atm/AtmAwardWithoutSso/QueryAtmAwardDetail?pkAtmMain=NzA2OTE2NDA=",
         "施工前照片": "https://i.ibb.co/dJPSpBFv/113-122-6-2.jpg",
@@ -5813,8 +5814,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          120.37695092586712,
-          23.097700534480033
+          120.37695093,
+          23.09770053
         ]
       },
       "properties": {
@@ -5826,7 +5827,7 @@
         "搶修類型": "樹木災害-倒竹鋸除",
         "案件狀態": "已完工",
         "決標金額": 44482,
-        "施工廠商": " 森府土木包工有限公司",
+        "施工廠商": "森府土木包工有限公司",
         "監造廠商": "公所自辦",
         "採購網址": "https://web.pcc.gov.tw/tps/atm/AtmAwardWithoutSso/QueryAtmAwardDetail?pkAtmMain=NzA2OTE2NDA=",
         "施工前照片": "https://i.ibb.co/SDmYK2wz/113-122-6-3.jpg",
@@ -5838,8 +5839,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          120.38829781198693,
-          23.0946746163561
+          120.38829781,
+          23.09467462
         ]
       },
       "properties": {
@@ -5851,7 +5852,7 @@
         "搶修類型": "樹木災害-倒竹鋸除",
         "案件狀態": "已完工",
         "決標金額": 44482,
-        "施工廠商": " 森府土木包工有限公司",
+        "施工廠商": "森府土木包工有限公司",
         "監造廠商": "公所自辦",
         "採購網址": "https://web.pcc.gov.tw/tps/atm/AtmAwardWithoutSso/QueryAtmAwardDetail?pkAtmMain=NzA2OTE2NDA=",
         "施工前照片": "https://i.ibb.co/HDsFC9pL/113-122-6-4.jpg",
@@ -5863,8 +5864,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          120.39095375207195,
-          23.094486217818385
+          120.39095375,
+          23.09448622
         ]
       },
       "properties": {
@@ -5876,7 +5877,7 @@
         "搶修類型": "樹木災害-倒竹鋸除",
         "案件狀態": "已完工",
         "決標金額": 44482,
-        "施工廠商": " 森府土木包工有限公司",
+        "施工廠商": "森府土木包工有限公司",
         "監造廠商": "公所自辦",
         "採購網址": "https://web.pcc.gov.tw/tps/atm/AtmAwardWithoutSso/QueryAtmAwardDetail?pkAtmMain=NzA2OTE2NDA=",
         "施工前照片": "https://i.ibb.co/yBQSqfYk/113-122-6-5.jpg",
@@ -5888,8 +5889,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          120.38277982376938,
-          23.09956560367699
+          120.38277982,
+          23.0995656
         ]
       },
       "properties": {
@@ -5901,7 +5902,7 @@
         "搶修類型": "樹木災害-倒竹鋸除",
         "案件狀態": "已完工",
         "決標金額": 44482,
-        "施工廠商": " 森府土木包工有限公司",
+        "施工廠商": "森府土木包工有限公司",
         "監造廠商": "公所自辦",
         "採購網址": "https://web.pcc.gov.tw/tps/atm/AtmAwardWithoutSso/QueryAtmAwardDetail?pkAtmMain=NzA2OTE2NDA=",
         "施工前照片": "https://i.ibb.co/4gZWGJNS/113-122-6-6.jpg",
@@ -5913,8 +5914,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          120.38685473851835,
-          23.083561781079894
+          120.38685474,
+          23.08356178
         ]
       },
       "properties": {
@@ -5926,7 +5927,7 @@
         "搶修類型": "樹木災害-倒樹鋸除",
         "案件狀態": "已完工",
         "決標金額": 10628,
-        "施工廠商": " 森府土木包工有限公司",
+        "施工廠商": "森府土木包工有限公司",
         "監造廠商": "公所自辦",
         "採購網址": "https://web.pcc.gov.tw/tps/atm/AtmAwardWithoutSso/QueryAtmAwardDetail?pkAtmMain=NzA2OTE2NDA=",
         "施工前照片": "https://i.ibb.co/F46h1fCj/113-123-1.jpg",
@@ -5938,8 +5939,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          120.38724486746747,
-          23.08362650703363
+          120.38724487,
+          23.08362651
         ]
       },
       "properties": {
@@ -5951,7 +5952,7 @@
         "搶修類型": "樹木災害-倒樹鋸除",
         "案件狀態": "已完工",
         "決標金額": 10628,
-        "施工廠商": " 森府土木包工有限公司",
+        "施工廠商": "森府土木包工有限公司",
         "監造廠商": "公所自辦",
         "採購網址": "https://web.pcc.gov.tw/tps/atm/AtmAwardWithoutSso/QueryAtmAwardDetail?pkAtmMain=NzA2OTE2NDA=",
         "施工前照片": "https://i.ibb.co/vxQyhL2Y/113-123-2.jpg",
@@ -5963,8 +5964,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          120.37876965128272,
-          23.082166617043427
+          120.37876965,
+          23.08216662
         ]
       },
       "properties": {
@@ -5976,7 +5977,7 @@
         "搶修類型": "樹木災害-倒竹鋸除",
         "案件狀態": "已完工",
         "決標金額": 25979,
-        "施工廠商": " 森府土木包工有限公司",
+        "施工廠商": "森府土木包工有限公司",
         "監造廠商": "公所自辦",
         "採購網址": "https://web.pcc.gov.tw/tps/atm/AtmAwardWithoutSso/QueryAtmAwardDetail?pkAtmMain=NzA2OTE2NDA=",
         "施工前照片": "https://i.ibb.co/dJPjPxWx/113-124.jpg",
@@ -5988,8 +5989,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          120.37903500338005,
-          23.0817703284098
+          120.379035,
+          23.08177033
         ]
       },
       "properties": {
@@ -6001,7 +6002,7 @@
         "搶修類型": "樹木災害-倒竹鋸除",
         "案件狀態": "已完工",
         "決標金額": 25979,
-        "施工廠商": " 森府土木包工有限公司",
+        "施工廠商": "森府土木包工有限公司",
         "監造廠商": "公所自辦",
         "採購網址": "https://web.pcc.gov.tw/tps/atm/AtmAwardWithoutSso/QueryAtmAwardDetail?pkAtmMain=NzA2OTE2NDA=",
         "施工前照片": "https://i.ibb.co/4wjvJMLf/113-124-2.jpg",
@@ -6013,8 +6014,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          120.38660389504847,
-          23.08721806993925
+          120.3866039,
+          23.08721807
         ]
       },
       "properties": {
@@ -6026,7 +6027,7 @@
         "搶修類型": "路面易滑-積土清除",
         "案件狀態": "已完工",
         "決標金額": 10038,
-        "施工廠商": " 森府土木包工有限公司",
+        "施工廠商": "森府土木包工有限公司",
         "監造廠商": "公所自辦",
         "採購網址": "https://web.pcc.gov.tw/tps/atm/AtmAwardWithoutSso/QueryAtmAwardDetail?pkAtmMain=NzA2OTE2NDA=",
         "施工前照片": "https://i.ibb.co/4g2DbQqt/113-125-1.jpg",
@@ -6038,8 +6039,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          120.38766037695189,
-          23.086707443960105
+          120.38766038,
+          23.08670744
         ]
       },
       "properties": {
@@ -6051,7 +6052,7 @@
         "搶修類型": "路面易滑-積土清除",
         "案件狀態": "已完工",
         "決標金額": 10038,
-        "施工廠商": " 森府土木包工有限公司",
+        "施工廠商": "森府土木包工有限公司",
         "監造廠商": "公所自辦",
         "採購網址": "https://web.pcc.gov.tw/tps/atm/AtmAwardWithoutSso/QueryAtmAwardDetail?pkAtmMain=NzA2OTE2NDA=",
         "施工前照片": "https://i.ibb.co/PvcPDCkM/113-125-2.jpg",
@@ -6063,8 +6064,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          120.38792432242614,
-          23.086618164340337
+          120.38792432,
+          23.08661816
         ]
       },
       "properties": {
@@ -6076,7 +6077,7 @@
         "搶修類型": "路面易滑-積土清除",
         "案件狀態": "已完工",
         "決標金額": 10038,
-        "施工廠商": " 森府土木包工有限公司",
+        "施工廠商": "森府土木包工有限公司",
         "監造廠商": "公所自辦",
         "採購網址": "https://web.pcc.gov.tw/tps/atm/AtmAwardWithoutSso/QueryAtmAwardDetail?pkAtmMain=NzA2OTE2NDA=",
         "施工前照片": "https://i.ibb.co/BkxQNj6/113-125-3.jpg",
@@ -6088,8 +6089,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          120.38186961099385,
-          23.0872808833358
+          120.38186961,
+          23.08728088
         ]
       },
       "properties": {
@@ -6101,7 +6102,7 @@
         "搶修類型": "樹木災害-倒竹鋸除",
         "案件狀態": "已完工",
         "決標金額": 21256,
-        "施工廠商": " 森府土木包工有限公司",
+        "施工廠商": "森府土木包工有限公司",
         "監造廠商": "公所自辦",
         "採購網址": "https://web.pcc.gov.tw/tps/atm/AtmAwardWithoutSso/QueryAtmAwardDetail?pkAtmMain=NzA2OTE2NDA=",
         "施工前照片": "https://i.ibb.co/mVkbRG60/113-126-1.jpg",
@@ -6113,8 +6114,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          120.38025637230905,
-          23.087870558585657
+          120.38025637,
+          23.08787056
         ]
       },
       "properties": {
@@ -6126,7 +6127,7 @@
         "搶修類型": "樹木災害-倒竹鋸除",
         "案件狀態": "已完工",
         "決標金額": 21256,
-        "施工廠商": " 森府土木包工有限公司",
+        "施工廠商": "森府土木包工有限公司",
         "監造廠商": "公所自辦",
         "採購網址": "https://web.pcc.gov.tw/tps/atm/AtmAwardWithoutSso/QueryAtmAwardDetail?pkAtmMain=NzA2OTE2NDA=",
         "施工前照片": "https://i.ibb.co/yn4fsxxj/113-126-2.jpg",
@@ -6138,8 +6139,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          120.3719859752417,
-          23.088506125546335
+          120.37198598,
+          23.08850612
         ]
       },
       "properties": {
@@ -6151,7 +6152,7 @@
         "搶修類型": "樹木災害-倒竹鋸除",
         "案件狀態": "已完工",
         "決標金額": 21256,
-        "施工廠商": " 森府土木包工有限公司",
+        "施工廠商": "森府土木包工有限公司",
         "監造廠商": "公所自辦",
         "採購網址": "https://web.pcc.gov.tw/tps/atm/AtmAwardWithoutSso/QueryAtmAwardDetail?pkAtmMain=NzA2OTE2NDA=",
         "施工前照片": "https://i.ibb.co/TM4mGdsP/113-126-3.jpg",
@@ -6163,8 +6164,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          120.38345030030382,
-          23.087404455809317
+          120.3834503,
+          23.08740445
         ]
       },
       "properties": {
@@ -6176,7 +6177,7 @@
         "搶修類型": "樹木災害-倒竹鋸除",
         "案件狀態": "已完工",
         "決標金額": 21256,
-        "施工廠商": " 森府土木包工有限公司",
+        "施工廠商": "森府土木包工有限公司",
         "監造廠商": "公所自辦",
         "採購網址": "https://web.pcc.gov.tw/tps/atm/AtmAwardWithoutSso/QueryAtmAwardDetail?pkAtmMain=NzA2OTE2NDA=",
         "施工前照片": "https://i.ibb.co/gbTz9BR4/113-126-4.jpg",
@@ -6188,8 +6189,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          120.38657067142793,
-          23.08593564153252
+          120.38657067,
+          23.08593564
         ]
       },
       "properties": {
@@ -6201,7 +6202,7 @@
         "搶修類型": "樹木災害-倒竹鋸除",
         "案件狀態": "已完工",
         "決標金額": 17517,
-        "施工廠商": " 森府土木包工有限公司",
+        "施工廠商": "森府土木包工有限公司",
         "監造廠商": "公所自辦",
         "採購網址": "https://web.pcc.gov.tw/tps/atm/AtmAwardWithoutSso/QueryAtmAwardDetail?pkAtmMain=NzA2OTE2NDA=",
         "施工前照片": "https://i.ibb.co/Q3FVDt3C/113-127.jpg",
@@ -6213,8 +6214,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          120.36566790918536,
-          23.09533483053482
+          120.36566791,
+          23.09533483
         ]
       },
       "properties": {
@@ -6226,7 +6227,7 @@
         "搶修類型": "土尾清運",
         "案件狀態": "已完工",
         "決標金額": 32476,
-        "施工廠商": " 森府土木包工有限公司",
+        "施工廠商": "森府土木包工有限公司",
         "監造廠商": "公所自辦",
         "採購網址": "https://web.pcc.gov.tw/tps/atm/AtmAwardWithoutSso/QueryAtmAwardDetail?pkAtmMain=NzA2OTE2NDA=",
         "施工前照片": "https://i.ibb.co/CK9n7fcJ/113-128-1.jpg",
@@ -6238,8 +6239,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          120.36498632301259,
-          23.094970880993102
+          120.36498632,
+          23.09497088
         ]
       },
       "properties": {
@@ -6251,7 +6252,7 @@
         "搶修類型": "土尾清運",
         "案件狀態": "已完工",
         "決標金額": 32476,
-        "施工廠商": " 森府土木包工有限公司",
+        "施工廠商": "森府土木包工有限公司",
         "監造廠商": "公所自辦",
         "採購網址": "https://web.pcc.gov.tw/tps/atm/AtmAwardWithoutSso/QueryAtmAwardDetail?pkAtmMain=NzA2OTE2NDA=",
         "施工前照片": "https://i.ibb.co/jPxSV0TM/113-128-2.jpg",
@@ -6263,8 +6264,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          120.37705805132305,
-          23.097755138737963
+          120.37705805,
+          23.09775514
         ]
       },
       "properties": {
@@ -6276,7 +6277,7 @@
         "搶修類型": "土尾清運",
         "案件狀態": "已完工",
         "決標金額": 32476,
-        "施工廠商": " 森府土木包工有限公司",
+        "施工廠商": "森府土木包工有限公司",
         "監造廠商": "公所自辦",
         "採購網址": "https://web.pcc.gov.tw/tps/atm/AtmAwardWithoutSso/QueryAtmAwardDetail?pkAtmMain=NzA2OTE2NDA=",
         "施工前照片": "https://i.ibb.co/b56KxzC8/113-128-3.jpg",
@@ -6288,8 +6289,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          120.39097355933532,
-          23.094423082307824
+          120.39097356,
+          23.09442308
         ]
       },
       "properties": {
@@ -6301,7 +6302,7 @@
         "搶修類型": "土尾清運",
         "案件狀態": "已完工",
         "決標金額": 32476,
-        "施工廠商": " 森府土木包工有限公司",
+        "施工廠商": "森府土木包工有限公司",
         "監造廠商": "公所自辦",
         "採購網址": "https://web.pcc.gov.tw/tps/atm/AtmAwardWithoutSso/QueryAtmAwardDetail?pkAtmMain=NzA2OTE2NDA=",
         "施工前照片": "https://i.ibb.co/nMkWhc2m/113-128-4.jpg,https://i.ibb.co/20TG90MZ/113-128-4.jpg",
@@ -6313,8 +6314,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          120.35910182512451,
-          23.100807724288856
+          120.35910183,
+          23.10080772
         ]
       },
       "properties": {
@@ -6326,7 +6327,7 @@
         "搶修類型": "樹木災害-危樹鋸除",
         "案件狀態": "已完工",
         "決標金額": 24406,
-        "施工廠商": " 森府土木包工有限公司",
+        "施工廠商": "森府土木包工有限公司",
         "監造廠商": "公所自辦",
         "採購網址": "https://web.pcc.gov.tw/tps/atm/AtmAwardWithoutSso/QueryAtmAwardDetail?pkAtmMain=NzA2OTE2NDA=",
         "施工前照片": "https://i.ibb.co/1tjH8HML/113-129.jpg",
@@ -6338,8 +6339,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          120.36015368934298,
-          23.10337657611092
+          120.36015369,
+          23.10337657
         ]
       },
       "properties": {
@@ -6351,7 +6352,7 @@
         "搶修類型": "樹木災害-危樹鋸除",
         "案件狀態": "已完工",
         "決標金額": 36610,
-        "施工廠商": " 森府土木包工有限公司",
+        "施工廠商": "森府土木包工有限公司",
         "監造廠商": "公所自辦",
         "採購網址": "https://web.pcc.gov.tw/tps/atm/AtmAwardWithoutSso/QueryAtmAwardDetail?pkAtmMain=NzA2OTE2NDA=",
         "施工前照片": "https://i.ibb.co/FLQ2C7xn/113-130.jpg",
@@ -6363,8 +6364,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          120.36726348250565,
-          23.088126064605042
+          120.36726348,
+          23.08812606
         ]
       },
       "properties": {
@@ -6376,7 +6377,7 @@
         "搶修類型": "樹木災害-危竹鋸除",
         "案件狀態": "已完工",
         "決標金額": 22241,
-        "施工廠商": " 森府土木包工有限公司",
+        "施工廠商": "森府土木包工有限公司",
         "監造廠商": "公所自辦",
         "採購網址": "https://web.pcc.gov.tw/tps/atm/AtmAwardWithoutSso/QueryAtmAwardDetail?pkAtmMain=NzA2OTE2NDA=",
         "施工前照片": "https://i.ibb.co/sJ1vwftW/113-131-1.jpg",
@@ -6388,8 +6389,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          120.36569489214202,
-          23.09374561613439
+          120.36569489,
+          23.09374561
         ]
       },
       "properties": {
@@ -6401,7 +6402,7 @@
         "搶修類型": "樹木災害-危竹鋸除",
         "案件狀態": "已完工",
         "決標金額": 22241,
-        "施工廠商": " 森府土木包工有限公司",
+        "施工廠商": "森府土木包工有限公司",
         "監造廠商": "公所自辦",
         "採購網址": "https://web.pcc.gov.tw/tps/atm/AtmAwardWithoutSso/QueryAtmAwardDetail?pkAtmMain=NzA2OTE2NDA=",
         "施工前照片": "https://i.ibb.co/cXKCY77w/113-131-2.jpg",

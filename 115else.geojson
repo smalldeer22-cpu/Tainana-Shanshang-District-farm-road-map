@@ -1,6 +1,7 @@
 {
   "type": "FeatureCollection",
-  "name": "Converted_Data",
+  "name": "115else",
+  "office": "67000220",
   "crs": {
     "type": "name",
     "properties": {
@@ -13,8 +14,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          120.34353812600176,
-          23.093483476851148
+          120.34353813,
+          23.09348348
         ]
       },
       "properties": {
@@ -38,8 +39,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          120.35427841113483,
-          23.092868558657475
+          120.35427841,
+          23.09286856
         ]
       },
       "properties": {
@@ -63,8 +64,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          120.37463758988474,
-          23.08923003870679
+          120.37463759,
+          23.08923004
         ]
       },
       "properties": {
@@ -88,8 +89,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          120.36745332859613,
-          23.080929710570928
+          120.36745333,
+          23.08092971
         ]
       },
       "properties": {
@@ -113,8 +114,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          120.3901621175021,
-          23.099025387932592
+          120.39016212,
+          23.09902539
         ]
       },
       "properties": {
@@ -138,8 +139,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          120.35053741852444,
-          23.09947236881734
+          120.35053742,
+          23.09947237
         ]
       },
       "properties": {
@@ -163,8 +164,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          120.3675092741753,
-          23.087747778586664
+          120.36750927,
+          23.08774778
         ]
       },
       "properties": {
@@ -188,8 +189,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          120.35516345080045,
-          23.09968096772081
+          120.35516345,
+          23.09968097
         ]
       },
       "properties": {
@@ -213,8 +214,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          120.35707696116432,
-          23.099634591114363
+          120.35707696,
+          23.09963459
         ]
       },
       "properties": {
@@ -238,8 +239,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          120.34491298603187,
-          23.089759705800386
+          120.34491299,
+          23.0897597
         ]
       },
       "properties": {
@@ -263,8 +264,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          120.38827356506707,
-          23.091405563989884
+          120.38827357,
+          23.09140556
         ]
       },
       "properties": {
@@ -276,7 +277,7 @@
         "搶修類型": "擋土牆,紐澤西護欄",
         "案件狀態": "已完工",
         "決標金額": 920000,
-        "施工廠商": " 裕軒土木包工業",
+        "施工廠商": "裕軒土木包工業",
         "監造廠商": "鼎麒水土保持技師事務所",
         "採購網址": "https://web.pcc.gov.tw/tps/atm/AtmAwardWithoutSso/QueryAtmAwardDetail?pkAtmMain=NzExOTU5MDg=",
         "施工前照片": "https://i.ibb.co/JwDhsh05/105022-01.jpg",
@@ -288,8 +289,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          120.34919042692454,
-          23.105526094942405
+          120.34919043,
+          23.10552609
         ]
       },
       "properties": {
@@ -313,8 +314,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          120.34917714015735,
-          23.10625748716903
+          120.34917714,
+          23.10625749
         ]
       },
       "properties": {
@@ -338,8 +339,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          120.3497910998547,
-          23.106476742778653
+          120.3497911,
+          23.10647674
         ]
       },
       "properties": {
@@ -363,8 +364,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          120.34783957176707,
-          23.108310852987746
+          120.34783957,
+          23.10831085
         ]
       },
       "properties": {
@@ -376,11 +377,11 @@
         "搶修類型": "混凝土鋪面,籃板藍框更換,單燈熱浸鍍鋅鐵桿燈",
         "案件狀態": "已完工",
         "決標金額": 375000,
-        "施工廠商": " 元第土木包工業",
+        "施工廠商": "元第土木包工業",
         "監造廠商": "鼎麒水土保持技師事務所",
         "採購網址": "https://web.pcc.gov.tw/tps/atm/AtmAwardWithoutSso/QueryAtmAwardDetail?pkAtmMain=NzEyNzg5OTE=",
-        "施工前照片": null,
-        "施工後照片": null
+        "施工前照片": "https://i.ibb.co/sJpmbLG6/115else-C000687-before-20261215152039.jpg,https://i.ibb.co/dsbSgzLp/115else-C000687-before-20261215152049.jpg",
+        "施工後照片": "https://i.ibb.co/7JPrpmR5/115else-C000687-after-20261215152102.jpg,https://i.ibb.co/xtzXHTHY/115else-C000687-after-20261215152112.jpg"
       }
     },
     {
@@ -388,8 +389,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          120.34609245682464,
-          23.10017643625879
+          120.34609246,
+          23.10017644
         ]
       },
       "properties": {
@@ -401,7 +402,7 @@
         "搶修類型": "牆面裂縫高壓灌注,防水漆,牆面瓦形烤漆鋼板,屋頂瓦形烤漆鋼板,不鏽鋼天溝,收邊烤漆鋼板,落水頭",
         "案件狀態": "已派工/施工中",
         "決標金額": 1823600,
-        "施工廠商": " 和晟營造有限公司",
+        "施工廠商": "和晟營造有限公司",
         "監造廠商": "丞信工程顧問有限公司",
         "採購網址": "https://web.pcc.gov.tw/tps/atm/AtmAwardWithoutSso/QueryAtmAwardDetail?pkAtmMain=NzEzMTU1MjM=",
         "施工前照片": null,
@@ -413,8 +414,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          120.3377894698478,
-          23.097324400362595
+          120.33778947,
+          23.0973244
         ]
       },
       "properties": {
@@ -438,8 +439,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          120.39415642877128,
-          23.092096485322386
+          120.39415643,
+          23.09209648
         ]
       },
       "properties": {
@@ -451,7 +452,7 @@
         "搶修類型": "護岸,固床工",
         "案件狀態": "已派工/施工中",
         "決標金額": 1730000,
-        "施工廠商": " 琮富土木包工有限公司",
+        "施工廠商": "琮富土木包工有限公司",
         "監造廠商": "鼎麒水土保持技師事務所",
         "採購網址": "https://web.pcc.gov.tw/tps/atm/AtmAwardWithoutSso/QueryAtmAwardDetail?pkAtmMain=NzEzMjc3NzI=",
         "施工前照片": null,
@@ -463,12 +464,12 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          120.35419279420044,
-          23.10261182181247
+          120.35419279,
+          23.10261182
         ]
       },
       "properties": {
-        "案件編號": "115039- 南洲里130號之19旁排水改善工程",
+        "案件編號": "115039-南洲里130號之19旁排水改善工程",
         "完工日期": null,
         "x1": 183846,
         "y1": 2555792,
@@ -479,7 +480,7 @@
         "施工廠商": "裕軒土木包工業",
         "監造廠商": "鼎麒水土保持技師事務所",
         "採購網址": "https://web.pcc.gov.tw/tps/atm/AtmAwardWithoutSso/QueryAtmAwardDetail?pkAtmMain=NzEzNTA0MDk=",
-        "施工前照片": null,
+        "施工前照片": "https://i.ibb.co/4wTfptfx/115else-C000691-before-20261215160949.jpg,https://i.ibb.co/J05F882/115else-C000691-before-20261215161005.jpg",
         "施工後照片": null
       }
     },
@@ -488,12 +489,12 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          120.35707696116432,
-          23.099634591114363
+          120.35707696,
+          23.09963459
         ]
       },
       "properties": {
-        "案件編號": "115043- 山上區公兒二公園景觀改善工程",
+        "案件編號": "115043-山上區公兒二公園景觀改善工程",
         "完工日期": null,
         "x1": 184140,
         "y1": 2555461,
@@ -513,8 +514,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          120.37848956049854,
-          23.08576859316433
+          120.37848956,
+          23.08576859
         ]
       },
       "properties": {
@@ -526,10 +527,11 @@
         "搶修類型": "擋土牆,混凝土路面,連續式護欄",
         "案件狀態": "已派工/施工中",
         "決標金額": 1368000,
-        "施工廠商": " 達嘉土木工程有限公司",
+        "施工廠商": "達嘉土木工程有限公司",
         "監造廠商": "丞信工程顧問有限公司",
         "採購網址": "https://web.pcc.gov.tw/tps/atm/AtmAwardWithoutSso/QueryAtmAwardDetail?pkAtmMain=NzEzNTg3Njc=",
-        "施工前照片": "https://i.ibb.co/5Xj7ZjyY/115024-01.jpg"
+        "施工前照片": "https://i.ibb.co/5Xj7ZjyY/115024-01.jpg",
+        "施工後照片": null
       }
     }
   ]

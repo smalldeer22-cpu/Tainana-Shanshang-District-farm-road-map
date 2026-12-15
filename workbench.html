@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>山上道路工作面板</title>
+<style>
+  :root { --main:#7B5FD6; --main-dark:#5B41B5; --soft:#F8F4FE; --line:#E2D8F2; --ink:#2E2545; --sub:#6A6080; --bad:#B3261E; }
+  * { box-sizing: border-box; }
+  body { margin:0; min-height:100vh; background:var(--soft); color:var(--ink); font:16px/1.6 "Microsoft JhengHei","PingFang TC",sans-serif; }
+  [hidden] { display:none !important; }
+  .login { min-height:100vh; display:flex; align-items:center; justify-content:center; padding:20px; }
+  .login-box { width:100%; max-width:420px; background:#fff; border:1px solid var(--line); border-radius:16px; padding:36px 28px; text-align:center; }
+  h1 { font-size:24px; margin:0 0 6px; }
+  .sub { color:var(--sub); margin:0 0 24px; }
+  #googleBtn { display:flex; justify-content:center; min-height:44px; }
+  .msg { margin:20px 0 0; padding:12px 14px; border-radius:10px; text-align:left; background:#F1ECFB; color:var(--main-dark); overflow-wrap:anywhere; }
+  .msg.bad { background:#FDECEA; color:var(--bad); }
+  header { background:var(--main); color:#fff; padding:12px 20px; display:flex; flex-wrap:wrap; gap:8px 16px; align-items:center; justify-content:space-between; }
+  header strong { font-size:18px; }
+  .who { display:flex; gap:12px; align-items:center; }
+  .who button { font:inherit; font-size:15px; min-height:40px; padding:4px 14px; border:1px solid #fff; border-radius:8px; background:transparent; color:#fff; cursor:pointer; }
+  .who button:hover { background:var(--main-dark); }
+  button:focus-visible { outline:3px solid #FFD24D; outline-offset:2px; }
+  main { max-width:900px; margin:0 auto; padding:24px 20px 48px; }
+  h2 { font-size:20px; margin:0 0 4px; }
+  ul { list-style:none; margin:16px 0 0; padding:0; background:#fff; border:1px solid var(--line); border-radius:12px; }
+  li { display:flex; justify-content:space-between; gap:16px; padding:12px 16px; border-top:1px solid var(--line); }
+  li:first-child { border-top:0; }
+  li span:last-child { white-space:nowrap; font-variant-numeric:tabular-nums; color:var(--sub); }
+</style>
+</head>
+<body>
+
+<section class="login" id="loginView">
+  <div class="login-box">
+    <h1>山上道路工作面板</h1>
+    <p class="sub">限白名單內的同仁使用</p>
+    <div id="googleBtn"></div>
+    <p class="msg" id="loginMsg" role="status" hidden></p>
+  </div>
+</section>
+
+<section id="homeView" hidden>
+  <header>
+    <strong>山上道路工作面板</strong>
+    <div class="who"><span id="whoText"></span><button type="button" id="logoutBtn">登出</button></div>
+  </header>
+  <main>
+    <h2>目前的圖層</h2>
+    <p class="sub" id="totalText" style="margin:0"></p>
+    <ul id="layerList"></ul>
+  </main>
+</section>
+
+<script>
+  // ▼▼▼ 只需要改這一行：把引號裡的中文換成您的部署網址 ▼▼▼
+  const WORKBENCH_API = "https://script.google.com/macros/s/AKfycbzaS7JWzQ4iAf0_BqkGoMTL4ZPPzZrs4LD7GIUOine_cZUvNCJFBx-iyYGKNgQqlTA7/exec";
+  // ▲▲▲ 只需要改這一行 ▲▲▲
+
+  const CLIENT_ID = "888735904987-o4tjjhkbacctt8pagjmvg4kv50a2i6c5.apps.googleusercontent.com";
+  const KEY = "wb_session";
+  const $ = id => document.getElementById(id);
+
+  // 通行證只放在這個分頁，關掉分頁就消失
+  function getSession() { try { return sessionStorage.getItem(KEY); } catch (e) { return memory; } }
+  let memory = null;
+  function setSession(v) {
+    memory = v;
+    try { v ? sessionStorage.setItem(KEY, v) : sessionStorage.removeItem(KEY); } catch (e) {}
+  }
+
+  function say(text, bad) {
+    $("loginMsg").hidden = !text;
+    $("loginMsg").textContent = text || "";
+    $("loginMsg").className = "msg" + (bad ? " bad" : "");
+  }
+
+  async function api(action, data) {
+    let res;
+    try {
+      const r = await fetch(WORKBENCH_API, { method: "POST", body: JSON.stringify({ action, session: getSession(), ...data }) });
+      res = await r.json();
+    } catch (e) {
+      throw Object.assign(new Error("連不到後端。請檢查網路，並確認部署時「誰可以存取」選的是「所有人」"), { code: "NETWORK" });
+    }
+    if (!res.ok) throw Object.assign(new Error(res.msg), { code: res.code });
+    return res;
+  }
+
+  function showLogin(text, bad) {
+    $("homeView").hidden = true;
+    $("loginView").hidden = false;
+    $("layerList").replaceChildren();
+    say(text, bad);
+  }
+
+  async function showHome() {
+    const d = await api("home");
+    $("whoText").textContent = d.user.name + "（" + d.user.role + "）";
+    $("totalText").textContent = "共 " + d.layers.reduce((s, x) => s + x.count, 0) + " 個點位";
+    $("layerList").replaceChildren(...d.layers.map(x => {
+      const li = document.createElement("li"), a = document.createElement("span"), b = document.createElement("span");
+      a.textContent = x.label;
+      b.textContent = x.count + " 個點位";
+      li.append(a, b);
+      return li;
+    }));
+    $("loginView").hidden = true;
+    $("homeView").hidden = false;
+  }
+
+  async function onGoogleLogin(resp) {
+    say("正在核對身分，請稍候…");
+    try {
+      const d = await api("login", { credential: resp.credential });
+      setSession(d.session);
+      await showHome();
+    } catch (e) {
+      setSession(null);
+      showLogin(e.message, true);
+    }
+  }
+
+  $("logoutBtn").onclick = () => {
+    api("logout").catch(() => {});
+    setSession(null);
+    if (window.google) google.accounts.id.disableAutoSelect();
+    showLogin("已登出");
+  };
+
+  // Google 登入元件載入完成後會呼叫這裡
+  window.onGoogleLibraryLoad = () => {
+    google.accounts.id.initialize({ client_id: CLIENT_ID, callback: onGoogleLogin });
+    google.accounts.id.renderButton($("googleBtn"), { theme: "outline", size: "large", text: "signin_with", locale: "zh_TW", width: 280 });
+  };
+
+  async function start() {
+    if (!/^https:\/\/script\.google\.com\/.+\/exec$/.test(WORKBENCH_API)) {
+      $("googleBtn").hidden = true;
+      return say("還沒設定好部署網址。請用記事本打開 workbench.html，把「請貼上部署網址」換成結尾是 /exec 的網址", true);
+    }
+    if (!getSession()) return;
+    say("正在讀取資料…");
+    try { await showHome(); }
+    catch (e) {
+      if (e.code !== "NETWORK" && e.code !== "SERVER") setSession(null);
+      showLogin(e.message, true);
+    }
+  }
+  start();
+</script>
+<script src="https://accounts.google.com/gsi/client" async onerror="say('Google 登入元件載入失敗，請檢查網路後重新整理', true)"></script>
+</body>
+</html>

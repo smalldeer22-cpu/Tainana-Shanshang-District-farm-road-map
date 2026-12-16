@@ -533,6 +533,31 @@
         "施工前照片": "https://i.ibb.co/5Xj7ZjyY/115024-01.jpg",
         "施工後照片": null
       }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          120.41102871,
+          23.10887538
+        ]
+      },
+      "properties": {
+        "案件編號": "115019-牛稠埔段340-192地號農路改善工程",
+        "完工日期": null,
+        "x1": 189671,
+        "y1": 2556461,
+        "派工時機": "一般案件",
+        "搶修類型": "擋土牆,混凝土路面,防撞桿",
+        "案件狀態": "已派工/施工中",
+        "決標金額": 2445000,
+        "施工廠商": "瓏泰土木包工業",
+        "監造廠商": "鼎麒水土保持技師事務所",
+        "採購網址": "https://web.pcc.gov.tw/tps/atm/AtmAwardWithoutSso/QueryAtmAwardDetail?pkAtmMain=NzExOTIyODk=",
+        "施工前照片": null,
+        "施工後照片": null
+      }
     }
   ]
 }

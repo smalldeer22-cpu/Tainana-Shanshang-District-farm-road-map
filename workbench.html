@@ -779,7 +779,7 @@ async function openComment(key, draft) {
   $("dlg").className = "big";
   const a = await ask("案件 " + c.caseId + " 的留言", [about ? h("p", { cls: "sub clamp" }, "案情：" + about.desc) : "", h("div", { cls: "block read", style: "margin:12px 0" }, h("p", { cls: "full" }, c.text), h("p", { cls: "sub", style: "font-size:14px;margin-top:8px" }, (c.nick || "沒有暱稱") + "　" + c.time + " ", stars(c.star))),
     c.hidden ? h("p", { cls: "msg warn" }, "這則留言已隱藏，民眾只會看到「此留言因違反社群規範已被隱藏」，回覆也不會顯示。") : "", h("label", { for: "cmReply", cls: "lab" }, "公所回覆（民眾看得到，最多 500 字）"), text],
-    [["no", "關閉"], !ro && ["hide", c.hidden ? "恢復顯示" : "隱藏這則留言", c.hidden ? "" : "del"], !ro && ["yes", "儲存回覆", "pri"]].filter(Boolean));
+    [["no", "關閉"], !ro && ["hide", c.hidden ? "恢復顯示" : "隱藏對方留言", c.hidden ? "" : "del"], !ro && ["yes", "儲存回覆", "pri"]].filter(Boolean));
   const now = text.value.trim(), changed = now !== c.reply, again = () => openComment(key, text.value);
   if (a === "yes") {
     if (!changed) return toast("回覆沒有變動");

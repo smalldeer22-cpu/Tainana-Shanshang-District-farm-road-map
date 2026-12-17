@@ -67,6 +67,7 @@
   .clamp { display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; } .full { white-space:pre-line; overflow-wrap:anywhere; } .full.big { font-size:17px; margin-bottom:12px; } .read { background:#FBF9FF; margin-bottom:16px; }
   .pairs { display:grid; grid-template-columns:72px 1fr; gap:6px 12px; margin:0; } .pairs dt { color:var(--sub); font-size:15px; } .pairs dd { margin:0; overflow-wrap:anywhere; }
   .f { position:relative; } .quick { position:absolute; right:0; top:-4px; border:0; background:none; min-height:26px; padding:0 4px; text-decoration:underline; font-size:14px; } .card.item { margin:10px 0 0; padding:10px 14px; } .card.item .check { padding:0; flex-wrap:wrap; } [hidden] { display:none !important; }
+  .num { text-align:right; white-space:nowrap; } .meter { height:8px; border-radius:4px; background:#E9E5F5; overflow:hidden; margin-top:6px; min-width:120px; } .meter i { display:block; height:100%; background:#2E7D4F; } .meter.warn i { background:#C98A00; } .meter.bad i { background:#C62828; }
   .pick1 { width:44px; padding:0 !important; } .pick1 label { display:flex; min-height:44px; align-items:center; justify-content:center; cursor:pointer; margin:0; }
   .check { display:flex; gap:10px; align-items:center; padding:8px 0; }
   #toast { position:fixed; left:50%; bottom:24px; transform:translateX(-50%); background:#2E2545; color:#fff; padding:10px 20px; border-radius:10px; z-index:30; max-width:90vw; }
@@ -140,7 +141,7 @@ function ask(title, body, buttons) {
 const tell = (title, body) => ask(title, body, [["ok", "知道了", "pri"]]);
 
 // ===== 狀態 =====
-const S = { reports: null, rq: "", rf: "", bk: "", pick: new Set(), cm: null, cf: "", cq: "", ins: null, iq: "", ipick: new Set(), office: null, user: null, info: null, layers: [], fields: [], cases: new Map(), people: {}, locked: [], tab: "cases", layer: "", q: "", filter: "" };
+const S = { bd: null, reports: null, rq: "", rf: "", bk: "", pick: new Set(), cm: null, cf: "", cq: "", ins: null, iq: "", ipick: new Set(), office: null, user: null, info: null, layers: [], fields: [], cases: new Map(), people: {}, locked: [], tab: "cases", layer: "", q: "", filter: "" };
 let F = null; // 正在編輯的案件
 const isAdmin = () => S.user.role === "管理員";
 const canEdit = () => S.user.role !== "檢視者";
@@ -247,7 +248,7 @@ function inTown(lat, lng) { // 回傳 null=無法判斷、0=在界內、其他=�
 // ===== 登入 =====
 function say(text, bad) { const m = $("loginMsg"); m.hidden = !text; m.textContent = text || ""; m.className = "msg" + (bad ? " bad" : ""); }
 function showLogin(text, bad) {
-  store.set("wb_session", null); F = null; S.cases = new Map(); S.reports = S.cm = S.ins = null; S.pick.clear(); S.ipick.clear(); if (map) { map.remove(); map = null; }
+  store.set("wb_session", null); F = null; S.cases = new Map(); S.reports = S.cm = S.ins = S.bd = null; S.pick.clear(); S.ipick.clear(); if (map) { map.remove(); map = null; }
   $("editor").replaceChildren(); $("editor").hidden = true; document.body.classList.remove("editing"); $("view").replaceChildren();
   $("appView").hidden = true; $("loginView").hidden = false; say(text, bad);
 }
@@ -275,17 +276,17 @@ $("logoutBtn").onclick = async () => {
 };
 
 // ===== 分頁 =====
-const TABS = [["cases", "案件"], ["reports", "即時通報"], ["comments", "民眾留言"], ["inspect", "巡查報告"], ["log", "修改紀錄"], ["bin", "回收桶"], ["layers", "圖層", 1], ["fields", "欄位", 1], ["backups", "備份", 1]];
+const TABS = [["cases", "案件"], ["reports", "即時通報"], ["comments", "民眾留言"], ["inspect", "巡查報告"], ["budget", "契約經費"], ["log", "修改紀錄"], ["bin", "回收桶"], ["layers", "圖層", 1], ["fields", "欄位", 1], ["backups", "備份", 1]];
 async function go(tab) {
   if ((tab !== "cases" || F && F.kind) && !await leaveEditor()) return;
   S.tab = tab; drawTabs();
-  ({ cases: viewCases, reports: viewReports, comments: viewComments, inspect: viewInspect, log: viewLog, bin: viewBin, layers: viewLayers, fields: viewFields, backups: viewBackups })[tab]();
+  ({ cases: viewCases, reports: viewReports, comments: viewComments, inspect: viewInspect, budget: viewBudget, log: viewLog, bin: viewBin, layers: viewLayers, fields: viewFields, backups: viewBackups })[tab]();
 }
 function drawTabs() {
   const tab = S.tab, n = waiting();
   $("tabs").replaceChildren(...TABS.filter(t => !t[2] || isAdmin()).map(t => h("button", { type: "button", "aria-current": t[0] === tab ? "page" : null, on: { click: () => go(t[0]) } }, t[1], t[0] === "reports" && n ? h("span", { cls: "tag bad", style: "margin-left:6px", title: "待處理 " + n + " 件" }, String(n)) : "")));
 }
-async function refresh(b) { if (S.tab === "reports" && !await leaveEditor()) return; await run(b, "讀取中…", async () => { if (S.tab === "reports") { await loadReports(); viewReports(); } else if (S.tab === "comments") { S.cm = await ext("comments"); viewComments(); } else if (S.tab === "inspect") { S.ins = await ext("inspections"); viewInspect(); } else { loadBoot(await api("boot")); go(S.tab); } toast("已更新成最新資料"); }); }
+async function refresh(b) { if (S.tab === "reports" && !await leaveEditor()) return; await run(b, "讀取中…", async () => { if (S.tab === "reports") { await loadReports(); viewReports(); } else if (S.tab === "comments") { S.cm = await ext("comments"); viewComments(); } else if (S.tab === "inspect") { S.ins = await ext("inspections"); viewInspect(); } else if (S.tab === "budget") { S.bd = await bdg("list"); viewBudget(); } else { loadBoot(await api("boot")); go(S.tab); } toast("已更新成最新資料"); }); }
 
 // ===== 案件清單 =====
 const live = () => [...S.cases.values()].filter(c => c["資料狀態"] === "使用中");
@@ -842,6 +843,76 @@ async function printInspect(b) {
   if (!done && w) w.close(); printBtn();
 }
 
+// ===== 契約經費：資料在原本的「契約控管總表」 =====
+const bdg = (mode, data) => api("budget", { mode, ...data }), bdgMoney = n => Number(n).toLocaleString("zh-TW");
+const bdgState = c => c.total <= 0 ? ["bad", "沒有填總預算"] : c.remain < 0 ? ["bad", "超支"] : c.remain === 0 ? ["bad", "已用完"] : c.remain / c.total * 100 <= c.alert ? ["warn", "低於水位"] : ["ok", "安全"];
+const bdgPct = c => c.total > 0 ? Math.round(c.remain / c.total * 100) : 0;
+async function viewBudget() {
+  if (!await loadTab("bd", "budget", () => bdg("list"), viewBudget)) return;
+  const rows = [...S.bd.items].sort((a, b) => (a.total > 0 ? a.remain / a.total : -1) - (b.total > 0 ? b.remain / b.total : -1)), low = rows.filter(c => bdgState(c)[0] !== "ok").length;
+  const tr = c => {
+    const open = () => openBudget(c.name), st = bdgState(c), used = c.total > 0 ? Math.min(100, Math.max(0, c.spent / c.total * 100)) : 0;
+    return h("tr", { cls: "row", tabindex: 0, on: { click: open, keydown: e => { if (e.key === "Enter") open(); } } }, h("td", {}, h("div", {}, c.name), h("div", { cls: "meter " + st[0], title: "已用 " + Math.round(used) + "%" }, h("i", { style: "width:" + used + "%" }))),
+      h("td", { cls: "num opt" }, bdgMoney(c.total)), h("td", { cls: "num" }, bdgMoney(c.spent)), h("td", { cls: "num" }, bdgMoney(c.remain), h("div", { cls: "sub", style: "font-size:14px" }, "剩 " + bdgPct(c) + "%")), h("td", { cls: "num opt" }, c.alert + "%"), h("td", {}, h("span", { cls: "tag " + st[0] }, st[1])));
+  };
+  $("view").replaceChildren(h("div", { cls: "bar" }, h("h2", {}, "契約經費"), h("span", { cls: "grow" }), btn("重新讀取", e => refresh(e.currentTarget)), canEdit() && btn("新增契約", () => addBudget(), "pri")),
+    low ? h("p", { cls: "msg warn", style: "margin:0 0 12px" }, "有 " + low + " 個契約的經費已經低於警戒水位，派工前請先確認。") : "", h("p", { cls: "sub", style: "margin-bottom:12px" }, "點一下契約，可以看錢用在哪些案件" + (canEdit() ? "，也可以修改總預算和水位。" : "。")),
+    h("div", { cls: "tbl" }, rows.length ? h("table", {}, h("thead", {}, h("tr", {}, h("th", {}, "契約名稱"), h("th", { cls: "num opt" }, "總預算"), h("th", { cls: "num" }, "已用"), h("th", { cls: "num" }, "剩餘"), h("th", { cls: "num opt" }, "警戒水位"), h("th", {}, "狀態"))), h("tbody", {}, rows.map(tr))) : h("p", { cls: "empty" }, "還沒有契約")),
+    S.bd.other.length ? h("p", { cls: "sub", style: "margin-top:12px" }, "沒有算進任何契約的金額：" + S.bd.other.map(o => "「" + o.name + "」" + o.count + " 件，共 " + bdgMoney(o.sum) + " 元").join("；") + "。如果應該算進契約，請到「即時通報」修改那件的「案件類型」。") : "");
+}
+function bdgInputs(c) { // 總預算和水位兩個輸入框
+  const ro = !canEdit(), show = h("p", { cls: "note" }), total = h("input", { id: "bdTotal", inputmode: "numeric", autocomplete: "off", disabled: ro, value: c.total ? bdgMoney(c.total) : "" }), alert = h("input", { id: "bdAlert", inputmode: "numeric", autocomplete: "off", disabled: ro, value: String(c.alert) });
+  const num = () => /^[\d,，\s]+$/.test(total.value.trim()) ? Number(total.value.replace(/[,，\s]/g, "")) : NaN, draw = () => { const n = num(); show.textContent = n ? bdgMoney(n) + " 元" + (n >= 10000 ? "（約 " + (Math.round(n / 1000) / 10).toLocaleString("zh-TW") + " 萬）" : "") : ""; };
+  total.addEventListener("input", draw); draw();
+  return { total, alert, num, box: h("div", { cls: "half", style: "margin-top:12px" }, h("div", {}, h("label", { cls: "lab", for: "bdTotal" }, "總預算（元）"), total, show), h("div", {}, h("label", { cls: "lab", for: "bdAlert" }, "警戒水位（%）"), alert, h("p", { cls: "note" }, "填 20 代表剩 20% 時提醒"))) };
+}
+function bdgBad(i) { const n = i.num(), a = i.alert.value.replace(/[%\s]/g, ""); return !(Number.isInteger(n) && n > 0) ? "總預算要填大於 0 的數字" : !/^\d{1,2}$/.test(a) || Number(a) < 2 ? "警戒水位要填 2 到 99 的整數" : ""; }
+async function addBudget(old) {
+  const name = h("input", { id: "bdName", maxlength: 60, autocomplete: "off", placeholder: "例如 116搶險搶修A工區", value: old ? old.name : "" }), i = bdgInputs(old || { total: 0, alert: 20 }), keep = () => ({ name: name.value, total: i.num() || 0, alert: i.alert.value });
+  $("dlg").className = "big";
+  const a = await ask("新增契約", [h("label", { cls: "lab", for: "bdName" }, "契約名稱"), name, i.box, h("p", { cls: "msg" }, "契約名稱儲存後不能改，請先確認。新增後，即時通報的「案件類型」就選得到。")], [["no", "取消"], ["yes", "新增", "pri"]]);
+  if (a !== "yes") return; const err = !name.value.trim() ? "請填寫契約名稱" : bdgBad(i), k = keep();
+  if (err) { await tell("還不能新增", err); return addBudget(k); }
+  if (await ask("請確認", "契約名稱：" + k.name.trim() + "\n總預算：" + bdgMoney(k.total) + " 元\n警戒水位：" + k.alert.replace(/[%\s]/g, "") + "%", [["no", "回去修改"], ["yes", "確定新增", "pri"]]) !== "yes") return addBudget(k);
+  bdgSave("add", { name: k.name, total: k.total, alert: k.alert }, "已新增契約", () => addBudget(k));
+}
+async function openBudget(name, old) {
+  const c = S.bd.items.find(x => x.name === name); if (!c) return; const st = bdgState(c), i = bdgInputs(old ? { total: old.total, alert: old.alert } : c), why = h("input", { id: "bdWhy", maxlength: 200, autocomplete: "off", placeholder: "例如：契約擴充、打錯更正", value: old ? old.reason : "" });
+  const whyBox = h("div", { hidden: true, style: "margin-top:10px" }, h("label", { cls: "lab", for: "bdWhy" }, "修改總預算的原因（必填，會留在修改紀錄）"), why), dirty = () => i.num() !== c.total || i.alert.value.replace(/[%\s]/g, "") !== String(c.alert), draw = () => whyBox.hidden = i.num() === c.total; i.total.addEventListener("input", draw); draw();
+  let jump = ""; const list = c.cases.map(x => h("tr", {}, h("td", {}, h("button", { type: "button", cls: "link", on: { click: () => { jump = x.id; $("dlg").close(); } } }, x.id)), h("td", {}, repTag(x.status)), h("td", {}, h("div", { cls: "clamp" }, x.desc)), h("td", { cls: "num" }, x.skip ? "不計" : x.amount > 0 ? bdgMoney(x.amount) : "未填")));
+  $("dlg").className = "big";
+  const a = await ask(c.name, [h("p", {}, "已用 " + bdgMoney(c.spent) + " 元，剩 ", h("b", {}, bdgMoney(c.remain) + " 元"), "（" + bdgPct(c) + "%） ", h("span", { cls: "tag " + st[0] }, st[1])), i.box, whyBox,
+    h("h3", { style: "margin:18px 0 8px" }, "用在哪些案件（" + c.cases.length + " 件）"), h("div", { cls: "tbl", style: "max-height:260px;overflow:auto" }, list.length ? h("table", {}, h("thead", {}, h("tr", {}, h("th", {}, "案件編號"), h("th", {}, "狀態"), h("th", {}, "案情"), h("th", { cls: "num" }, "決標金額"))), h("tbody", {}, list)) : h("p", { cls: "empty" }, "還沒有案件使用這個契約"))],
+    [["no", "關閉"], isAdmin() && !c.cases.length && ["del", "刪除契約", "del"], canEdit() && ["yes", "儲存", "pri"]].filter(Boolean));
+  const k = { total: i.num() || 0, alert: i.alert.value, reason: why.value }, back = () => openBudget(name, k);
+  if (a === "del") return removeBudget(c);
+  if (a === "yes") {
+    if (!dirty()) return toast("沒有修改，不用儲存"); let err = bdgBad(i); if (!err && k.total < c.spent) err = "總預算不能少於已經用掉的 " + bdgMoney(c.spent) + " 元"; if (!err && k.total !== c.total && !k.reason.trim()) err = "修改總預算要填寫原因，例如「契約擴充」";
+    if (err) { await tell("還不能儲存", err); return back(); }
+    const d = k.total - c.total; if (d && await ask("確認修改總預算", "「" + c.name + "」\n" + bdgMoney(c.total) + " 元 → " + bdgMoney(k.total) + " 元（" + (d > 0 ? "增加 " : "減少 ") + bdgMoney(Math.abs(d)) + " 元）\n原因：" + k.reason.trim() + "\n\n系統會記錄是誰、什麼時候改的。", [["no", "回去修改"], ["yes", "確定修改", "pri"]]) !== "yes") return back();
+    return bdgSave("set", { name, stamp: c.stamp, ...k }, "已儲存", back);
+  }
+  if (canEdit() && dirty() && await ask("還沒儲存", "剛才的修改還沒儲存，要放棄嗎？", [["no", "繼續編輯"], ["yes", "放棄修改", "del"]]) !== "yes") return back();
+  if (jump) { await go("reports"); if (S.tab === "reports" && S.reports) openReport(jump); }
+}
+async function removeBudget(c, text) {
+  const why = h("input", { id: "bdWhy", maxlength: 200, autocomplete: "off", value: text || "" });
+  if (await ask("刪除契約", [h("p", {}, "「" + c.name + "」會從契約控管總表刪除。只有還沒有案件使用的契約才能刪。"), h("label", { cls: "lab", for: "bdWhy", style: "margin-top:12px" }, "刪除原因（必填）"), why], [["no", "取消"], ["yes", "刪除契約", "del"]]) !== "yes") return;
+  if (!why.value.trim()) { await tell("還不能刪除", "請填寫刪除原因"); return removeBudget(c); }
+  bdgSave("remove", { name: c.name, stamp: c.stamp, reason: why.value }, "已刪除契約", () => removeBudget(c, why.value));
+}
+async function bdgSave(mode, data, msg, again) {
+  let ok = false, menu = "";
+  await run(null, "", async () => {
+    toast("儲存中…");
+    try { const d = await bdg(mode, data); if (!S.user) return; S.bd = d; menu = d.menu; ok = true; }
+    catch (e) { $("toast").hidden = true; if (e.code !== "CONFLICT") throw e; await tell("還沒有儲存", e.message); S.bd = await bdg("list"); }
+    if (S.tab === "budget") viewBudget(); if (ok) toast(msg);
+  });
+  if (ok) { loadReports().catch(() => {}); if (menu === "manual" && mode === "add") tell("契約已新增", "但是「案件類型」的下拉選單沒辦法自動更新。請管理員到通報試算表「案件資料」的案件類型欄，手動加上「" + data.name.trim() + "」。"); }
+  else if (S.bd && S.user && !$("appView").hidden) again();
+}
+
 // ===== 匯入 CSV（限管理員）：先比對、看過差異，確定才寫入 =====
 function parseCsv(t) {
   const rows = []; let row = [], cell = "", q = false;
@@ -923,7 +994,7 @@ function logList(d, inCase) {
   return h("ul", { cls: "log" }, g.map(({ o, ch }) => h("li", {}, h("div", { cls: "head" }, h("span", {}, o["時間"]), h("b", {}, who(o["修改人"])), h("span", { cls: "tag" }, o["動作"]),
     inCase ? "" : h("span", {}, [o["圖層"] && o["圖層"] !== "全部" ? layerName(o["圖層"]) : "", o["案件編號"]].filter(Boolean).join("　")),
     inCase && canEdit() && o["批次"] && ["修改", "還原"].includes(o["動作"]) ? btn("還原這次修改", e => undo(e.currentTarget, o, ch), "link") : ""),
-    ch.filter(x => x["欄位"] || x["修改後"]).map(x => h("div", { cls: "ch" }, x["欄位"] ? x["欄位"] + "：" : "", x["欄位"] === "座標來源" || x["動作"] === "新增" || x["動作"] === "刪除通報" || !x["欄位"] ? val(x["修改後"]) : [val(x["修改前"]), " → ", h("b", {}, val(x["修改後"]))])))));
+    ch.filter(x => x["欄位"] || x["修改後"]).map(x => h("div", { cls: "ch" }, x["欄位"] ? x["欄位"] + "：" : "", x["欄位"] === "座標來源" || x["動作"] === "新增" || x["動作"] === "刪除通報" || x["動作"] === "新增契約" || /原因$/.test(x["欄位"]) || !x["欄位"] ? val(x["修改後"]) : [val(x["修改前"]), " → ", h("b", {}, val(x["修改後"]))])))));
 }
 async function undo(b, o, ch) {
   if (o["圖層"] === REP) return undoReport(b, o, ch);

@@ -67,6 +67,7 @@
   .clamp { display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; } .full { white-space:pre-line; overflow-wrap:anywhere; } .full.big { font-size:17px; margin-bottom:12px; } .read { background:#FBF9FF; margin-bottom:16px; }
   .pairs { display:grid; grid-template-columns:72px 1fr; gap:6px 12px; margin:0; } .pairs dt { color:var(--sub); font-size:15px; } .pairs dd { margin:0; overflow-wrap:anywhere; }
   .f { position:relative; } .quick { position:absolute; right:0; top:-4px; border:0; background:none; min-height:26px; padding:0 4px; text-decoration:underline; font-size:14px; } .card.item { margin:10px 0 0; padding:10px 14px; } .card.item .check { padding:0; flex-wrap:wrap; } [hidden] { display:none !important; }
+  .pick1 { width:44px; padding:0 !important; } .pick1 label { display:flex; min-height:44px; align-items:center; justify-content:center; cursor:pointer; margin:0; }
   .check { display:flex; gap:10px; align-items:center; padding:8px 0; }
   #toast { position:fixed; left:50%; bottom:24px; transform:translateX(-50%); background:#2E2545; color:#fff; padding:10px 20px; border-radius:10px; z-index:30; max-width:90vw; }
   .empty { padding:36px 16px; text-align:center; color:var(--sub); }
@@ -139,7 +140,7 @@ function ask(title, body, buttons) {
 const tell = (title, body) => ask(title, body, [["ok", "知道了", "pri"]]);
 
 // ===== 狀態 =====
-const S = { reports: null, rq: "", rf: "", bk: "", office: null, user: null, info: null, layers: [], fields: [], cases: new Map(), people: {}, locked: [], tab: "cases", layer: "", q: "", filter: "" };
+const S = { reports: null, rq: "", rf: "", bk: "", pick: new Set(), cm: null, cf: "", cq: "", ins: null, iq: "", ipick: new Set(), office: null, user: null, info: null, layers: [], fields: [], cases: new Map(), people: {}, locked: [], tab: "cases", layer: "", q: "", filter: "" };
 let F = null; // 正在編輯的案件
 const isAdmin = () => S.user.role === "管理員";
 const canEdit = () => S.user.role !== "檢視者";
@@ -246,7 +247,7 @@ function inTown(lat, lng) { // 回傳 null=無法判斷、0=在界內、其他=�
 // ===== 登入 =====
 function say(text, bad) { const m = $("loginMsg"); m.hidden = !text; m.textContent = text || ""; m.className = "msg" + (bad ? " bad" : ""); }
 function showLogin(text, bad) {
-  store.set("wb_session", null); F = null; S.cases = new Map(); S.reports = null; if (map) { map.remove(); map = null; }
+  store.set("wb_session", null); F = null; S.cases = new Map(); S.reports = S.cm = S.ins = null; S.pick.clear(); S.ipick.clear(); if (map) { map.remove(); map = null; }
   $("editor").replaceChildren(); $("editor").hidden = true; document.body.classList.remove("editing"); $("view").replaceChildren();
   $("appView").hidden = true; $("loginView").hidden = false; say(text, bad);
 }
@@ -274,17 +275,17 @@ $("logoutBtn").onclick = async () => {
 };
 
 // ===== 分頁 =====
-const TABS = [["cases", "案件"], ["reports", "即時通報"], ["log", "修改紀錄"], ["bin", "回收桶"], ["layers", "圖層", 1], ["fields", "欄位", 1], ["backups", "備份", 1]];
+const TABS = [["cases", "案件"], ["reports", "即時通報"], ["comments", "民眾留言"], ["inspect", "巡查報告"], ["log", "修改紀錄"], ["bin", "回收桶"], ["layers", "圖層", 1], ["fields", "欄位", 1], ["backups", "備份", 1]];
 async function go(tab) {
   if ((tab !== "cases" || F && F.kind) && !await leaveEditor()) return;
   S.tab = tab; drawTabs();
-  ({ cases: viewCases, reports: viewReports, log: viewLog, bin: viewBin, layers: viewLayers, fields: viewFields, backups: viewBackups })[tab]();
+  ({ cases: viewCases, reports: viewReports, comments: viewComments, inspect: viewInspect, log: viewLog, bin: viewBin, layers: viewLayers, fields: viewFields, backups: viewBackups })[tab]();
 }
 function drawTabs() {
   const tab = S.tab, n = waiting();
   $("tabs").replaceChildren(...TABS.filter(t => !t[2] || isAdmin()).map(t => h("button", { type: "button", "aria-current": t[0] === tab ? "page" : null, on: { click: () => go(t[0]) } }, t[1], t[0] === "reports" && n ? h("span", { cls: "tag bad", style: "margin-left:6px", title: "待處理 " + n + " 件" }, String(n)) : "")));
 }
-async function refresh(b) { if (S.tab === "reports" && !await leaveEditor()) return; await run(b, "讀取中…", async () => { if (S.tab === "reports") { await loadReports(); viewReports(); } else { loadBoot(await api("boot")); go(S.tab); } toast("已更新成最新資料"); }); }
+async function refresh(b) { if (S.tab === "reports" && !await leaveEditor()) return; await run(b, "讀取中…", async () => { if (S.tab === "reports") { await loadReports(); viewReports(); } else if (S.tab === "comments") { S.cm = await ext("comments"); viewComments(); } else if (S.tab === "inspect") { S.ins = await ext("inspections"); viewInspect(); } else { loadBoot(await api("boot")); go(S.tab); } toast("已更新成最新資料"); }); }
 
 // ===== 案件清單 =====
 const live = () => [...S.cases.values()].filter(c => c["資料狀態"] === "使用中");
@@ -600,7 +601,7 @@ async function viewReports() {
   const flt = h("select", { on: { change: e => { S.rf = e.target.value; repList(); } } }, h("option", { value: "" }, "全部通報"), kinds.map(k => h("option", { value: k }, k + "（" + S.reports.items.filter(x => x.values["案件狀態"] === k).length + "）")), h("option", { value: "*new" }, "還沒發布"));
   flt.value = S.rf; if (flt.selectedIndex < 0) { S.rf = ""; flt.value = ""; }
   const q = h("input", { type: "search", placeholder: "編號、案情、廠商", value: S.rq, on: { input: e => { S.rq = e.target.value; repList(); } } });
-  $("view").replaceChildren(h("div", { cls: "bar" }, h("label", {}, "狀態", flt), h("label", {}, "搜尋", q), h("span", { cls: "grow" }), btn("重新讀取", e => refresh(e.currentTarget)), canEdit() && btn(PUB, e => publishReports(e.currentTarget), "pri")),
+  $("view").replaceChildren(h("div", { cls: "bar" }, h("label", {}, "狀態", flt), h("label", {}, "搜尋", q), h("span", { cls: "grow" }), btn("重新讀取", e => refresh(e.currentTarget)), h("button", { type: "button", id: "printBtn", title: "先在清單打勾", on: { click: printAccept } }), canEdit() && btn(PUB, e => publishReports(e.currentTarget), "pri")),
     n ? h("p", { cls: "msg warn", style: "margin:0 0 12px" }, n + " 件通報有修改，民眾看到的地圖還是舊的。確認沒問題後，按「" + PUB + "」。") : "",
     S.reports.gone && canEdit() ? h("p", { cls: "msg bad", style: "margin:0 0 12px" }, "有 " + S.reports.gone + " 件通報已經刪除，但民眾的地圖上還看得到。請按「" + PUB + "」才會生效。") : "", h("div", { id: "repBox" }));
   repList();
@@ -610,17 +611,19 @@ function repList() {
   const q = S.rq.trim().toLowerCase(), v = (x, k) => x.values[k];
   const rows = S.reports.items.filter(x => (!S.rf || (S.rf === "*new" ? x.unpublished : v(x, "案件狀態") === S.rf)) && (!q || [x.id, x.desc, v(x, "施工廠商"), v(x, "搶修類型"), v(x, "案件類型")].some(t => String(t).toLowerCase().includes(q))))
     .map((x, i) => ({ x, i })).sort((a, b) => (v(b.x, "案件狀態") === "待處理") - (v(a.x, "案件狀態") === "待處理") || b.i - a.i).map(o => o.x);
+  const have = new Set(S.reports.items.map(x => x.id)); S.pick.forEach(k => have.has(k) || S.pick.delete(k)); // 已經刪除的不要留在選取裡
   const tr = x => {
     const open = () => openReport(x.id), n = splitPhotos(v(x, "施工後照片")).length, fin = /完工|結案/.test(v(x, "案件狀態"));
-    return h("tr", { cls: "row" + (F && F.kind === REP && F.id === x.id ? " on" : ""), tabindex: 0, on: { click: open, keydown: e => { if (e.key === "Enter") open(); } } },
+    return h("tr", { cls: "row" + (F && F.kind === REP && F.id === x.id ? " on" : ""), tabindex: 0, on: { click: open, keydown: e => { if (e.key === "Enter") open(); } } }, pickBox(S.pick, x.id, "選取 " + x.id, repList),
       h("td", {}, h("div", {}, x.id), h("div", { cls: "sub", style: "font-size:14px" }, x.time)),
       h("td", {}, repTag(v(x, "案件狀態")), x.unpublished ? h("div", { style: "margin-top:4px" }, h("span", { cls: "tag warn" }, "未發布")) : ""),
       h("td", {}, h("div", { cls: "clamp" }, x.desc || "（沒有填寫）")), h("td", { cls: "opt" }, v(x, "搶修類型")), h("td", { cls: "opt" }, v(x, "施工廠商")),
       h("td", { cls: "opt" }, n ? h("span", { cls: "tag ok" }, n + " 張") : fin ? h("span", { cls: "tag bad" }, "缺") : ""));
   };
   box.replaceChildren(h("p", { cls: "sub", style: "margin-bottom:8px" }, "共 " + S.reports.items.length + " 件" + (rows.length !== S.reports.items.length ? "，符合條件 " + rows.length + " 件" : "")),
-    h("div", { cls: "tbl" }, rows.length ? h("table", {}, h("thead", {}, h("tr", {}, h("th", {}, "案件編號"), h("th", {}, "狀態"), h("th", {}, "案情"), h("th", { cls: "opt" }, "搶修類型"), h("th", { cls: "opt" }, "施工廠商"), h("th", { cls: "opt" }, "完工照片"))), h("tbody", {}, rows.map(tr)))
+    h("div", { cls: "tbl" }, rows.length ? h("table", {}, h("thead", {}, h("tr", {}, pickAll(S.pick, rows.map(x => x.id), repList), h("th", {}, "案件編號"), h("th", {}, "狀態"), h("th", {}, "案情"), h("th", { cls: "opt" }, "搶修類型"), h("th", { cls: "opt" }, "施工廠商"), h("th", { cls: "opt" }, "完工照片"))), h("tbody", {}, rows.map(tr)))
       : h("p", { cls: "empty" }, S.reports.items.length ? "沒有符合條件的通報" : "目前沒有通報案件")));
+  printBtn();
 }
 function setReport(x) { const i = S.reports.items.findIndex(y => y.id === x.id); if (i < 0) return; if (x.unpublished === undefined) x.unpublished = S.reports.items[i].unpublished; S.reports.items[i] = x; }
 async function openReport(id) {
@@ -741,6 +744,103 @@ async function findLost(b, o) {
 // 面板看得到民眾個資，一小時沒有動作就自動登出（有修改還沒儲存時不登出）
 let lastMove = Date.now(); ["pointerdown", "keydown", "wheel"].forEach(n => window.addEventListener(n, () => lastMove = Date.now(), { passive: true, capture: true }));
 setInterval(() => { if (!$("appView").hidden && Date.now() - lastMove > 36e5 && !isDirty()) { api("logout").catch(() => {}); showLogin("太久沒有動作，為了保護民眾個資已自動登出"); } }, 60000);
+
+// ===== 民眾留言：回覆和隱藏會馬上出現在民眾的地圖，不用發布 =====
+const ext = (mode, data) => api("extra", { mode, ...data }), PRINT_MAX = 30;
+async function loadTab(key, tab, get, show) { // 第一次打開分頁才讀取
+  if (S[key]) return true;
+  $("view").replaceChildren(h("p", { cls: "sub" }, "讀取中…"));
+  await run(null, "", async () => { S[key] = await get(); });
+  if (S.tab !== tab || $("appView").hidden) return false;
+  if (!S[key]) $("view").replaceChildren(btn("重新讀取", () => show()));
+  return !!S[key];
+}
+const CM = [["", "全部留言", () => true], ["new", "還沒回覆", c => !c.reply && !c.hidden], ["done", "已回覆", c => !!c.reply && !c.hidden], ["hide", "已隱藏", c => c.hidden]];
+async function viewComments() {
+  if (!await loadTab("cm", "comments", () => ext("comments"), viewComments)) return;
+  const flt = h("select", { on: { change: e => { S.cf = e.target.value; cmList(); } } }, CM.map(f => h("option", { value: f[0] }, f[1] + "（" + S.cm.items.filter(f[2]).length + "）"))); flt.value = S.cf;
+  const q = h("input", { type: "search", placeholder: "案件編號、內容、暱稱", value: S.cq, on: { input: e => { S.cq = e.target.value; cmList(); } } });
+  $("view").replaceChildren(h("div", { cls: "bar" }, h("label", {}, "顯示", flt), h("label", {}, "搜尋", q), h("span", { cls: "grow" }), btn("重新讀取", e => refresh(e.currentTarget))), h("p", { cls: "sub", style: "margin-bottom:12px" }, "回覆和隱藏會馬上出現在民眾的地圖，不用再發布。"), h("div", { id: "cmBox" }));
+  cmList();
+}
+const stars = n => n ? h("span", { title: n + " 顆星", "aria-label": n + " 顆星", style: "color:#8A5A00" }, "★".repeat(n)) : "";
+function cmList() {
+  const box = $("cmBox"); if (!box) return; const q = S.cq.trim().toLowerCase(), f = CM.find(x => x[0] === S.cf)[2];
+  const rows = S.cm.items.filter(c => f(c) && (!q || [c.caseId, c.text, c.nick, c.reply].some(t => t.toLowerCase().includes(q)))).reverse();
+  box.replaceChildren(h("div", { cls: "tbl" }, rows.length ? h("table", {}, h("thead", {}, h("tr", {}, ["案件編號", "民眾留言", "公所回覆"].map(t => h("th", {}, t)))), h("tbody", {}, rows.map(c => {
+    const open = () => openComment(c.key);
+    return h("tr", { cls: "row", tabindex: 0, on: { click: open, keydown: e => { if (e.key === "Enter") open(); } } }, h("td", {}, h("div", {}, c.caseId), h("div", { cls: "sub", style: "font-size:14px" }, c.time)),
+      h("td", {}, h("div", { cls: "clamp" }, c.text), h("div", { cls: "sub", style: "font-size:14px" }, c.nick || "沒有暱稱", " ", stars(c.star))), h("td", {}, c.hidden ? h("span", { cls: "tag" }, "已隱藏") : c.reply ? h("div", { cls: "clamp" }, c.reply) : h("span", { cls: "tag warn" }, "還沒回覆")));
+  }))) : h("p", { cls: "empty" }, S.cm.items.length ? "沒有符合條件的留言" : "目前沒有民眾留言")));
+}
+async function openComment(key, draft) {
+  const c = S.cm.items.find(x => x.key === key), ro = !canEdit(); if (!c) return;
+  const about = S.reports && S.reports.items.find(x => x.id === c.caseId), text = h("textarea", { id: "cmReply", rows: 4, maxlength: 500, disabled: ro, value: draft === undefined ? c.reply : draft });
+  $("dlg").className = "big";
+  const a = await ask("案件 " + c.caseId + " 的留言", [about ? h("p", { cls: "sub clamp" }, "案情：" + about.desc) : "", h("div", { cls: "block read", style: "margin:12px 0" }, h("p", { cls: "full" }, c.text), h("p", { cls: "sub", style: "font-size:14px;margin-top:8px" }, (c.nick || "沒有暱稱") + "　" + c.time + " ", stars(c.star))),
+    c.hidden ? h("p", { cls: "msg warn" }, "這則留言已隱藏，民眾只會看到「此留言因違反社群規範已被隱藏」，回覆也不會顯示。") : "", h("label", { for: "cmReply", cls: "lab" }, "公所回覆（民眾看得到，最多 500 字）"), text],
+    [["no", "關閉"], !ro && ["hide", c.hidden ? "恢復顯示" : "隱藏這則留言", c.hidden ? "" : "del"], !ro && ["yes", "儲存回覆", "pri"]].filter(Boolean));
+  const now = text.value.trim(), changed = now !== c.reply, again = () => openComment(key, text.value);
+  if (a === "yes") {
+    if (!changed) return toast("回覆沒有變動");
+    if (await ask(now ? "送出回覆" : "刪除回覆", now ? [h("p", {}, "民眾馬上就會看到：" + (c.hidden ? "（這則目前是隱藏的，要先恢復顯示民眾才看得到）" : "")), h("div", { cls: "block read full", style: "margin-top:10px" }, now)] : "民眾的地圖上會拿掉這則公所回覆。", [["no", "回去修改"], ["yes", now ? "確定送出" : "刪除回覆", now ? "pri" : "del"]]) !== "yes") return again();
+    return cmSave("reply", c, { text: now }, now ? "已回覆，民眾看得到了" : "已刪除回覆", again);
+  }
+  if (a === "hide") {
+    if (changed && await ask("回覆還沒儲存", "剛才打的回覆還沒儲存，要放棄嗎？", [["no", "回去"], ["yes", "放棄回覆", "del"]]) !== "yes") return again();
+    if (await ask(c.hidden ? "恢復顯示" : "隱藏留言", c.hidden ? "民眾會再看到這則留言的內容。" : "民眾馬上就看不到內容，只會看到「此留言因違反社群規範已被隱藏」。之後可以恢復。", [["no", "取消"], ["yes", c.hidden ? "恢復顯示" : "隱藏", c.hidden ? "pri" : "del"]]) !== "yes") return openComment(key);
+    return cmSave("show", c, { hidden: !c.hidden }, c.hidden ? "已恢復顯示" : "已隱藏");
+  }
+  if (changed && !ro && await ask("回覆還沒儲存", "剛才打的回覆還沒儲存，要放棄嗎？", [["no", "繼續編輯"], ["yes", "放棄回覆", "del"]]) !== "yes") again();
+}
+async function cmSave(mode, c, data, msg, again) {
+  let ok = false;
+  await run(null, "", async () => {
+    toast("儲存中…");
+    try { const d = await ext(mode, { key: c.key, stamp: c.stamp, ...data }); if (!S.cm) return; S.cm.items[S.cm.items.findIndex(x => x.key === c.key)] = d.item; ok = true; }
+    catch (e) { $("toast").hidden = true; if (e.code !== "CONFLICT") throw e; await tell("還沒有儲存", e.message); S.cm = await ext("comments"); }
+    if (S.tab === "comments") viewComments(); if (ok) toast(msg);
+  });
+  if (!ok && again && S.cm && S.user && !$("appView").hidden) again(); // 沒存成功時，打好的字不會不見
+}
+
+// ===== 列印：開啟原本後台的列印頁面，格式不變 =====
+function pickBox(set, key, label, redraw) { return h("td", { cls: "pick1", on: { click: e => e.stopPropagation(), keydown: e => e.stopPropagation() } }, h("label", {}, h("input", { type: "checkbox", checked: set.has(key), "aria-label": label, on: { change: e => { e.target.checked ? set.add(key) : set.delete(key); redraw(); } } }))); }
+function pickAll(set, keys, redraw) { const n = keys.filter(k => set.has(k)).length, i = h("input", { type: "checkbox", checked: n > 0 && n === keys.length, "aria-label": "全選目前清單", on: { change: e => { keys.forEach(k => e.target.checked ? set.add(k) : set.delete(k)); redraw(); } } }); i.indeterminate = n > 0 && n < keys.length; return h("th", { cls: "pick1" }, h("label", {}, i)); }
+const tooMany = n => n > PRINT_MAX && (tell("一次最多 " + PRINT_MAX + " 件", "您選了 " + n + " 件。照片太多會跑不動，請分批列印。"), true);
+function printBtn() { const b = $("printBtn"); if (!b) return; const n = S.tab === "reports" ? S.pick.size : S.ipick.size; b.textContent = (S.tab === "reports" ? "產生驗收單" : "產生巡查報告") + (n ? "（" + n + " 件）" : ""); b.disabled = !n; }
+function printAccept() {
+  const ids = [...S.pick].sort(); if (tooMany(ids.length)) return; const base = safeUrl(S.reports.acceptance);
+  if (!base) return tell("找不到驗收單網址", "請管理員檢查「公所設定」裡的「通報後端網址」。");
+  window.open(base + "?action=batchAcceptance&ids=" + ids.map(encodeURIComponent).join(","), "_blank", "noopener");
+}
+async function viewInspect() {
+  if (!await loadTab("ins", "inspect", () => ext("inspections"), viewInspect)) return;
+  const q = h("input", { type: "search", placeholder: "道路、日期、單位、人員", value: S.iq, on: { input: e => { S.iq = e.target.value; insList(); } } });
+  $("view").replaceChildren(h("div", { cls: "bar" }, h("label", {}, "搜尋", q), h("span", { cls: "grow" }), btn("重新讀取", e => refresh(e.currentTarget)), h("button", { type: "button", id: "printBtn", cls: "pri", on: { click: e => printInspect(e.currentTarget) } })), h("p", { cls: "sub", style: "margin-bottom:12px" }, "打勾要列印的紀錄，再按「產生巡查報告」。這裡只能看和列印，不能修改。"), h("div", { id: "insBox" }));
+  insList();
+}
+function insList() {
+  const box = $("insBox"); if (!box) return; const q = S.iq.trim().toLowerCase(), all = S.ins.items, have = new Set(all.map(x => x.key)); S.ipick.forEach(k => have.has(k) || S.ipick.delete(k));
+  const rows = all.filter(x => !q || [x.id, x.road, x.date, x.unit, x.who, x.type].some(t => t.toLowerCase().includes(q))).reverse();
+  box.replaceChildren(h("p", { cls: "sub", style: "margin-bottom:8px" }, "共 " + all.length + " 筆" + (rows.length !== all.length ? "，符合條件 " + rows.length + " 筆" : "")), h("div", { cls: "tbl" }, rows.length ? h("table", {}, h("thead", {}, h("tr", {}, pickAll(S.ipick, rows.map(x => x.key), insList), h("th", {}, "日期"), h("th", {}, "道路編號／名稱"), h("th", { cls: "opt" }, "類別"), h("th", { cls: "opt" }, "巡查單位"), h("th", {}, "巡查人員"), h("th", { cls: "opt" }, "有狀況"), h("th", { cls: "opt" }, "照片"))), h("tbody", {}, rows.map(x => {
+    const flip = () => { S.ipick.has(x.key) ? S.ipick.delete(x.key) : S.ipick.add(x.key); insList(); };
+    return h("tr", { cls: "row" + (S.ipick.has(x.key) ? " on" : ""), on: { click: flip } }, pickBox(S.ipick, x.key, "選取 " + x.road + " " + x.date, insList), h("td", {}, x.date), h("td", {}, x.road || "（沒有填寫）"), h("td", { cls: "opt" }, x.type), h("td", { cls: "opt" }, x.unit), h("td", {}, x.who), h("td", { cls: "opt" }, x.found ? h("span", { cls: "tag warn" }, x.found + " 項") : "無"), h("td", { cls: "opt" }, x.photos ? x.photos + " 張" : ""));
+  }))) : h("p", { cls: "empty" }, all.length ? "沒有符合條件的紀錄" : "目前沒有巡查紀錄")));
+  printBtn();
+}
+async function printInspect(b) {
+  const keys = [...S.ipick]; if (tooMany(keys.length)) return;
+  const w = window.open("about:blank", "_blank"); if (w) w.opener = null; // 先開好分頁，才不會被瀏覽器擋掉
+  let done = false;
+  await run(b, "準備中…", async () => {
+    const d = S.ins = await ext("inspections"), rows = d.items.filter(x => keys.includes(x.key)).map(x => x.row), base = safeUrl(d.url);
+    if (rows.length !== keys.length || !base) { if (S.tab === "inspect") viewInspect(); return tell("請重新選一次", base ? "有紀錄剛剛被移動或刪除，清單已更新。" : "找不到列印網址，請管理員檢查「公所設定」裡的「通報後端網址」。"); }
+    if (!w) return tell("瀏覽器擋住了新分頁", "請允許這個網站開啟彈出式視窗，再按一次「產生巡查報告」。");
+    w.location.href = base + "?action=printInspection&rows=" + rows.join(","); done = true;
+  });
+  if (!done && w) w.close(); printBtn();
+}
 
 // ===== 匯入 CSV（限管理員）：先比對、看過差異，確定才寫入 =====
 function parseCsv(t) {

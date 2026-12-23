@@ -14,6 +14,19 @@
       "routesFile": "farmroads.geojson",
       "lineId": "@898ruary",
       "villageColors": { "明和里": "#E74C3C", "山上里": "#F39C12", "南洲里": "#F1C40F", "新莊里": "#2ECC71", "平陽里": "#1ABC9C", "豐德里": "#9B59B6", "玉峯里": "#FF69B4", "玉峰里": "#FF69B4" }
+    },
+    {
+      "code": "67000310",
+      "town": "永康區",
+      "name": "臺南市永康區公所（測試）",
+      "joined": true,
+      "test": true,
+      "center": [23.0291, 120.253],
+      "zoom": 13,
+      "backendUrl": "",
+      "dataBase": "demo-yongkang/demo-yongkang/",
+      "routesFile": "",
+      "lineId": ""
     }
   ]
 }

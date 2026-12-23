@@ -10,6 +10,7 @@
       "center": [23.1025, 120.3538],
       "zoom": 13,
       "backendUrl": "https://script.google.com/macros/s/AKfycbwrS_ENVFM0kTvlHDwwTiIx3KzExZh-QhXdowFlHMYHXPajqBm1_g3tcpq1AQeUlL8i/exec",
+            "panelUrl": "https://script.google.com/macros/s/AKfycbzaS7JWzQ4iAf0_BqkGoMTL4ZPPzZrs4LD7GIUOine_cZUvNCJFBx-iyYGKNgQqlTA7/exec",
       "dataBase": "",
       "routesFile": "farmroads.geojson",
       "lineId": "@898ruary",

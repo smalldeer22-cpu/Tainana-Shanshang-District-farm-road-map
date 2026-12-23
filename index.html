@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no" />
-<title>臺南市山上區公眾通行道路圖資 (v.1217_V1)</title>
+<title>臺南市山上區公眾通行道路圖資 (v.1151223_V1)</title>
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#004080">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -2230,8 +2230,48 @@ border-radius:6px; box-sizing: border-box;">
 </script>
           </div>
           <div style="font-size: 11px; color: #666;">
-            ※ 此資訊絕對保密，僅供案件聯繫，不會顯示於公開地圖上。
+                        ※ 此資訊絕對保密，僅供案件聯繫，不會顯示於公開地圖上。
           </div>
+          <!-- 【1223新增】清除記憶按鈕 -->
+          <div style="text-align:right; margin-top:6px;">
+            <button type="button" onclick="clearContactMemory()" style="background:none; border:none; color:#888; font-size:12px; text-decoration:underline; cursor:pointer; padding:2px;">🧹 清除記憶的姓名電話</button>
+          </div>
+        </div>
+        <!-- 【1223新增】個人資料蒐集告知 -->
+        <div style="margin-bottom: 15px; padding: 12px; background: #fafafa; border: 1px solid #ddd; border-radius: 8px; font-size: 13px; color: #333;">
+          <details>
+            <summary style="cursor:pointer; font-weight:bold; color:#004080;">📄 個人資料蒐集告知（點此展開閱讀）</summary>
+            <div style="margin-top:8px; line-height:1.7;">
+              <span class="pdOffice">臺南市山上區公所</span>依個人資料保護法第 8 條，告知下列事項：
+              <ol style="padding-left:20px; margin:6px 0;">
+                <li><b>蒐集目的</b>：處理您通報的道路損壞案件，包括聯繫確認、派工及通知處理進度。</li>
+                <li><b>蒐集項目</b>：姓名、電話、電子郵件（選填）、通報位置座標、照片及案情內容。</li>
+                <li><b>利用期間</b>：依本所檔案保存年限保存。</li>
+                <li><b>利用地區與對象</b>：限本所於臺灣地區使用。資料存放於 Google 雲端服務。</li>
+                <li><b>公開範圍</b>：您的姓名、電話及電子郵件<b>不會</b>出現在公開地圖上。案情、位置及照片會公開，上傳前請遮蔽車牌及人臉。</li>
+                <li><b>您的權利</b>：您可以向本所請求查詢、閱覽、製給複本、補充、更正、停止蒐集處理利用或刪除，請親洽或來函本所提出申請。</li>
+                <li><b>不提供的影響</b>：未填寫姓名及電話，將無法受理通報。</li>
+                <li>為方便下次通報，您的姓名及電話會記憶在<b>這支手機或電腦</b>上。如果是共用裝置，可以按上方的「清除記憶的姓名電話」。</li>
+              </ol>
+            </div>
+          </details>
+          <label style="display:flex; align-items:center; gap:8px; margin-top:10px; font-weight:bold; cursor:pointer;">
+            <input type="checkbox" id="pdAgree" style="transform: scale(1.2);"> 我已閱讀並同意個人資料蒐集告知
+          </label>
+<script>
+// 【1223新增】公所名稱只寫在這一個地方，個資告知會自動帶入
+const PD_OFFICE_NAME = "臺南市山上區公所";
+document.querySelectorAll('.pdOffice').forEach(el => el.textContent = PD_OFFICE_NAME);
+// 【1223新增】清除這台裝置記住的姓名電話
+function clearContactMemory() {
+  if (!confirm("確定要清除這台裝置記住的姓名及電話嗎？\n（已送出的通報不受影響）")) return;
+  localStorage.removeItem('contactName');
+  localStorage.removeItem('contactPhone');
+  document.getElementById('reportName').value = "";
+  document.getElementById('reportPhone').value = "";
+  alert("✅ 已清除這台裝置記住的姓名及電話。");
+}
+</script>
         </div>
         <div style="margin-bottom: 15px; padding: 10px; background: #fffde7; border: 1px dashed #fbc02d; border-radius: 8px;">
           <label style="cursor:pointer; display:flex; align-items:center; gap:8px; font-weight:bold; color:#f57f17; font-size: 14px;">
@@ -4945,7 +4985,12 @@ async function submitReport() {
     }
     // ---------------------------------------------------
 
-    if (!confirm("確定要上傳此案件通報嗎？")) return;
+        // 【1223新增】必須勾選同意個資告知才能送出
+    const pdAgree = document.getElementById('pdAgree');
+    if (pdAgree && !pdAgree.checked) {
+      return alert("請先閱讀並勾選「我已閱讀並同意個人資料蒐集告知」，才能送出通報。");
+    }
+if (!confirm("確定要上傳此案件通報嗎？")) return;
   
    const btn = document.getElementById('btnSubmitReport'); 
    const originalText = btn.innerHTML; 

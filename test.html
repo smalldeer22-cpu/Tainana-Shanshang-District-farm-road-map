@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no" />
-<title>【測試】臺南市山上區公眾通行道路圖資 (v.1223_TEST2)</title>
+<title>【測試】臺南市山上區公眾通行道路圖資 (v.1223_TEST3)</title>
 <script>
 // =====================================================
 // 【多區共用 1223】讀取公所名錄 offices.json
@@ -31,6 +31,12 @@ window.OFFICE_FALLBACK = {
   const want = new URLSearchParams(location.search).get('office');
   const o = (want && list.find(x => x.code === want || x.town === want || x.name === want)) || list[0];
   if (o.dataBase === undefined || o.dataBase === null) o.dataBase = "";
+  // 【5-1 測試用】網址加 ?backend=後台網址，可暫時改連測試用的後台（只有測試頁有效）
+  const testBackend = new URLSearchParams(location.search).get('backend');
+  if (testBackend && /test\.html$/.test(location.pathname) && /^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(testBackend)) {
+    o.backendUrl = testBackend; document.title = '【後台測試】' + document.title;
+    document.addEventListener('DOMContentLoaded', function () { const b = document.createElement('div'); b.textContent = '⚠️ 後台測試模式：目前連到測試用的後台，不是正式後台'; b.style.cssText = 'position:fixed;top:0;left:0;right:0;z-index:100000;background:#A5503A;color:#fff;text-align:center;font-size:13px;padding:3px;pointer-events:none;'; document.body.appendChild(b); });
+  }
   window.OFFICES = list;
   window.OFFICE = o;
   document.title = document.title.replace('山上區', o.town);

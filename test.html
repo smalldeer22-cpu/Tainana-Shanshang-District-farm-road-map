@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no" />
-<title>【測試】臺南市山上區公眾通行道路圖資 (v.1223_TEST1)</title>
+<title>【測試】臺南市山上區公眾通行道路圖資 (v.1223_TEST2)</title>
 <script>
 // =====================================================
 // 【多區共用 1223】讀取公所名錄 offices.json
@@ -24,7 +24,8 @@ window.OFFICE_FALLBACK = {
     const x = new XMLHttpRequest();
     x.open('GET', 'offices.json?t=' + Date.now(), false);
     x.send(null);
-    if (x.status === 200) list = (JSON.parse(x.responseText).offices || []).filter(o => o && o.code && o.joined !== false);
+    if (x.status === 200) list = (JSON.parse(x.responseText).offices || []).filter(o => o && o.code && o.joined !== false)
+      .filter(o => !o.test || /test\.html$/.test(location.pathname) || new URLSearchParams(location.search).get('demo') === '1'); // 測試用的假公所只在測試頁出現
   } catch (e) { console.warn('offices.json 讀取失敗，改用內建山上區資料', e); }
   if (!Array.isArray(list) || list.length === 0) list = [window.OFFICE_FALLBACK];
   const want = new URLSearchParams(location.search).get('office');
@@ -2606,6 +2607,16 @@ function clearContactMemory() {
       <button class="secondary" id="clearRepairBtn"><i class="fas fa-eraser"></i> 清除所有顯示</button>
     </div>
 
+    <!-- 【多區共用 第3步】其他行政區案件 -->
+    <div class="card-section" style="border-left: 5px solid #00897b;">
+      <div class="card-title" style="color:#00897b;"><i class="fas fa-globe-asia"></i> 其他行政區案件</div>
+      <label style="display:flex; align-items:center; gap:8px; cursor:pointer; font-size:14px;">
+        <input type="checkbox" id="mrNeighborToggle" checked> 地圖移到其他已加入的行政區時，自動顯示該區案件
+      </label>
+      <div class="small" style="margin-top:4px; color:#666;">※ 只供查看，里別統計只計算本所案件</div>
+      <div id="mrNeighborStatus" class="small" style="margin-top:6px; color:#00695c; font-weight:bold;"></div>
+    </div>
+
     <div class="card-section" style="border-left: 5px solid #16a085;">
       <div class="card-title" style="color:#16a085;"><i class="fas fa-calculator"></i> 里別維修統計</div>
       <div class="small" style="margin-bottom:5px; color:#666;">系統將自動排除同案件重複計算</div>
@@ -2636,6 +2647,26 @@ function clearContactMemory() {
     <div class="search-card" style="border-left: 5px solid #673ab7;">
       <div class="card-title" style="color:#673ab7;"><i class="fas fa-route"></i> 公眾通行道路圖資查詢</div>
       <select id="roadSelect"><option>載入中...</option></select>
+    </div>
+
+    <!-- 【多區共用 第3步】跨區案件搜尋 -->
+    <div class="search-card" style="border-left: 5px solid #00897b;">
+      <div class="card-title" style="color:#00897b;"><i class="fas fa-globe-asia"></i> 跨區案件搜尋</div>
+      <div class="search-block-label"><i class="fas fa-map"></i> 行政區</div>
+      <select id="mrDistrict"></select>
+      <div class="search-block-label"><i class="fas fa-calendar"></i> 年度</div>
+      <select id="mrYear"><option value="">全部年度</option></select>
+      <div class="search-block-label"><i class="fas fa-tools"></i> 類型</div>
+      <select id="mrType">
+        <option value="">全部類型</option>
+        <option value="一般工程">一般工程</option>
+        <option value="搶險搶修">搶險搶修</option>
+        <option value="道路及公共設施養護維修">道路及公共設施養護維修</option>
+      </select>
+      <div class="search-block-label"><i class="fas fa-keyboard"></i> 關鍵字（可不填）</div>
+      <input type="text" id="mrKeyword" placeholder="例如：排水、廠商名稱、案件編號">
+      <button id="mrSearchBtn" style="margin-top: 10px;"><i class="fas fa-search"></i> 跨區搜尋</button>
+      <div id="mrSearchStatus" class="small" style="margin-top:8px; color:#00695c; font-weight:bold;"></div>
     </div>
 
     <div class="search-card" style="border-left: 5px solid #fb8c00;">
@@ -5612,6 +5643,7 @@ const VILLAGE_COLORS = Object.assign({}, OFFICE.villageColors || {}); // 【多�
 
 // 【多區共用】里界改讀內建的臺南 650 里，只取本公所的里；名錄有設定顏色就用，沒有就自動配色
 fetch('tainan_villages.geojson').then(r => r.json()).then(allVillages => {
+  window.ALL_VILLAGES = allVillages; // 【多區共用 第3步】留給別區里界使用
   villageGeoJSON = { type: 'FeatureCollection', features: allVillages.features.filter(f => String(f.properties.TOWNCODE) === OFFICE.code) };
   const autoPalette = ["#E74C3C", "#F39C12", "#F1C40F", "#2ECC71", "#1ABC9C", "#3498DB", "#9B59B6", "#FF69B4", "#E67E22", "#16A085", "#8E44AD", "#D35400", "#27AE60", "#2980B9", "#C0392B"];
   villageGeoJSON.features.forEach((f, i) => { if (!VILLAGE_COLORS[f.properties.VILLNAME]) VILLAGE_COLORS[f.properties.VILLNAME] = autoPalette[i % autoPalette.length]; });
@@ -6589,6 +6621,7 @@ function handleMapClickSelection(idx, isInteractive) {
       bottomPanel.classList.remove('minimized'); 
       panelIcon.classList.replace('fa-chevron-down', 'fa-chevron-up'); 
       bottomPanel.classList.add('open'); 
+      window.TIMELINE_MODE = 'route'; // 【多區共用 第3步】
       showTimeline(target); 
     } else { 
       bottomPanel.classList.remove('open'); 
@@ -6620,6 +6653,7 @@ map.on('click', (e) => {
     
     bottomPanel.classList.remove('open'); 
     routeMatchLayer.clearLayers(); 
+    if (typeof mrNearbyOnMapClick === 'function') mrNearbyOnMapClick(e.latlng); // 【多區共用 第3步】沒有路線的區：點地圖查附近 50 公尺紀錄
   }
 });
 
@@ -7502,7 +7536,7 @@ function renderTimeline(matches) {
   });
   
   const realCount = genCount + emgCount;
-  statsDiv.innerHTML = `<span style="color:#ffeb3b; font-weight:bold;">專屬本路段總計 $${totalCost.toLocaleString()} (${realCount}次)</span> <span class="stat-divider" style="opacity:0.5; margin:0 5px;">|</span> <span style="color:#b3e5fc;">一般 $${genCost.toLocaleString()} (${genCount}次)</span> <span class="stat-divider" style="opacity:0.5; margin:0 5px;">|</span> <span style="color:#ffcdd2;">搶修 $${emgCost.toLocaleString()} (${emgCount}次)</span>`;
+  statsDiv.innerHTML = `<span style="color:#ffeb3b; font-weight:bold;">${window.TIMELINE_MODE === 'nearby' ? '此處附近 50 公尺總計' : '專屬本路段總計'} $${totalCost.toLocaleString()} (${realCount}次)</span> <span class="stat-divider" style="opacity:0.5; margin:0 5px;">|</span> <span style="color:#b3e5fc;">一般 $${genCost.toLocaleString()} (${genCount}次)</span> <span class="stat-divider" style="opacity:0.5; margin:0 5px;">|</span> <span style="color:#ffcdd2;">搶修 $${emgCost.toLocaleString()} (${emgCount}次)</span>`;
   
   matches.forEach(m => {
     const normalStyle = { radius: 14, color: '#fff', fillColor: DEEP_BLUE, weight:1, fillOpacity:0.9 };
@@ -10202,6 +10236,251 @@ document.addEventListener('click', function(e) {
     if (e.target === btn || tooltip.contains(e.target)) return;
     tooltip.style.display = 'none';
 });
+</script>
+<script>
+// =====================================================================
+// 【多區共用 第3步】跨區查看、跨區搜尋、點地圖查附近 50 公尺維修紀錄
+// 1. 地圖滑到其他「已加入」的行政區時，才載入並顯示那一區的歷年案件（統計仍只算本所）
+// 2. 搜尋分頁的「跨區案件搜尋」：行政區＋年度＋類型＋關鍵字
+// 3. 沒有路線檔的行政區：點地圖任何地方，列出附近 50 公尺的維修紀錄
+//    有路線檔的行政區（例如山上區）：維持原本點路線看紀錄的方式
+// =====================================================================
+window.TIMELINE_MODE = 'route';
+const MR = { data: {}, groups: {}, bboxes: null, timer: null };
+const MR_NEAR_METERS = 50;
+
+function mrDistrictBBoxes() {
+  if (MR.bboxes) return MR.bboxes;
+  if (!tainanDistrictsData || !tainanDistrictsData.features) return null;
+  MR.bboxes = {};
+  tainanDistrictsData.features.forEach(f => { MR.bboxes[String(f.properties.TOWN_ID)] = { f: f, bb: turf.bbox(f) }; });
+  return MR.bboxes;
+}
+
+// 找出某個座標在哪一區、該區有沒有加入
+function mrOfficeAt(latlng) {
+  const all = mrDistrictBBoxes(); if (!all) return null;
+  const pt = turf.point([latlng.lng, latlng.lat]);
+  for (const code in all) {
+    const b = all[code].bb;
+    if (latlng.lng < b[0] || latlng.lng > b[2] || latlng.lat < b[1] || latlng.lat > b[3]) continue;
+    if (turf.booleanPointInPolygon(pt, all[code].f)) {
+      return { code: code, town: all[code].f.properties.TOWN, office: OFFICES.find(o => o.code === code) || null };
+    }
+  }
+  return null;
+}
+
+function mrClassify(label) {
+  label = String(label || '');
+  if (/養護/.test(label)) return '道路及公共設施養護維修';
+  if (/搶修|災害|緊急/.test(label)) return '搶險搶修';
+  return '一般工程';
+}
+function mrYearOf(label) { const m = String(label || '').match(/(\d{3})年/); return m ? m[1] : ''; }
+function mrLabelFor(o, label) { return o.code === OFFICE.code ? label : (o.town + '｜' + label); }
+
+// 讀取某個公所的歷年圖層（本所直接用已載入的資料，別區讀它的資料位置）
+async function mrGetOfficeLayers(o) {
+  if (!o) return [];
+  if (o.code === OFFICE.code) {
+    const out = [];
+    await Promise.all(REPAIR_CONFIG.map(async c => {
+      let data = REPAIR_DATA_CACHE[c.value];
+      if (!data) { try { const r = await fetch(c.file || (c.value + '.geojson')); if (r.ok) data = await r.json(); } catch (e) {} }
+      if (data && data.features) out.push({ label: c.label, value: c.value, data: data });
+    }));
+    out.sort((a, b) => REPAIR_CONFIG.findIndex(c => c.value === a.value) - REPAIR_CONFIG.findIndex(c => c.value === b.value));
+    return out;
+  }
+  if (!MR.data[o.code]) {
+    MR.data[o.code] = (async () => {
+      const base = o.dataBase || '';
+      const cfg = await (await fetch(base + 'repair_months.json')).json();
+      const out = [];
+      await Promise.all(cfg.map(async (c, i) => {
+        try {
+          const r = await fetch(base + c.value + '.geojson');
+          if (r.ok) { const data = await r.json(); if (data && data.features) out.push({ label: c.label, value: o.code + '_' + c.value, data: data, order: i }); }
+        } catch (e) {}
+      }));
+      out.sort((a, b) => a.order - b.order);
+      return out;
+    })().catch(e => { console.warn('讀取 ' + o.town + ' 案件失敗', e); delete MR.data[o.code]; return []; });
+  }
+  return MR.data[o.code];
+}
+
+// ---------- 1. 滑到別區時顯示該區案件 ----------
+function mrSetStatus(html) { const s = document.getElementById('mrNeighborStatus'); if (s) s.innerHTML = html; }
+
+async function mrDrawOffice(o) {
+  const layers = await mrGetOfficeLayers(o);
+  const group = L.layerGroup();
+  if (window.ALL_VILLAGES) {
+    const vs = window.ALL_VILLAGES.features.filter(f => String(f.properties.TOWNCODE) === o.code);
+    L.geoJSON({ type: 'FeatureCollection', features: vs }, { interactive: false, style: { color: '#777', weight: 1, opacity: 0.5, dashArray: '4, 4', fillOpacity: 0 } }).addTo(group);
+  }
+  const byPoint = {};
+  let n = 0;
+  layers.forEach(Ly => Ly.data.features.forEach(f => {
+    if (!f.geometry || f.geometry.type !== 'Point') return;
+    const key = f.geometry.coordinates.join(',');
+    if (!byPoint[key]) byPoint[key] = [];
+    byPoint[key].push({ feature: f, configLabel: mrLabelFor(o, Ly.label), latlng: L.latLng(f.geometry.coordinates[1], f.geometry.coordinates[0]) });
+    n++;
+  }));
+  const markers = [];
+  Object.values(byPoint).forEach(items => {
+    const first = items[0];
+    const icon = L.divIcon({
+      html: '<div style="width:14px; height:14px; background:#004080; border:2px solid #fff; border-radius:50%; box-shadow:0 2px 4px rgba(0,0,0,0.2);"></div>',
+      className: 'custom-dot-marker', iconSize: [18, 18], iconAnchor: [9, 9]
+    });
+    const marker = L.marker(first.latlng, { icon: icon });
+    marker.customData = { group: items, configLabel: first.configLabel, props: first.feature.properties, storeId: generateStoreId(first.feature.properties) };
+    marker.feature = first.feature;
+    attachPopupEvents(marker, markers);
+    markers.push(marker);
+    marker.addTo(group);
+  });
+  group.mrCount = n;
+  return group;
+}
+
+async function mrRefreshNeighbors() {
+  const toggle = document.getElementById('mrNeighborToggle');
+  const all = mrDistrictBBoxes();
+  const others = OFFICES.filter(o => o.code !== OFFICE.code);
+  const hideAll = () => { Object.keys(MR.groups).forEach(c => { map.removeLayer(MR.groups[c]); }); };
+  if (!toggle || !toggle.checked || !all) { hideAll(); mrSetStatus(''); return; }
+  if (others.length === 0) { mrSetStatus('目前沒有其他已加入的行政區'); return; }
+  if (map.getZoom() < 12) { hideAll(); mrSetStatus('地圖放大一點，就會顯示畫面內其他已加入行政區的案件'); return; }
+  const vb = map.getBounds();
+  const shown = [];
+  for (const o of others) {
+    const d = all[o.code]; if (!d) continue;
+    const b = d.bb;
+    const inView = !(b[2] < vb.getWest() || b[0] > vb.getEast() || b[3] < vb.getSouth() || b[1] > vb.getNorth());
+    if (!inView) { if (MR.groups[o.code]) map.removeLayer(MR.groups[o.code]); continue; }
+    if (!MR.groups[o.code]) { mrSetStatus('讀取 ' + o.town + ' 案件中...'); MR.groups[o.code] = await mrDrawOffice(o); }
+    if (!map.hasLayer(MR.groups[o.code])) MR.groups[o.code].addTo(map);
+    shown.push(o.town + ' ' + MR.groups[o.code].mrCount + ' 筆');
+  }
+  mrSetStatus(shown.length ? ('目前顯示：' + shown.join('、')) : '畫面內沒有其他已加入的行政區');
+}
+map.on('moveend', () => { clearTimeout(MR.timer); MR.timer = setTimeout(mrRefreshNeighbors, 300); });
+(function () { const t = document.getElementById('mrNeighborToggle'); if (t) t.addEventListener('change', mrRefreshNeighbors); })();
+setTimeout(mrRefreshNeighbors, 3000);
+
+// ---------- 2. 跨區案件搜尋 ----------
+async function mrFillYears() {
+  const dSel = document.getElementById('mrDistrict'), ySel = document.getElementById('mrYear');
+  if (!dSel || !ySel) return;
+  const o = OFFICES.find(x => x.code === dSel.value);
+  const keep = ySel.value;
+  const years = new Set((await mrGetOfficeLayers(o)).map(Ly => mrYearOf(Ly.label)).filter(Boolean));
+  ySel.innerHTML = '<option value="">全部年度</option>' + Array.from(years).sort((a, b) => b - a).map(y => '<option value="' + y + '">' + y + '年</option>').join('');
+  if (keep && years.has(keep)) ySel.value = keep;
+}
+
+async function mrRunSearch() {
+  const o = OFFICES.find(x => x.code === document.getElementById('mrDistrict').value);
+  const y = document.getElementById('mrYear').value;
+  const t = document.getElementById('mrType').value;
+  const kw = document.getElementById('mrKeyword').value.trim().toLowerCase();
+  const status = document.getElementById('mrSearchStatus');
+  const btn = document.getElementById('mrSearchBtn');
+  if (!o) return;
+  btn.disabled = true; btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i>';
+  status.innerText = '搜尋中...';
+  searchResultLayer.clearLayers();
+  const layers = await mrGetOfficeLayers(o);
+  let count = 0, target = null;
+  layers.forEach(Ly => {
+    if (y && mrYearOf(Ly.label) !== y) return;
+    if (t && mrClassify(Ly.label) !== t) return;
+    Ly.data.features.forEach(f => {
+      if (!f.geometry || f.geometry.type !== 'Point') return;
+      if (kw && !Object.values(f.properties).join(' ').toLowerCase().includes(kw)) return;
+      const ll = L.latLng(f.geometry.coordinates[1], f.geometry.coordinates[0]);
+      L.circleMarker(ll, { radius: 18, fillColor: '#ffd700', color: '#ff8c00', weight: 2, fillOpacity: 0.6, interactive: false }).addTo(searchResultLayer);
+      const marker = L.circleMarker(ll, { radius: 6, fillColor: '#d32f2f', color: '#fff', weight: 1, fillOpacity: 1 }).addTo(searchResultLayer);
+      marker.customData = { configLabel: mrLabelFor(o, Ly.label), props: f.properties, storeId: generateStoreId(f.properties) };
+      attachPopupEvents(marker, searchResultLayer.getLayers());
+      marker.feature = f;
+      target = marker; count++;
+    });
+  });
+  if (count > 0) {
+    if (count === 1 && target) {
+      window.lockedPopupMarker = true;
+      map.flyTo(target.getLatLng(), 18, { duration: 0.8 });
+      setTimeout(() => openDetailPopupFromMarker(target), 900);
+    } else {
+      map.fitBounds(searchResultLayer.getBounds());
+    }
+    if (window.innerWidth <= 768) document.body.classList.remove('sidebar-open');
+    status.innerHTML = o.town + ' 找到 <b style="color:#d32f2f">' + count + '</b> 筆';
+    document.getElementById('clearSearchBtn').style.display = 'block';
+  } else {
+    status.innerHTML = '<span style="color:red">' + o.town + ' 查無資料</span>';
+  }
+  btn.disabled = false; btn.innerHTML = '<i class="fas fa-search"></i> 跨區搜尋';
+}
+
+(function () {
+  const dSel = document.getElementById('mrDistrict');
+  if (!dSel) return;
+  dSel.innerHTML = OFFICES.map(o => '<option value="' + o.code + '">' + o.town + (o.code === OFFICE.code ? '（本所）' : '') + '</option>').join('');
+  dSel.value = OFFICE.code;
+  dSel.addEventListener('change', mrFillYears);
+  document.getElementById('mrYear').addEventListener('focus', mrFillYears);
+  document.getElementById('mrSearchBtn').addEventListener('click', mrRunSearch);
+  document.getElementById('mrKeyword').addEventListener('keydown', e => { if (e.key === 'Enter') mrRunSearch(); });
+  document.getElementById('clearSearchBtn').addEventListener('click', () => { document.getElementById('mrSearchStatus').innerHTML = ''; });
+  setTimeout(mrFillYears, 3000);
+})();
+
+// ---------- 3. 點地圖查附近 50 公尺維修紀錄（沒有路線檔的行政區） ----------
+async function mrNearbyOnMapClick(latlng) {
+  if (document.body.classList.contains('lite-mode')) return;
+  const hit = mrOfficeAt(latlng);
+  if (!hit || !hit.office) return;
+  if (hit.office.routesFile) return; // 有路線的區：維持原本點路線看紀錄
+  const layers = await mrGetOfficeLayers(hit.office);
+  const pt = turf.point([latlng.lng, latlng.lat]);
+  const matches = [];
+  layers.forEach(Ly => Ly.data.features.forEach(f => {
+    if (!f.geometry || f.geometry.type !== 'Point') return;
+    const d = turf.distance(pt, turf.point(f.geometry.coordinates), { units: 'meters' });
+    if (d <= MR_NEAR_METERS) matches.push({ label: mrLabelFor(hit.office, Ly.label), props: f.properties, lat: f.geometry.coordinates[1], lng: f.geometry.coordinates[0], dist: d, isSharedCrossroad: false });
+  }));
+  if (matches.length === 0) return; // 附近沒有紀錄：不跳出面板
+  window.TIMELINE_MODE = 'nearby';
+  document.getElementById('panelTitle').innerHTML = '<i class="fas fa-history"></i> 此處附近維修紀錄（' + hit.town + '，' + MR_NEAR_METERS + ' 公尺內）';
+  bottomPanel.classList.remove('minimized');
+  panelIcon.classList.replace('fa-chevron-down', 'fa-chevron-up');
+  bottomPanel.classList.add('open');
+  currentRouteAllMatches = matches;
+
+  const filterBar = document.getElementById('timelineFilterBar');
+  filterBar.innerHTML = '<span class="filter-label"><i class="fas fa-filter"></i> 篩選：</span>';
+  const uniq = key => { const s = new Set(); matches.forEach(m => { const v = key === 'label' ? m.label : m.props[key]; if (v) s.add(v.toString().trim()); }); return Array.from(s).sort().reverse(); };
+  const mk = (opts, ph) => { const sel = document.createElement('select'); sel.className = 'timeline-select-pill'; sel.appendChild(new Option(ph, 'all')); opts.forEach(o => sel.appendChild(new Option(o, o))); sel.addEventListener('change', redraw); return sel; };
+  const selYear = mk(uniq('label'), '年度/案件來源 (全選)');
+  const selTiming = mk(uniq('派工時機'), '派工時機 (全選)');
+  const selType = mk(uniq('搶修類型'), '搶修類型 (全選)');
+  filterBar.append(selYear, selTiming, selType);
+  function redraw() {
+    renderTimeline(matches.filter(m =>
+      (selYear.value === 'all' || m.label === selYear.value) &&
+      (selTiming.value === 'all' || m.props['派工時機'] === selTiming.value) &&
+      (selType.value === 'all' || m.props['搶修類型'] === selType.value)));
+    L.circle(latlng, { radius: MR_NEAR_METERS, color: '#ff8c00', weight: 2, dashArray: '6, 6', fillOpacity: 0.05, interactive: false }).addTo(routeMatchLayer);
+  }
+  redraw();
+}
 </script>
 </body>
 </html>

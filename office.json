@@ -1,0 +1,47 @@
+{
+  "說明": "臺南市公眾通行道路圖資：公所名錄。只放公開資料，密碼與金鑰一律不可放在這裡。",
+  "version": 1,
+  "offices": [
+    {
+      "code": "67000220",
+      "town": "山上區",
+      "name": "臺南市山上區公所",
+      "joined": true,
+      "center": [
+        23.1025,
+        120.3538
+      ],
+      "zoom": 13,
+      "backendUrl": "https://script.google.com/macros/s/AKfycbwrS_ENVFM0kTvlHDwwTiIx3KzExZh-QhXdowFlHMYHXPajqBm1_g3tcpq1AQeUlL8i/exec",
+      "dataBase": "",
+      "routesFile": "farmroads.geojson",
+      "lineId": "@898ruary",
+      "villageColors": {
+        "明和里": "#E74C3C",
+        "山上里": "#F39C12",
+        "南洲里": "#F1C40F",
+        "新莊里": "#2ECC71",
+        "平陽里": "#1ABC9C",
+        "豐德里": "#9B59B6",
+        "玉峯里": "#FF69B4",
+        "玉峰里": "#FF69B4"
+      }
+    },
+    {
+      "code": "67000310",
+      "town": "永康區",
+      "name": "臺南市永康區公所（測試）",
+      "joined": true,
+      "test": true,
+      "center": [
+        23.0291,
+        120.253
+      ],
+      "zoom": 13,
+      "backendUrl": "",
+      "dataBase": "demo-yongkang/",
+      "routesFile": "",
+      "lineId": ""
+    }
+  ]
+}

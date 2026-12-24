@@ -273,9 +273,9 @@ function showLogin(text, bad) {
   if (officeMap) setTimeout(() => { officeMap.invalidateSize(); officeMap.fitBounds(officeMapLayer.getBounds(), { padding: [4, 4] }); }, 0); else drawOfficeMap();
 }
 async function enter() {
-  const d = await api("boot"); loadBoot(d);
+  const d = await api("boot"); loadBoot(d); S.hasReports = d.hasReports !== false; // 共用版：代為建檔沒有通報試算表
   $("appTitle").textContent = d.office.name + " 道路工作面板"; $("whoText").textContent = d.user.name + "（" + d.user.role + "）";
-  $("loginView").hidden = true; $("appView").hidden = false; say(""); go("cases"); loadReports().catch(() => {}); // 先在背景讀取，分頁上才看得到待處理件數
+  $("loginView").hidden = true; $("appView").hidden = false; say(""); go("cases"); if (S.hasReports) loadReports().catch(() => {}); // 先在背景讀取，分頁上才看得到待處理件數
 }
 function setupGoogle() {
   if (!window.google || !S.office) return;
@@ -331,7 +331,7 @@ async function go(tab) {
 }
 function drawTabs() {
   const tab = S.tab, n = waiting();
-  $("tabs").replaceChildren(...TABS.filter(t => !t[2] || isAdmin()).map(t => h("button", { type: "button", "aria-current": t[0] === tab ? "page" : null, on: { click: () => go(t[0]) } }, t[1], t[0] === "reports" && n ? h("span", { cls: "tag bad", style: "margin-left:6px", title: "待處理 " + n + " 件" }, String(n)) : "")));
+  $("tabs").replaceChildren(...TABS.filter(t => (!t[2] || isAdmin()) && (S.hasReports !== false || ["reports", "comments", "inspect", "budget"].indexOf(t[0]) < 0)).map(t => h("button", { type: "button", "aria-current": t[0] === tab ? "page" : null, on: { click: () => go(t[0]) } }, t[1], t[0] === "reports" && n ? h("span", { cls: "tag bad", style: "margin-left:6px", title: "待處理 " + n + " 件" }, String(n)) : "")));
 }
 async function refresh(b) { if (S.tab === "reports" && !await leaveEditor()) return; await run(b, "讀取中…", async () => { if (S.tab === "reports") { await loadReports(); viewReports(); } else if (S.tab === "comments") { S.cm = await ext("comments"); viewComments(); } else if (S.tab === "inspect") { S.ins = await ext("inspections"); viewInspect(); } else if (S.tab === "budget") { S.bd = await bdg("list"); viewBudget(); } else { loadBoot(await api("boot")); go(S.tab); } toast("已更新成最新資料"); }); }
 
